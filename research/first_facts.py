@@ -11,6 +11,11 @@ first_facts.py -- three small exact computations that the notes in research/ sta
    frames (rotations) so that every contact is in P*.
 3. block4: the same for the 4x4x4x4 block minus its 16 corner cells and 16 chairs.
 
+4. one tile: in the level-k patch, for every tile whose panels are all covered: how many tiles it touches, the sign of
+   its frame, and how many of the frames with the same cells have every contact with its neighbours in P*.
+
+  python3 research/first_facts.py one N k    (N = 3, k = 3: a second; N = 4, k = 2: 10 s; N = 4, k = 3: minutes)
+
 cert6.py, cert3.py and chairN.py are imported unchanged.
 """
 import itertools
@@ -26,7 +31,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "n4"))
 import cert3
 import cert6
-from chairN import Chair, compose
+from chairN import Chair, compose, det
 import candidates4
 
 cert6.log = cert3.log = lambda *a: None
@@ -121,8 +126,60 @@ def block(N, frames, cap=3_000_000):
     return sum(states.values()), len(P), n
 
 
+def one_tile(N, frames, k):
+    """-> dict: tiles, interior tiles, their numbers of neighbours, the determinants of all frames, and for each interior
+    tile the number of frames with the same cells (the tile's frame times an even permutation of its own axes) that are
+    admissible with all its neighbours."""
+    ch = Chair(N, frames)
+    H = cert6.subgroup(N, 'trivial')
+    P, hist, status, cand = cert6.closure(ch, H)
+    assert status == 'closed'
+    R = cert3.Rules(ch, ch.local_cubes, P)
+    tiles = ch.patch(k)
+    occ = {}
+    for i, T in enumerate(tiles):
+        for c in R.cubes(T):
+            occ[c] = i
+    even = [(p, tuple([1] * N)) for p in itertools.permutations(range(N)) if sign(p) == 1]
+    out = dict(tiles=len(tiles), interior=0, neighbours={}, legal={}, dets={}, frames_with_the_same_cells=len(even))
+    for T in tiles:
+        d = det(T[0])
+        out["dets"][d] = out["dets"].get(d, 0) + 1
+        cs = R.cubes(T)
+        cset = set(cs)
+        nb, inside = set(), True
+        for c in cs:
+            for dv in R.dirs:
+                x = tuple(a + b for a, b in zip(c, dv))
+                if x in cset:
+                    continue
+                if x in occ:
+                    nb.add(occ[x])
+                else:
+                    inside = False
+        if not inside:
+            continue
+        out["interior"] += 1
+        out["neighbours"][len(nb)] = out["neighbours"].get(len(nb), 0) + 1
+        n = 0
+        for q in even:
+            A = (compose(T[0], q), T[1])
+            assert set(R.cubes(A)) == cset
+            n += all(R.pair_ok(A, tiles[j]) for j in nb)
+        out["legal"][n] = out["legal"].get(n, 0) + 1
+    return out
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "one":
+        N, k = int(a[1]), int(a[2])
+        t0 = time.time()
+        r = one_tile(N, N3 if N == 3 else candidates4.classes()[0], k)
+        print(f"N = {N}, level {k}: {r['tiles']} tiles, determinants of the frames {r['dets']}; {r['interior']} interior tiles with "
+              f"{dict(sorted(r['neighbours'].items()))} neighbours; frames admissible with the neighbours, of the "
+              f"{r['frames_with_the_same_cells']} with the same cells: {dict(sorted(r['legal'].items()))} ({time.time() - t0:.0f} s)")
+        sys.exit(0)
     if a and a[0] == "block4":
         k = int(a[1]) if len(a) > 1 else 0
         t0 = time.time()
@@ -140,3 +197,11 @@ if __name__ == "__main__":
     assert (c, p) == (3, 44)
     print("2. block3.  N = 3 certified, |P*| = 44: marked fillings of the 4x4x4 block minus its corners:", c)
     print("3. block4: python3 research/first_facts.py block4 0")
+    r = one_tile(3, N3, 3)
+    assert r["dets"] == {1: 512} and r["legal"] == {1: 225} and r["neighbours"] == {7: 102, 8: 123}
+    print("4. one tile.  N = 3, level 3: every frame is a rotation; the 225 interior tiles touch 7 or 8 others; given its")
+    print("   neighbours, exactly 1 of the 3 frames with a tile's cells is admissible, for every one of them")
+    r = one_tile(4, candidates4.classes()[0], 2)
+    assert r["dets"] == {1: 256} and r["legal"] == {1: 26}
+    print("   N = 4, level 2 (first class): every frame is a rotation; the 26 interior tiles touch", sorted(r["neighbours"]),
+          "others; exactly 1 of 12 frames is admissible, for every one of them")
