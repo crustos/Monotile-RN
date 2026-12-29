@@ -15,6 +15,7 @@ and **has not been reviewed by the author**. Every N = 4 line below carries that
 | `m1_chairs.py`, `c/chairmc.c` | S3b | `python3 research/model_v1/m1_chairs.py law`, `states`, `phases`, `change` (`--tests`; needs gcc, `law` needs python-sat) | 1 min; 1 s; 30 min; 6 min |
 | `m1_time.py` | S3c | `python3 research/model_v1/m1_time.py exact`, `run` (`--tests`; needs gcc) | 1 min; 90 min |
 | `m1_director.py`, `c/director.c` | S3d | `python3 research/model_v1/m1_director.py exact`, `scan`, `fit` (`--tests`; needs gcc, `exact` and `fit` need scipy) | 2 min; 2 h; 5 s |
+| `m1_hinge.py`, `c/hinge.c` | S5a | `python3 research/model_v1/m1_hinge.py run`, `ordered` (`--tests`; needs gcc) | 2.5 h; 10 min |
 
 `cache/` holds P\* for each rule after the first run and is not committed.
 
@@ -381,7 +382,64 @@ Tie = correlation of the component along the wave vector's own axis over the one
   waves. This is the closest thing to geometry found in model_v1. It is a property of one matter field on a fixed lattice,
   not gravity, and nothing here responds to a source.
 
-## What S1 to S3d say together
+## S5a. Hinges at the critical point of the 3D model
+
+Known from the other repository (toymodel_v16, S6 to S9): the register lives on every closed orientable 3-manifold, the law has no
+curvature term of its own, and the directors summed over induce a hinge term that depends on where the hinge lies and whose size
+was not settled. New here: the critical point of S3d, larger lattices, and the ordered states.
+
+**Setting.** n sheets of a torus joined crosswise along a slit of width r give two hinges of deficit −360 (n − 1) degrees at distance r,
+here through the corners of the blocks. F(r) is their cost, −ln Z(r) + ln Z(0), per unit length; f(r) = F(r + 1) − F(r).
+With time across the slit and n = 2, F is the Renyi-2 entropy of a strip of width r. The sampler is checked against a transfer
+matrix on two sheets of 2x2x2.
+
+### (a) A hinge has a finite cost. Kill condition not met
+
+F levels off with r. For the pair, n = 2: 0.0148 ± 0.0002 at J = 1.0 (L = 16, r = 5) and 0.0978 ± 0.0006 at the critical J = 1.444
+(L = 16, r = 8). In entropy terms this is an area law, with the hinge cost as its coefficient.
+
+### (b) At the critical point the two hinges attract at long range. Kill condition not met
+
+L² f at J = 1.444, box L x 2L x L:
+
+| r / L (middle of the step) | L = 8 | L = 16 | L = 24 |
+|---|---|---|---|
+| 0.19 | 1.25 ± 0.01 | 1.42 ± 0.04 | 1.24 ± 0.11 |
+| 0.31 | 0.59 ± 0.01 | 0.59 ± 0.04 | 0.66 ± 0.13 |
+| 0.44 | 0.31 ± 0.01 | 0.35 ± 0.04 | 0.23 ± 0.11 |
+
+- **Numeric.** The values agree across sizes to about 10%, so the force falls as 1/r² at fixed r/L, with no length in it. (At 0.19 the
+  L = 16 value averages two steps of a steep curve.) F grows with r, so the hinges attract.
+- **Numeric.** At J = 1.0 f is zero within errors from r = 2 on (L = 16; 0.00014 ± 0.00008 against 0.0072 ± 0.0002 at
+  J = 1.444).
+- **Argument.** Any critical field on such a space gives a force of this form (a Casimir force); only its size belongs to this
+  model. It is not evidence for gravity. It is what a field with a continuum limit adds between hinges.
+
+### (c) The cost is not linear in the deficit. Kill condition met
+
+F for three sheets over two sheets (deficit −720 over −360), r = 4, L = 8: **1.605 ± 0.010** at J = 1.444 and 1.51 ± 0.03 at J = 1.0. A Regge
+term, cost proportional to deficit, needs 2. So the induced term is not the Regge action at these large deficits. Whether it is linear for
+small deficits cannot be asked on covers, whose smallest deficit is −360 degrees.
+
+### (d) In the ordered phase the cost depends on how the director state lies to the hinge. Kill condition not met
+
+Deep in the ordered phase the staggered order picks two of the three directors, one on even and one on odd blocks. The third is the
+missing one. F(4) for a hinge pair along axis 2, slit across axis 1, L = 12, measurements sorted by the state both sheets are in:
+
+| missing director | J = 3 | J = 5 |
+|---|---|---|
+| 1 (across the slit) | 0.027 ± 0.001 | 0.022 ± 0.001 |
+| 0 (in the slit, across the hinge) | 0.028 ± 0.003 | 0.016 ± 0.002 |
+| **2 (along the hinge)** | **0.058 ± 0.003** | **0.056 ± 0.003** |
+
+- **Numeric.** A hinge along the missing director costs two to three times as much as one along either of the others. The first two rows
+  should agree for a wide slit, since a quarter turn about the hinge exchanges them; they do, within 2 errors.
+- **Argument.** The same numbers read the other way: with weights exp(−F · length), a hinge makes the state whose missing director lies
+  along it less likely. So the director state steers hinges and hinges steer the director state. Neither the motion of a hinge nor the
+  change of the state was simulated.
+- **Limits.** One size, two values of J, deficits of −360 degrees only, hinges held fixed.
+
+## What S1 to S5a say together
 
 1. With the cells kept, the marking of a supertile has no freedom at all: one frame fixes a patch of any size.
 2. A wrong marking of a region of any size measured costs a fixed, small number of contacts (H). In three dimensions that
@@ -395,13 +453,16 @@ Tie = correlation of the component along the wave vector's own axis over the one
    step of time, but its transition jumps, so as it stands it gives no continuum field.
 7. The 3D model does have a continuous transition, at J = 1.444, so it has a continuum limit there, in 2 + 1 dimensions. The
    tie between the director and space survives, nearly unchanged, on every size run.
+8. Curvature and the director act on each other in the 3D model. A hinge has a finite cost; at the critical point hinges attract at
+   long range; in the ordered phase the cost depends on the direction of the hinge against the director state. The cost is
+   not proportional to the deficit, so this is not the Regge action.
 
 **Hypothesis** (not tested): for N = 3 the chains of S2 and the director of S3 are the same degree of freedom seen under
 H and under D.
 
 ## Not done
 
-- S4 (orientations), S5 (curvature).
+- S4 (orientations). S5a with hinges that move, with small or positive deficits, and with hinges at other places in the blocks.
 - S3b: the order of the first change in the full model; the second change at L = 6; correlation lengths; the model on curved complexes;
   waves of the 3D model in time as
   against space; whether its critical point is O(2).

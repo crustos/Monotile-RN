@@ -1,0 +1,218 @@
+[
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 0,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.017,
+  "err": 0.00048
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 1,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.00626,
+  "err": 0.00027
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 2,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.0023,
+  "err": 0.00044
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 3,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.00132,
+  "err": 0.00039
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 0,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": 0.0226,
+  "err": 0.00252
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 1,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": 0.00354,
+  "err": 0.00159
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 2,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": 0.00276,
+  "err": 0.00104
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 3,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": -0.00049,
+  "err": 0.00114
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 0,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": 0.04602,
+  "err": 0.00239
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 1,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": 0.01039,
+  "err": 0.00121
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 2,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": 0.00239,
+  "err": 0.00164
+ },
+ {
+  "J": 3.0,
+  "L": 12,
+  "r": 3,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": -0.00056,
+  "err": 0.00141
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 0,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.01337,
+  "err": 0.00097
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 1,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.00465,
+  "err": 0.00056
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 2,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.00277,
+  "err": 0.00048
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 3,
+  "cls": 30,
+  "state": "states 0 and 2 (1, across the slit, is missing)",
+  "f": 0.00107,
+  "err": 0.00038
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 0,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": 0.01245,
+  "err": 0.00137
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 1,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": 0.00361,
+  "err": 0.00132
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 2,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": 0.00086,
+  "err": 0.00089
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 3,
+  "cls": 90,
+  "state": "states 1 and 2 (0, along the slit and across the hinge, is missing)",
+  "f": -0.00048,
+  "err": 0.0012
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 0,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": 0.04242,
+  "err": 0.00205
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 1,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": 0.00962,
+  "err": 0.00198
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 2,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": 0.00419,
+  "err": 0.00082
+ },
+ {
+  "J": 5.0,
+  "L": 12,
+  "r": 3,
+  "cls": 150,
+  "state": "states 0 and 1 (2, along the hinge, is missing)",
+  "f": -0.00076,
+  "err": 0.00114
+ }
+]

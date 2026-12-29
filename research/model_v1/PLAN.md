@@ -120,6 +120,18 @@ have not been reviewed. A stage that works for N = 3 and fails for N = 4 is repo
   which each of its contacts lies.
   *Kill:* the stationary distribution is uniform and the contact statistics are the same for all four of a tile's own
   axes. Then the rule's split of the axes leaves no local trace.
+- **S5a. Hinges at the critical point of the 3D model (added after S3d, before its runs; replaces S5 for N = 3).** Known from
+  the other repository (toymodel_v16, S6 to S9): every closed orientable 3-manifold carries the register; the law has no
+  curvature term of its own; summed over directors it induces a hinge term, non-universal, with an unconverged size. Not
+  known: what happens at the critical point J = 1.444 of S3d. Setting: n sheets of a torus joined crosswise along a slit
+  of width r in the plane y = 0; its two edges, along z, are hinges of deficit -360 (n - 1) degrees. F(r) = -ln Z(r) +
+  ln Z(0), per unit length. With y as time and n = 2 this is the Renyi-2 entropy of a strip of width r. Questions:
+  (a) does F(r) go to a constant, twice a hinge tension, or grow with r? (b) is there a long-range force dF/dr at the
+  critical point, scaling as L^-2 g(r/L), that is absent away from it? (c) is F linear in the deficit, as a Regge term
+  is: F_3 = 2 F_2? (d) in the ordered phase, does the tension depend on how the director state lies to the hinge?
+  *Kill for (a):* dF/dr does not fall with r. *Kill for (b):* L^2 dF/dr at fixed r/L goes to zero as L grows at
+  J = 1.444, or behaves the same at J = 1.0. *Kill for (c):* F_3 / F_2 differs from 2 by more than its error.
+  *Kill for (d):* the tensions of the three states agree within errors.
 - **S5. Curvature (D2). Only if S3 gives a law.** The smallest closed complexes with hinges of degree 3 and 5 (in 3D
   the ones already used in the other repository; in 4D the boundary of the 5-cube), blocks with states, H minimised
   exactly or by annealing.
@@ -222,6 +234,10 @@ Details and numbers: [`README.md`](README.md).
   (c) **Kill condition met** from J = 1.55 up (1.50 not resolved): the angle is pinned at long distance, so the ordered
   phase has a light field, not a massless one. (d) The tie to directions of space stays near 3.4 at the transition up to
   L = 48. All of this is 2 + 1 dimensional.
+- **S5a.** Done. (a) A hinge has a finite cost (kill not met). (b) At J = 1.444 two hinges attract with a force that scales as
+  L^-2 g(r/L) for L = 8, 16, 24, and not at J = 1.0 (kill not met); any critical field does this. (c) **Kill condition met:**
+  F_3 / F_2 = 1.605 +- 0.010, not 2, so the induced term is not linear in the deficit. (d) In the ordered phase a hinge along the
+  missing director costs two to three times more than along the others (kill not met).
 - **Not done.** N = 4 erasure at r = 2; S1 and S2 for N = 4 classes 1 and 5; S4, S5.
 - **Note made before S3.** Prices of touching tiles on different diagonals do not add
   (708 of 1915 pairs, N = 3), so the law between blocks may be a law between chains.
