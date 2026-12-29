@@ -87,6 +87,34 @@ have not been reviewed. A stage that works for N = 3 and fails for N = 4 is repo
   12^8, the square root of all re-markings); or H between two blocks is not a function of their two states.
   *Check that is not a kill:* if N = 3 does not reproduce the director law, the P\* of the paper and Chair44's own
   decoration define different registers, and that is a result about the two rules.
+- **S3b. The chair-level model in 4D (added after S3, before its runs).** One site per chair on (2L)^N sites, periodic,
+  12 frames per site (3 for N = 3), links alternately inside a block (hard: the contact must be in P\*) and across a face
+  (D: one unit if the kind does not occur in supertiles). Known before writing this: every contact table is the same
+  when read by which of a chair's own axes lies along the contact. Questions: (a) is the contact a single law in the two
+  chairs' own axes, the same for every direction and place? (b) the least D on a torus, by SAT; (c) with D as energy at
+  inverse temperature beta, is there an ordered phase? N = 3 is run through the same code first, against the director
+  model.
+  *Kill for (a):* more than one law is needed. *Kill for (b):* least D per site does not vanish on any torus tried: the
+  register is then frustrated, and D is not a defect count above a perfect state. *Kill for (c):* energy per site smooth
+  and the same at two sizes for all beta, with no peak of the specific heat growing with size and no order parameter:
+  then the 4D register is a disordered medium and carries no long-range field.
+- **S3c. One axis as time (added after S3b, before its runs).** (a) Read as "the space axis paired with time", is the
+  pairing a director on a space slice, that is, does its law see directions as the 3D law does?
+  *Kill:* the cost of a wall between two pairings is the same for every direction of the wall. (b) Reflection positivity:
+  a reflection of time reverses the chirality of a site, so it needs a map of frames that reverses chirality and keeps
+  the law. With such a map, is the kernel of the links cut by the reflection plane positive semidefinite, for planes
+  through the blocks and for planes between them? If so for one kind of plane, the model has a Hilbert space and a
+  self-adjoint step of time. *Kill:* a negative eigenvalue for both kinds of plane at the beta of the ordered phases.
+- **S3d. The 3D model with one axis as time (added after S3c, before its runs).** One director per block, a pair of
+  neighbours along axis a costs J when equal and not a (J = 4 beta in units of D). This is a theory in 2 + 1 dimensions.
+  Known from the other repository (toymodel_v16, S24): staggered order near J = 1.45, a growing correlation length, a large
+  quartic anisotropy. Questions: (a) the exact step of time: is it self-adjoint, and what is the sign of its spectrum?
+  (b) is the transition continuous, and is its class that of the three-state Potts antiferromagnet, O(2)? (c) in the
+  ordered phase, is the angle of the staggered order free on large scales (a light field)? (d) the law ties the director
+  to directions of space: does that tie survive at large scales?
+  *Kill for (b):* two separate peaks that sharpen with L. *Kill for (c):* the angle is pinned more strongly as L grows
+  just below the transition. *Reading of (d), fixed now:* the ratio of the correlation of the component along the wave
+  vector's own axis to the one across it, at the smallest wave vector; going to 1 with L means the tie dies out.
 - **S4. Orientations (D3).** The 24 × 24 and 192 × 192 matrices that take the distribution of frames at one level to the
   next; their spectra; the stationary distribution. Then, in each tile's own frame, the distribution of the axis along
   which each of its contacts lies.
@@ -181,6 +209,19 @@ Details and numbers: [`README.md`](README.md).
   P\* occur inside supertiles (88 of 228 for N = 4 class 0). N = 4: **kill condition met.** The block has
   15,610,118,760 markings, more than 12^8; fillings are not a variable on blocks. The variable in 4D is the frame of
   each chair, with a hard condition inside the block and D across faces.
+- **S3b.** Done, no kill condition met. (a) One law for all contacts, the same for N = 4 classes 0, 1 and 5. (b) D = 0
+  states exist. (c) Two ordered phases: one pairing of the four axes everywhere (beta about 0.185 to 0.55), then a
+  checkerboard of pairing blocks and axis blocks. This corrects S3: 82.5% of the 4D block's markings carry one of three
+  block states. The plan's comparison of N = 3 with the director model was made only as an exact check at L = 2.
+- **S3c.** Done, **both kill conditions met for the full 4D model.** (a) A wall between pairings costs the same in every
+  direction: the pairing is not a director. (b) The full model is not reflection positive for either kind of plane. The
+  model restricted to pairing blocks is, for planes through the blocks, and has a self-adjoint step of time with three
+  states per block of space. Its transition is a jump (beta 0.168 to 0.1685, L up to 10), so it has no continuum limit there.
+- **S3d.** Done. (a) The step of time is self-adjoint with a negative second eigenvalue; two steps are positive. (b) Kill
+  condition not met: the transition is continuous, J = 1.444, nu = 0.70 +- 0.02; whether it is O(2) is not decided.
+  (c) **Kill condition met** from J = 1.55 up (1.50 not resolved): the angle is pinned at long distance, so the ordered
+  phase has a light field, not a massless one. (d) The tie to directions of space stays near 3.4 at the transition up to
+  L = 48. All of this is 2 + 1 dimensional.
 - **Not done.** N = 4 erasure at r = 2; S1 and S2 for N = 4 classes 1 and 5; S4, S5.
 - **Note made before S3.** Prices of touching tiles on different diagonals do not add
   (708 of 1915 pairs, N = 3), so the law between blocks may be a law between chains.
