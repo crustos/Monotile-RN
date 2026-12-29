@@ -132,6 +132,28 @@ have not been reviewed. A stage that works for N = 3 and fails for N = 4 is repo
   *Kill for (a):* dF/dr does not fall with r. *Kill for (b):* L^2 dF/dr at fixed r/L goes to zero as L grows at
   J = 1.444, or behaves the same at J = 1.0. *Kill for (c):* F_3 / F_2 differs from 2 by more than its error.
   *Kill for (d):* the tensions of the three states agree within errors.
+- **S5b. Hinges that move (added after S5a, before its runs).** All two-sheet covers of the torus branched along lines between
+  the blocks: a variable U = 0, 1 on every link says whether it changes sheet. A square with an odd number of changes is
+  a unit of hinge, deficit -360 degrees; hinges are closed lines and may bend, meet, appear and vanish. Weight:
+  exp(-J D - mu_a (length of hinge along axis a)); mu is the bare Regge coefficient, 2 pi kappa. J = 0 is Z2 gauge theory in
+  three dimensions. Questions: (a) in an ordered director state, do moving hinges avoid the missing director's axis?
+  (b) do hinges act back: with hinges made cheap along one axis only, do the three classes of ordered state stop being
+  equally likely, and in the direction S5a implies (missing director along the cheap axis less likely)? (c) does the
+  critical point of the directors survive when the geometry fluctuates?
+  *Kill for (a):* hinge densities along the three axes agree within errors in every ordered state. *Kill for (b):* the
+  class shares stay at 1/3 within errors, or move the other way. *Kill for (c):* at every mu where hinges fill more than 1%
+  of the squares, the director transition is a jump or is gone.
+  Positive deficits need complexes other than covers and are left for a later stage.
+- **S5c. The director on the slices of the 3+1 engine (added after S5b, before its runs).** The slices of toymodel_v16's history
+  engine are cube complexes, and its S8 and S9 give one director per cube, so the map is exact. First with the geometry held
+  fixed. *Prediction, from carrying the ordered state of S3d around an edge where k cubes meet:* for even k it returns to itself; for odd
+  k (deficit an odd multiple of 90 degrees) it does so only if the missing director lies along the edge. Questions: (a) is the
+  prediction exact? (b) how common are odd edges on the engine's slices, and can a slice carry D = 0? (c) do directors
+  order in any way on the slices, measured by the overlap of two independent copies on the same slice, which sees every order,
+  staggered or not? (d) if not, does order come back when each cube is divided into m^3 cubes, so that curvature lies on lines
+  far apart?
+  *Kill for (a):* an ordered state with its missing director off an odd edge has the same energy as one along it. *Kill for (c),
+  meaning that S3d's continuum limit does not carry over to the engine:* N <overlap^2> stays bounded as N grows, at every J.
 - **S5. Curvature (D2). Only if S3 gives a law.** The smallest closed complexes with hinges of degree 3 and 5 (in 3D
   the ones already used in the other repository; in 4D the boundary of the 5-cube), blocks with states, H minimised
   exactly or by annealing.
@@ -238,6 +260,14 @@ Details and numbers: [`README.md`](README.md).
   L^-2 g(r/L) for L = 8, 16, 24, and not at J = 1.0 (kill not met); any critical field does this. (c) **Kill condition met:**
   F_3 / F_2 = 1.605 +- 0.010, not 2, so the induced term is not linear in the deficit. (d) In the ordered phase a hinge along the
   missing director costs two to three times more than along the others (kill not met).
+- **S5b.** Done, no kill condition met. (a) Moving hinges are about 1% rarer along the missing director's axis, in every ordered
+  state. (b) Hinges cheap along one axis make the state with that missing director rarer (0.250 +- 0.020 against 1/3 at L = 12),
+  dear ones more frequent (0.497 +- 0.028). (c) The director transition stays continuous with 10% and 35% of the squares
+  carrying a hinge, at lower J (1.375, 1.33). The curvature is a Z2 gauge field with no long-range field of its own.
+- **S5c.** Done. (a) The prediction is exact: edges with an odd number of cubes admit only the ordered states whose missing director lies along
+  them. (b) 86% to 89% of the edges on the engine's slices are odd; every slice still has a state with D = 0. (c) **Kill condition met:** n
+  <overlap^2> stays between 1 and 3 from 314 to 1222 cubes at every J, so S3d's continuum limit does not carry over to the
+  engine. (d) Dividing each cube into m^3 brings order back in part (m = 3, 4).
 - **Not done.** N = 4 erasure at r = 2; S1 and S2 for N = 4 classes 1 and 5; S4, S5.
 - **Note made before S3.** Prices of touching tiles on different diagonals do not add
   (708 of 1915 pairs, N = 3), so the law between blocks may be a law between chains.

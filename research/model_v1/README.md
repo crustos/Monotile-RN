@@ -16,6 +16,8 @@ and **has not been reviewed by the author**. Every N = 4 line below carries that
 | `m1_time.py` | S3c | `python3 research/model_v1/m1_time.py exact`, `run` (`--tests`; needs gcc) | 1 min; 90 min |
 | `m1_director.py`, `c/director.c` | S3d | `python3 research/model_v1/m1_director.py exact`, `scan`, `fit` (`--tests`; needs gcc, `exact` and `fit` need scipy) | 2 min; 2 h; 5 s |
 | `m1_hinge.py`, `c/hinge.c` | S5a | `python3 research/model_v1/m1_hinge.py run`, `ordered` (`--tests`; needs gcc) | 2.5 h; 10 min |
+| `m1_cover.py`, `c/cover.c` | S5b | `python3 research/model_v1/m1_cover.py critical`, `directions` (`--tests`; needs gcc) | 80 min; 40 min |
+| `m1_slices.py`, `c/graph.c` | S5c | `python3 research/model_v1/m1_slices.py holonomy`, `census`, `order` (`--tests`; needs gcc, `census` needs python-sat); `engine PATH` remakes `slices_engine.json.gz` from spectre-monotile-py | 1 min; 10 s; 17 min; 25 min |
 
 `cache/` holds P\* for each rule after the first run and is not committed.
 
@@ -439,7 +441,125 @@ missing one. F(4) for a hinge pair along axis 2, slit across axis 1, L = 12, mea
   change of the state was simulated.
 - **Limits.** One size, two values of J, deficits of −360 degrees only, hinges held fixed.
 
-## What S1 to S5a say together
+## S5b. Hinges that move
+
+**Setting.** All two-sheet covers of the torus, branched along lines between the blocks. A variable on every link says whether the link
+changes sheet; a square with an odd number of changes is a unit of hinge (deficit −360 degrees). Hinges are closed lines and may bend,
+meet, appear and vanish. The weight is exp(−J D − mu_a · length along axis a). At J = 0 this is Z2 gauge theory in three
+dimensions. Checked against the sum over all 2^24 link settings at L = 2 (J = 0), and against S3d with hinges forbidden.
+
+**None of the three kill conditions is met.**
+
+### (a) Hinges avoid the axis of the missing director, weakly (Numeric)
+
+Hinge units per square, J = 3, L = 8, averaged over the three ordered states:
+
+| mu | along the missing director | along the other two | difference |
+|---|---|---|---|
+| 1.0 | 0.2463 | 0.2480 | −0.7% |
+| 1.4 | 0.1007 | 0.1015 | −0.8% |
+| 1.55 | 0.0171 | 0.0173 | −1.1% |
+
+- The sign is the same in all three states, at every mu, at J = 5 and at L = 12. At mu = 1.0 and 1.4 the difference is many errors wide.
+- The effect is far smaller than the factor of 2 to 3 found for a straight hinge pair in S5a. Moving hinges are short crumpled loops or
+  a dense network, and each unit of length feels its neighbours more than the director.
+
+### (b) Hinges act back on the director state (Numeric)
+
+With hinges cheap or dear along axis 2 only, share of time in the state whose missing director is 2 (1/3 when the axes are equal), J = 3:
+
+| mu along 0, 1, 2 | L = 8 | L = 12 |
+|---|---|---|
+| 1.6, 1.6, 1.2 (cheap along 2) | 0.292 ± 0.007 | **0.250 ± 0.020** |
+| 1.2, 1.2, 1.6 (dear along 2) | 0.363 ± 0.007 | **0.497 ± 0.028** |
+
+- Both move in the direction S5a implied, and the shift grows with the volume, as it must for an effect per unit of volume.
+- **Caution.** In the control runs with equal mu the L = 8 shares scatter between 0.317 and 0.360, more than their errors allow. The L = 8
+  errors are too small, and the result rests on L = 12.
+- (a) and (b) are not independent: the change of the share with mu_2 is fixed by the difference of the densities in (a).
+
+### (c) The critical point survives and moves (Numeric, L = 8 to 24)
+
+| mu | squares with a hinge | critical J |
+|---|---|---|
+| no hinges (S3d) | 0 | 1.444 |
+| 1.4 | 10% | about 1.375 |
+| 0.6 | 35% | about 1.33 |
+
+- At both mu the curves of the fourth-moment ratio for the four sizes cross, near the value 1.30 of S3d, and every histogram of the order has a
+  single peak. So the transition is continuous with 10% and with 35% of the squares carrying curvature. Exponents were not fitted.
+- **Moving hinges make the directors order more easily**: critical J falls as hinges are added.
+
+### What this is and is not
+
+- It is a model where matter and curvature both fluctuate, act on each other, and keep a continuum limit.
+- **It is not gravity.** The curvature comes in one size, −360 degrees, and is a Z2 gauge field: away from its own transition its
+  fluctuations are short-ranged. Nothing here plays the part of a gravitational wave or gives a long-range force from the
+  geometry itself. The hinge density hardly responds to J.
+- Positive curvature is absent, since covers have none.
+
+## S5c. The director on the slices of the 3+1 engine
+
+**The map is exact.** The space slices of the history engine (toymodel_v16, S12 to S41) are closed complexes of cubes, and S8 and S9 there show that
+decorated tilings are one director per cube. Here the geometry is held fixed: slices are taken from the engine, directors are put
+on them. `slices_engine.json.gz` holds 12 snapshots of three histories (T = 20, N4 = 4000 and 12000, delta = −1 and −1.5; slices of 314 to 1222
+cubes are the largest of each). The N4 = 12000 run is short and its overall shape is not in equilibrium.
+
+### (a) A rule for curvature and order. Exact; kill condition not met
+
+Carry the ordered state of S3d (one director on even cubes, another on odd ones) around an edge where k cubes meet.
+
+- **k even:** all six states return to themselves.
+- **k odd** (deficit an odd multiple of 90 degrees): only the two states whose **missing director lies along the edge** return. The quarter turn left
+  over exchanges two directors, the odd number of steps exchanges even and odd, and the two cancel only for that state.
+
+**Numeric check.** Two spaces with all their odd edges along one circle, against flat space and the round box boundary, where they run in every
+direction (J = 1.6 unless said; the critical J of flat space is 1.444):
+
+| space | cubes | squared overlap of two copies | share of the director along the lines, J = 4 |
+|---|---|---|---|
+| flat torus | 512 | 0.0471 ± 0.0003 | 0.332 ± 0.002 |
+| cube surface x circle (k = 3) | 2592 | 0.0412 ± 0.0002 | **0.246 ± 0.002** |
+| L surface x circle (k = 3 and 5) | 2688 | 0.0419 ± 0.0004 | **0.251 ± 0.002** |
+| boundary of the 4-box (k = 3, all directions) | 1000 | **0.0031** | 0.335 ± 0.001 |
+
+This preference is the opposite of the one in S5a and S5b, where hinges of −360 degrees avoid the missing director. There the state is
+allowed either way and only the cost differs; here the other states are forbidden.
+
+### (b) The engine's slices are full of odd edges (Exact, 12 slices)
+
+- **86% to 89% of all edges have odd k**, most of them k = 3.
+- Every slice still has a state with D = 0 (SAT). So curvature does not force defects; it forbids the ordered pattern.
+
+### (c) Directors do not order on the engine's slices. Kill condition met
+
+n times the squared overlap of two independent copies: about 1 for no order, growing like n for any order, staggered or not.
+
+| space | cubes | J = 1.6 | J = 2.5 | J = 4 |
+|---|---|---|---|---|
+| flat torus | 216, 512, 1728 | 12, 24, 68 | 33, 74, 234 | 40, 90, 288 |
+| engine slices | 314, 404, 630, 1222 | 1.5, 1.4, 1.4, 1.4 | 2.2, 2.1, 2.1, 2.1 | 2.7, 2.7, 2.9, 2.8 |
+
+- It does not grow with the slice at any J from 1 to 6. The specific heat has a rounded peak near J = 2.5 that does not grow either.
+- **So the continuum limit of S3d does not carry over to the engine as it stands.** On these slices the directors are short-ranged matter.
+
+### (d) Order comes back, in part, when curvature is thinned out (Numeric)
+
+One slice of 314 cubes with every cube divided into m³:
+
+| m | cubes | n x squared overlap at J = 2.5 | if every original cube ordered on its own |
+|---|---|---|---|
+| 1 | 314 | 2.2 | |
+| 2 | 2512 | 3.7 | 1.1 |
+| 3 | 8478 | 54 ± 8 | 3.7 |
+| 4 | 20096 | 250 ± 33 | 8.7 |
+
+- At m = 4 ordered regions reach over tens of the original cubes. Full order as in flat space would give about 2700.
+- At J = 4 and 6 the values for divided slices fall again. Those runs start from random directors and are probably stuck, so they are not used.
+- **Meaning.** The matter needs a scale of its own, finer than the scale at which the geometry fluctuates. That is an extra assumption, not
+  something the model gives.
+
+## What S1 to S5c say together
 
 1. With the cells kept, the marking of a supertile has no freedom at all: one frame fixes a patch of any size.
 2. A wrong marking of a region of any size measured costs a fixed, small number of contacts (H). In three dimensions that
@@ -456,13 +576,18 @@ missing one. F(4) for a hinge pair along axis 2, slit across axis 1, L = 12, mea
 8. Curvature and the director act on each other in the 3D model. A hinge has a finite cost; at the critical point hinges attract at
    long range; in the ordered phase the cost depends on the direction of the hinge against the director state. The cost is
    not proportional to the deficit, so this is not the Regge action.
+9. With hinges free to move, both directions of that action are seen directly, weakly, and the critical point of the directors
+   survives. The curvature itself carries no long-range field.
+10. Curvature of odd multiples of 90 degrees allows an ordered state only if its missing director lies along the hinge. The 3+1
+    engine's slices have such hinges on almost nine edges in ten, and there the directors do not order. The two halves of the programme,
+    a geometry that fluctuates freely and matter with a continuum limit, do not yet fit together at one scale.
 
 **Hypothesis** (not tested): for N = 3 the chains of S2 and the director of S3 are the same degree of freedom seen under
 H and under D.
 
 ## Not done
 
-- S4 (orientations). S5a with hinges that move, with small or positive deficits, and with hinges at other places in the blocks.
+- S4 (orientations). S5 with small or positive deficits, and with hinges at other places in the blocks.
 - S3b: the order of the first change in the full model; the second change at L = 6; correlation lengths; the model on curved complexes;
   waves of the 3D model in time as
   against space; whether its critical point is O(2).
