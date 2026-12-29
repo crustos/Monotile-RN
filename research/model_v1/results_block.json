@@ -1,0 +1,353 @@
+[
+ {
+  "rule": "N3",
+  "P_star": 44,
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "occurring": [
+   21,
+   30,
+   30,
+   30,
+   30
+  ],
+  "inside_per_contact": [
+   [
+    3,
+    3
+   ]
+  ],
+  "across_per_contact": {
+   "0": [
+    [
+     9,
+     7
+    ]
+   ],
+   "1": [
+    [
+     9,
+     7
+    ]
+   ],
+   "2": [
+    [
+     9,
+     7
+    ]
+   ]
+  },
+  "facing_pairs_per_face": 4,
+  "frame_pairs": 9,
+  "fillings": 3,
+  "director_axis_and_rotations_fixing": [
+   [
+    1,
+    8
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    2,
+    8
+   ]
+  ],
+  "H_across": {
+   "0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "1": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "2": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "D_across": {
+   "0": [
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4
+    ]
+   ],
+   "1": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     4
+    ]
+   ],
+   "2": [
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "H_zero_everywhere": true,
+  "director_law_for_D": true
+ },
+ {
+  "rule": "N4_class0",
+  "P_star": 228,
+  "levels": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "occurring": [
+   56,
+   86,
+   88,
+   88
+  ],
+  "inside_per_contact": [
+   [
+    72,
+    72
+   ]
+  ],
+  "across_per_contact": {
+   "0": [
+    [
+     144,
+     78
+    ]
+   ],
+   "1": [
+    [
+     144,
+     78
+    ]
+   ],
+   "2": [
+    [
+     144,
+     78
+    ]
+   ],
+   "3": [
+    [
+     144,
+     78
+    ]
+   ]
+  },
+  "facing_pairs_per_face": 8,
+  "frame_pairs": 144,
+  "markings_of_a_cycle_of_4_chairs": [
+   1512,
+   1512,
+   1512,
+   1512
+  ],
+  "markings_of_8_chairs_on_a_3cube": 340632,
+  "markings_of_the_block": 15610118760,
+  "markings_of_the_block_occurring_only": 15610118760,
+  "bound_12_to_the_8": 429981696,
+  "more_than_bound": true,
+  "across_distinct_rows": 9
+ },
+ {
+  "rule": "N4_class1",
+  "P_star": 217,
+  "levels": [
+   1,
+   2,
+   3
+  ],
+  "occurring": [
+   56,
+   86,
+   88
+  ],
+  "inside_per_contact": [
+   [
+    72,
+    72
+   ]
+  ],
+  "across_per_contact": {
+   "0": [
+    [
+     144,
+     78
+    ]
+   ],
+   "1": [
+    [
+     144,
+     78
+    ]
+   ],
+   "2": [
+    [
+     144,
+     78
+    ]
+   ],
+   "3": [
+    [
+     144,
+     78
+    ]
+   ]
+  },
+  "facing_pairs_per_face": 8,
+  "frame_pairs": 144,
+  "markings_of_a_cycle_of_4_chairs": [
+   1512,
+   1512,
+   1512,
+   1512
+  ],
+  "markings_of_8_chairs_on_a_3cube": 340632,
+  "markings_of_the_block": 15610118760,
+  "markings_of_the_block_occurring_only": 15610118760,
+  "bound_12_to_the_8": 429981696,
+  "more_than_bound": true,
+  "across_distinct_rows": 9
+ },
+ {
+  "rule": "N4_class5",
+  "P_star": 234,
+  "levels": [
+   1,
+   2,
+   3
+  ],
+  "occurring": [
+   56,
+   86,
+   88
+  ],
+  "inside_per_contact": [
+   [
+    72,
+    72
+   ]
+  ],
+  "across_per_contact": {
+   "0": [
+    [
+     144,
+     78
+    ]
+   ],
+   "1": [
+    [
+     144,
+     78
+    ]
+   ],
+   "2": [
+    [
+     144,
+     78
+    ]
+   ],
+   "3": [
+    [
+     144,
+     78
+    ]
+   ]
+  },
+  "facing_pairs_per_face": 8,
+  "frame_pairs": 144,
+  "markings_of_a_cycle_of_4_chairs": [
+   1512,
+   1512,
+   1512,
+   1512
+  ],
+  "markings_of_8_chairs_on_a_3cube": 340632,
+  "markings_of_the_block": 15610118760,
+  "markings_of_the_block_occurring_only": 15610118760,
+  "bound_12_to_the_8": 429981696,
+  "more_than_bound": true,
+  "across_distinct_rows": 9
+ }
+]

@@ -1,0 +1,498 @@
+[
+ {
+  "rule": "N3",
+  "level": 5,
+  "interior": 27045,
+  "single": {
+   "cost_histogram": {
+    "2": 16374,
+    "4": 37716
+   },
+   "least_cost_per_tile": {
+    "2": 8187,
+    "4": 18858
+   },
+   "share_of_contacts_bad": [
+    0.25,
+    0.571
+   ],
+   "by_child_and_degree": {
+    "child 0, 8 neighbours": [
+     2
+    ],
+    "child 1, 7 neighbours": [
+     4
+    ],
+    "child 1, 8 neighbours": [
+     2
+    ],
+    "child 2, 7 neighbours": [
+     4
+    ],
+    "child 2, 8 neighbours": [
+     2
+    ],
+    "child 3, 7 neighbours": [
+     4
+    ],
+    "child 3, 8 neighbours": [
+     2
+    ],
+    "child 4, 7 neighbours": [
+     4
+    ],
+    "child 4, 8 neighbours": [
+     2
+    ],
+    "child 5, 7 neighbours": [
+     4
+    ],
+    "child 5, 8 neighbours": [
+     2
+    ],
+    "child 6, 7 neighbours": [
+     4
+    ],
+    "child 6, 8 neighbours": [
+     2
+    ],
+    "child 7, 7 neighbours": [
+     4
+    ],
+    "child 7, 8 neighbours": [
+     2
+    ]
+   }
+  },
+  "pairs": {
+   "pairs": 400,
+   "cheaper_than_cheapest_single": 0,
+   "cheaper_than_sum": 173,
+   "least": 2,
+   "examples": []
+  },
+  "pairs_additive": {
+   "different diagonals, prices add": 1207,
+   "different diagonals, prices do not add": 708,
+   "same diagonal, prices do not add": 66
+  },
+  "walls": [
+   {
+    "m": 1,
+    "tiles": 8,
+    "supertiles_inside": 2765,
+    "turned": 30,
+    "surface_contacts": [
+     25,
+     26,
+     32
+    ],
+    "cases": {
+     "rotation of order 3, 2 tiles changed, 2 bad on the surface, 0 bad inside": 24,
+     "rotation of order 3, 2 tiles changed, 4 bad on the surface, 0 bad inside": 36
+    }
+   },
+   {
+    "m": 2,
+    "tiles": 64,
+    "supertiles_inside": 225,
+    "turned": 30,
+    "surface_contacts": [
+     97,
+     98,
+     104
+    ],
+    "cases": {
+     "rotation of order 3, 4 tiles changed, 2 bad on the surface, 0 bad inside": 24,
+     "rotation of order 3, 4 tiles changed, 4 bad on the surface, 0 bad inside": 36
+    }
+   },
+   {
+    "m": 3,
+    "tiles": 512,
+    "supertiles_inside": 11,
+    "turned": 11,
+    "surface_contacts": [
+     386,
+     392
+    ],
+    "cases": {
+     "rotation of order 3, 8 tiles changed, 2 bad on the surface, 0 bad inside": 22
+    }
+   }
+  ],
+  "whole_patch_turned": {
+   "rotations": 3,
+   "all_good": true,
+   "distinct_markings": 3
+  },
+  "chain": [
+   {
+    "m": 1,
+    "end_prices": {
+     "1 and 1": 12,
+     "1 and 3": 18
+    }
+   },
+   {
+    "m": 2,
+    "end_prices": {
+     "1 and 1": 12,
+     "1 and 3": 18
+    }
+   },
+   {
+    "m": 3,
+    "end_prices": {
+     "1 and 1": 11
+    }
+   }
+  ],
+  "seconds": 23
+ },
+ {
+  "rule": "N4_class0",
+  "level": 3,
+  "interior": 1362,
+  "single": {
+   "cost_histogram": {
+    "1": 2062,
+    "2": 2961,
+    "3": 2224,
+    "4": 3824,
+    "5": 1106,
+    "10": 765,
+    "12": 1530,
+    "15": 510
+   },
+   "least_cost_per_tile": {
+    "1": 856,
+    "2": 251,
+    "10": 255
+   },
+   "share_of_contacts_bad": [
+    0.111,
+    0.938
+   ],
+   "by_child_and_degree": {
+    "child 0, 16 neighbours": [
+     10
+    ],
+    "child 1, 10 neighbours": [
+     2
+    ],
+    "child 2, 9 neighbours": [
+     1
+    ],
+    "child 2, 10 neighbours": [
+     2
+    ],
+    "child 3, 9 neighbours": [
+     1
+    ],
+    "child 3, 10 neighbours": [
+     2
+    ],
+    "child 4, 9 neighbours": [
+     1
+    ],
+    "child 4, 10 neighbours": [
+     2
+    ],
+    "child 5, 9 neighbours": [
+     1
+    ],
+    "child 5, 10 neighbours": [
+     2
+    ],
+    "child 6, 9 neighbours": [
+     1
+    ],
+    "child 6, 10 neighbours": [
+     2
+    ],
+    "child 7, 9 neighbours": [
+     1
+    ],
+    "child 7, 10 neighbours": [
+     2
+    ],
+    "child 8, 9 neighbours": [
+     1
+    ],
+    "child 8, 10 neighbours": [
+     2
+    ],
+    "child 9, 9 neighbours": [
+     1
+    ],
+    "child 9, 10 neighbours": [
+     2
+    ],
+    "child 10, 9 neighbours": [
+     1
+    ],
+    "child 10, 10 neighbours": [
+     2
+    ],
+    "child 11, 9 neighbours": [
+     1
+    ],
+    "child 11, 10 neighbours": [
+     2
+    ],
+    "child 12, 9 neighbours": [
+     1
+    ],
+    "child 12, 10 neighbours": [
+     2
+    ],
+    "child 13, 9 neighbours": [
+     1
+    ],
+    "child 13, 10 neighbours": [
+     2
+    ],
+    "child 14, 9 neighbours": [
+     1
+    ],
+    "child 14, 10 neighbours": [
+     2
+    ],
+    "child 15, 9 neighbours": [
+     1
+    ],
+    "child 15, 10 neighbours": [
+     2
+    ]
+   }
+  },
+  "pairs": {
+   "pairs": 400,
+   "cheaper_than_cheapest_single": 0,
+   "cheaper_than_sum": 59,
+   "least": 2,
+   "examples": []
+  },
+  "pairs_additive": {
+   "prices add": 220,
+   "prices do not add": 284
+  },
+  "walls": [
+   {
+    "m": 1,
+    "tiles": 16,
+    "supertiles_inside": 26,
+    "turned": 26,
+    "surface_contacts": [
+     66,
+     80
+    ],
+    "cases": {
+     "rotation of order 2, 10 tiles changed, 10 bad on the surface, 0 bad inside": 45,
+     "rotation of order 2, 10 tiles changed, 2 bad on the surface, 0 bad inside": 33,
+     "rotation of order 3, 12 tiles changed, 12 bad on the surface, 0 bad inside": 90,
+     "rotation of order 3, 12 tiles changed, 2 bad on the surface, 0 bad inside": 66,
+     "rotation of order 3, 15 tiles changed, 15 bad on the surface, 0 bad inside": 30,
+     "rotation of order 3, 15 tiles changed, 2 bad on the surface, 0 bad inside": 22
+    }
+   }
+  ],
+  "whole_patch_turned": {
+   "rotations": 12,
+   "all_good": true,
+   "distinct_markings": 12
+  },
+  "seconds": 12
+ },
+ {
+  "rule": "N4_class0",
+  "level": 4,
+  "interior": 38738,
+  "single": {
+   "cost_histogram": {
+    "1": 78702,
+    "2": 60463,
+    "3": 68720,
+    "4": 112406,
+    "5": 60782,
+    "10": 12285,
+    "12": 24570,
+    "15": 8190
+   },
+   "least_cost_per_tile": {
+    "1": 30552,
+    "2": 4091,
+    "10": 4095
+   },
+   "share_of_contacts_bad": [
+    0.111,
+    0.938
+   ],
+   "by_child_and_degree": {
+    "child 0, 16 neighbours": [
+     10
+    ],
+    "child 1, 9 neighbours": [
+     1
+    ],
+    "child 1, 10 neighbours": [
+     2
+    ],
+    "child 2, 9 neighbours": [
+     1
+    ],
+    "child 2, 10 neighbours": [
+     2
+    ],
+    "child 3, 9 neighbours": [
+     1
+    ],
+    "child 3, 10 neighbours": [
+     2
+    ],
+    "child 4, 9 neighbours": [
+     1
+    ],
+    "child 4, 10 neighbours": [
+     2
+    ],
+    "child 5, 9 neighbours": [
+     1
+    ],
+    "child 5, 10 neighbours": [
+     2
+    ],
+    "child 6, 9 neighbours": [
+     1
+    ],
+    "child 6, 10 neighbours": [
+     2
+    ],
+    "child 7, 9 neighbours": [
+     1
+    ],
+    "child 7, 10 neighbours": [
+     2
+    ],
+    "child 8, 9 neighbours": [
+     1
+    ],
+    "child 8, 10 neighbours": [
+     2
+    ],
+    "child 9, 9 neighbours": [
+     1
+    ],
+    "child 9, 10 neighbours": [
+     2
+    ],
+    "child 10, 9 neighbours": [
+     1
+    ],
+    "child 10, 10 neighbours": [
+     2
+    ],
+    "child 11, 9 neighbours": [
+     1
+    ],
+    "child 11, 10 neighbours": [
+     2
+    ],
+    "child 12, 9 neighbours": [
+     1
+    ],
+    "child 12, 10 neighbours": [
+     2
+    ],
+    "child 13, 9 neighbours": [
+     1
+    ],
+    "child 13, 10 neighbours": [
+     2
+    ],
+    "child 14, 9 neighbours": [
+     1
+    ],
+    "child 14, 10 neighbours": [
+     2
+    ],
+    "child 15, 9 neighbours": [
+     1
+    ],
+    "child 15, 10 neighbours": [
+     2
+    ]
+   }
+  },
+  "pairs": {
+   "pairs": 400,
+   "cheaper_than_cheapest_single": 0,
+   "cheaper_than_sum": 59,
+   "least": 2,
+   "examples": []
+  },
+  "pairs_additive": {
+   "prices add": 270,
+   "prices do not add": 421
+  },
+  "walls": [
+   {
+    "m": 1,
+    "tiles": 16,
+    "supertiles_inside": 1362,
+    "turned": 30,
+    "surface_contacts": [
+     65,
+     66,
+     80
+    ],
+    "cases": {
+     "rotation of order 2, 10 tiles changed, 1 bad on the surface, 0 bad inside": 18,
+     "rotation of order 2, 10 tiles changed, 10 bad on the surface, 0 bad inside": 6,
+     "rotation of order 2, 10 tiles changed, 2 bad on the surface, 0 bad inside": 39,
+     "rotation of order 2, 10 tiles changed, 3 bad on the surface, 0 bad inside": 27,
+     "rotation of order 3, 12 tiles changed, 1 bad on the surface, 0 bad inside": 18,
+     "rotation of order 3, 12 tiles changed, 12 bad on the surface, 0 bad inside": 12,
+     "rotation of order 3, 12 tiles changed, 2 bad on the surface, 0 bad inside": 78,
+     "rotation of order 3, 12 tiles changed, 3 bad on the surface, 0 bad inside": 2,
+     "rotation of order 3, 12 tiles changed, 4 bad on the surface, 0 bad inside": 68,
+     "rotation of order 3, 12 tiles changed, 5 bad on the surface, 0 bad inside": 2,
+     "rotation of order 3, 15 tiles changed, 15 bad on the surface, 0 bad inside": 4,
+     "rotation of order 3, 15 tiles changed, 2 bad on the surface, 0 bad inside": 26,
+     "rotation of order 3, 15 tiles changed, 3 bad on the surface, 0 bad inside": 2,
+     "rotation of order 3, 15 tiles changed, 4 bad on the surface, 0 bad inside": 26,
+     "rotation of order 3, 15 tiles changed, 5 bad on the surface, 0 bad inside": 2
+    }
+   },
+   {
+    "m": 2,
+    "tiles": 256,
+    "supertiles_inside": 26,
+    "turned": 26,
+    "surface_contacts": [
+     514,
+     528
+    ],
+    "cases": {
+     "rotation of order 2, 104 tiles changed, 10 bad on the surface, 0 bad inside": 15,
+     "rotation of order 2, 104 tiles changed, 2 bad on the surface, 0 bad inside": 11,
+     "rotation of order 2, 108 tiles changed, 10 bad on the surface, 0 bad inside": 30,
+     "rotation of order 2, 108 tiles changed, 2 bad on the surface, 0 bad inside": 22,
+     "rotation of order 3, 134 tiles changed, 12 bad on the surface, 0 bad inside": 30,
+     "rotation of order 3, 134 tiles changed, 2 bad on the surface, 0 bad inside": 22,
+     "rotation of order 3, 138 tiles changed, 12 bad on the surface, 0 bad inside": 60,
+     "rotation of order 3, 138 tiles changed, 2 bad on the surface, 0 bad inside": 44,
+     "rotation of order 3, 176 tiles changed, 15 bad on the surface, 0 bad inside": 30,
+     "rotation of order 3, 176 tiles changed, 2 bad on the surface, 0 bad inside": 22
+    }
+   }
+  ],
+  "whole_patch_turned": {
+   "rotations": 12,
+   "all_good": true,
+   "distinct_markings": 12
+  },
+  "seconds": 78
+ }
+]

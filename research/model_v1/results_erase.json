@@ -1,0 +1,226 @@
+[
+ {
+  "rule": "N3",
+  "level": 4,
+  "tiles": 4096,
+  "interior": 2765,
+  "max_depth": 5,
+  "radii": {
+   "1": {
+    "centres": 1502,
+    "used": 200,
+    "ball_tiles": [
+     8,
+     9
+    ],
+    "counts": {
+     "1": 200
+    },
+    "by_propagation": 200,
+    "max_rounds": 1,
+    "fixed_by_outside_alone": 0,
+    "mean_frames_left_by_outside": 1.242
+   },
+   "2": {
+    "centres": 764,
+    "used": 200,
+    "ball_tiles": [
+     30,
+     41
+    ],
+    "counts": {
+     "1": 200
+    },
+    "by_propagation": 200,
+    "max_rounds": 1,
+    "fixed_by_outside_alone": 0,
+    "mean_frames_left_by_outside": 1.566
+   },
+   "3": {
+    "centres": 209,
+    "used": 200,
+    "ball_tiles": [
+     80,
+     97
+    ],
+    "counts": {
+     "1": 200
+    },
+    "by_propagation": 200,
+    "max_rounds": 1,
+    "fixed_by_outside_alone": 0,
+    "mean_frames_left_by_outside": 1.854
+   },
+   "4": {
+    "centres": 26,
+    "used": 26,
+    "ball_tiles": [
+     174,
+     192
+    ],
+    "counts": {
+     "1": 26
+    },
+    "by_propagation": 26,
+    "max_rounds": 1,
+    "fixed_by_outside_alone": 0,
+    "mean_frames_left_by_outside": 2.073
+   }
+  },
+  "seconds": 1
+ },
+ {
+  "rule": "N4_class0",
+  "level": 3,
+  "tiles": 4096,
+  "interior": 1362,
+  "max_depth": 2,
+  "radii": {
+   "1": {
+    "centres": 173,
+    "used": 173,
+    "ball_tiles": [
+     10,
+     17
+    ],
+    "counts": {
+     "1": 173
+    },
+    "by_propagation": 173,
+    "max_rounds": 1,
+    "fixed_by_outside_alone": 0,
+    "mean_frames_left_by_outside": 2.841
+   },
+   "2": {
+    "centres": 0
+   }
+  },
+  "seconds": 1
+ },
+ {
+  "rule": "N3",
+  "level": 2,
+  "tiles": 64,
+  "markings_for_each_frame_of_one_tile": [
+   1,
+   1,
+   1
+  ],
+  "markings": 3,
+  "by_propagation_alone": true
+ },
+ {
+  "rule": "N3",
+  "level": 3,
+  "tiles": 512,
+  "markings_for_each_frame_of_one_tile": [
+   1,
+   1,
+   1
+  ],
+  "markings": 3,
+  "by_propagation_alone": true
+ },
+ {
+  "rule": "N3",
+  "level": 4,
+  "tiles": 4096,
+  "markings_for_each_frame_of_one_tile": [
+   1,
+   1,
+   1
+  ],
+  "markings": 3,
+  "by_propagation_alone": true
+ },
+ {
+  "rule": "N4_class0",
+  "level": 1,
+  "tiles": 16,
+  "markings_for_each_frame_of_one_tile": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "markings": 12,
+  "by_propagation_alone": true
+ },
+ {
+  "rule": "N4_class0",
+  "level": 2,
+  "tiles": 256,
+  "markings_for_each_frame_of_one_tile": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "markings": 12,
+  "by_propagation_alone": true
+ },
+ {
+  "rule": "N4_class0",
+  "level": 3,
+  "tiles": 4096,
+  "markings_for_each_frame_of_one_tile": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "markings": 12,
+  "by_propagation_alone": true
+ },
+ {
+  "rule": "N3",
+  "level": 2,
+  "tiles": 64,
+  "all_erased": 3,
+  "interior": 11,
+  "interior_erased": 1,
+  "interior_by_propagation": true
+ },
+ {
+  "rule": "N3",
+  "level": 3,
+  "tiles": 512,
+  "all_erased": 3,
+  "interior": 225,
+  "interior_erased": 1,
+  "interior_by_propagation": true
+ },
+ {
+  "rule": "N3",
+  "level": 4,
+  "tiles": 4096,
+  "all_erased": 3,
+  "interior": 2765,
+  "interior_erased": 1,
+  "interior_by_propagation": true
+ }
+]

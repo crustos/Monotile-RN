@@ -1,0 +1,186 @@
+# model_v1: the marking as a variable (plan, revision 0)
+
+Status: nothing run. Stages S0 to S5 below, each with a kill condition set here, before any run. Decisions M1 to M6
+(Section 7) are open, with defaults. Written 28 December 2026.
+
+## 0. Why model_v1, and what it is
+
+The notes D1 to D12 list twelve directions. model_v1 takes the four that use one piece of code and answer one question,
+and leaves the others for later models.
+
+**The question.** A certified tiling has no freedom. Is the marking nevertheless a *variable*: something that can be
+wrong locally at a price, that takes several values on a block of fixed cells, and that obeys a law where blocks meet?
+The three possible answers lead to three different theories.
+
+| answer | what the marking is | which notes continue |
+|---|---|---|
+| it can be changed locally at no cost | a gauge; the 4D markings are one theory | D6, D10 |
+| it can only be changed at a price, and blocks have several states with a law on shared faces | a register with an energy, as in three dimensions | D1, D2 |
+| a block has one state and every change costs the same | a constraint with nothing to vary | none of these; go to D5, D7 |
+
+It is the first model here built on the tile's rule itself: no sum over histories, no matter on a graph, no time.
+
+## 1. What changes from the other repository
+
+| | `spectre-monotile-py` | model_v1 |
+|---|---|---|
+| the rule | Chair44's own decoration, used through child poses | the list P\* of `cert6.closure`, for any dimension |
+| the register in 3D | three fillings of a block, found by search with Chair44 | the three fillings admissible under P\* (`first_facts.py`); to be shown the same |
+| the law on faces | equal directors not normal to the face is the only defect | to be derived from P\*; a test of the whole pipeline |
+| four dimensions | bare hierarchy only (`toymodel_v17`) | the certified markings of `n4/` |
+
+## 2. Objects (Definitions)
+
+- **Rule.** A dimension N, a frame assignment, and its closed set P\* of relative poses. For N = 3 the certified
+  assignment of the paper. For N = 4 a class k of `n4/candidates4.py`.
+- **Tile.** A pose (g, t): a signed permutation and a translation. Its cells are g applied to the chair's cells, moved by 2t.
+- **Patch.** A finite set of tiles with disjoint cells. The level-n patch is all tiles of one level-n supertile.
+- **Contact.** Two tiles that share a facet of a cell. Its kind is their relative pose. It is *good* if the kind is in P\*.
+- **Violations.** H = the number of contacts that are not good. A certified patch has H = 0.
+- **Re-marking.** Replacing a tile's frame g by g q with q an even permutation of the tile's own axes: the cells stay,
+  the frame changes. 3 choices for N = 3, 12 for N = 4. All of S1 to S4 is about re-markings; moving cells comes later.
+- **Block.** The cells {0..3}^N minus the 2^N corner cells: 2^N chairs in one position each, 3 or 12 frames each.
+- **Interior.** A tile all of whose facets are covered by tiles of the patch. Only interior tiles are measured.
+
+## 3. The questions, in order
+
+1. **Is the mark a fixed bit at every size?** One tile's mark is determined by its neighbours (`first_facts.py`). Is the
+   marking of a ball of radius r determined by the tiles outside it, for every r?
+2. **What does a wrong mark cost?** For one tile, for two touching tiles, for a whole supertile re-marked by another
+   solution: how many contacts go bad, and does it depend on what was changed and where?
+3. **How many states has a block, and what is the law between blocks?** In three dimensions the answers are known from
+   the other repository (3, and one sentence). They have to come out of P\* alone. In four dimensions they are not known.
+4. **What does the tiling do with the rule's broken symmetry?** The rule has one transposition; the tiling contains every
+   orientation. Frequencies of orientations, and what a tile sees of the split of its own axes.
+5. **Does curvature force violations?** Only if 3 gives a law. On a complex with hinges of degree other than four, the
+   least H and whether it is a sum over hinges.
+
+## 4. Stages, each with its kill condition
+
+Every stage is run for N = 3 first. The N = 3 rule is a published theorem; the N = 4 markings are our computation and
+have not been reviewed. A stage that works for N = 3 and fails for N = 4 is reported as that.
+
+- **S0. The core, and what is already known.** `m1_core.py`: load a rule and cache its P\* in a file; build a patch; the
+  contact graph with kinds; H; re-markings; interior tiles; the block. Tests: the numbers of `first_facts.py` (24 and 192
+  orientations; 3 fillings of the 3D block; 225 and 1362 interior tiles with one admissible frame each; all frames
+  rotations), and `pair_ok` of the core against `cert3.Rules.pair_ok` on every pair of a level-2 patch.
+  *Kill:* model_v1 does not start if any of those numbers is not reproduced.
+- **S1. Erasure (D8).** Erase the marks of all tiles within r contacts of an interior tile; count the re-markings of
+  the erased set that are good with each other and with the outside. Constraint propagation, then exact search on what
+  is left. N = 3: r = 1 to 4 on level 4. N = 4: r = 1, 2 on level 3.
+  *Kill for "the rule is a code":* some erased set of bounded size has more than one good re-marking, at a rate that
+  does not fall as the patch grows. That is not a failure of the model: it is answer one of Section 0, and S2 then
+  studies those free re-markings.
+- **S2. The price list (D6).** (a) One interior tile given each wrong frame: H, by the tile's position in its supertile.
+  (b) Two touching tiles re-marked together: is any pair cheaper than its two singles? (c) All tiles of one level-m
+  supertile re-marked as another solution would mark them (N = 3: the two other certified assignments; N = 4: a class
+  that differs in one child): H against the surface of the supertile, for m = 1, 2, 3, and against the direction of each
+  face.
+  *Kill:* every re-marking costs a number of contacts that does not depend on what was changed or where (one price
+  per tile, additive, no structure on walls). Then violations carry nothing and answer three of Section 0 holds.
+- **S3. The block and the law on faces (D1).** N = 3: the 3 fillings; two blocks sharing a face in each of the three
+  directions, all 9 pairs of states: which have H = 0, and H otherwise. *Prediction to test:* H ≠ 0 exactly when the two
+  states are equal and their director is not normal to the face. N = 4: the number of fillings of the block by a
+  transfer matrix over one axis of the 4-cube graph (each chair touches four others); its orbits under the rotations
+  that fix the block; then pairs of blocks across each of the four directions.
+  *Kill:* the N = 4 block has one filling; or it has so many that fillings are not a variable on blocks (more than
+  12^8, the square root of all re-markings); or H between two blocks is not a function of their two states.
+  *Check that is not a kill:* if N = 3 does not reproduce the director law, the P\* of the paper and Chair44's own
+  decoration define different registers, and that is a result about the two rules.
+- **S4. Orientations (D3).** The 24 × 24 and 192 × 192 matrices that take the distribution of frames at one level to the
+  next; their spectra; the stationary distribution. Then, in each tile's own frame, the distribution of the axis along
+  which each of its contacts lies.
+  *Kill:* the stationary distribution is uniform and the contact statistics are the same for all four of a tile's own
+  axes. Then the rule's split of the axes leaves no local trace.
+- **S5. Curvature (D2). Only if S3 gives a law.** The smallest closed complexes with hinges of degree 3 and 5 (in 3D
+  the ones already used in the other repository; in 4D the boundary of the 5-cube), blocks with states, H minimised
+  exactly or by annealing.
+  *Kill:* H = 0 is reachable on a complex with hinges of degree other than four; or the least H is not a sum of terms
+  local to hinges; or it is a function of the block states alone, as in 3D.
+
+S0 to S2 are short and exact. S3 decides whether there is a four-dimensional register. S5 is the stage that could
+connect to an action and is the first that needs complexes other than a patch of the tiling.
+
+## 5. What would count as progress
+
+1. The marking of any ball fixed by its outside, in 3D and 4D (S1): the rule is a code, with a statement of how the
+   determination propagates.
+2. A price list with structure (S2): kinds of violation, and a wall between two solutions with a price per face.
+3. The director law of three dimensions derived from P\* alone (S3, N = 3).
+4. A number of states for the 4-cube and a law on its faces (S3, N = 4).
+5. A local trace of the rule's 2 + 2 split in every tile's own frame (S4).
+6. A least H on curved complexes that is local to hinges (S5).
+
+Any of 1 to 5 failing as its kill condition says is a result and is reported as such.
+
+## 6. Known risks, before starting
+
+- **The N = 4 markings are unreviewed.** Hence N = 3 first in every stage, and every N = 4 statement labelled with its class.
+- **Which class.** There are 36 classes and more around them. A result may hold for class 0 only. S2(c) and S3 are
+  repeated for classes 1 and 5 before anything is said about "the 4D rule".
+- **Patches have surfaces.** A level-n patch is a chair-shaped region, and most of its tiles are near the surface: 225 of
+  512 are interior at level 3 in 3D, 1362 of 4096 in 4D. Erased sets and re-marked supertiles must have their whole
+  neighbourhood inside the patch; where a result depends on the level, it is reported at two levels.
+- **Sizes in four dimensions.** Level 3 is 4096 tiles and seconds; level 4 is 65 536 tiles and needs the contact graph
+  built once and stored. Exact counts can blow up (the block passed 3 000 000 partial fillings after 11 of 16 chairs).
+  Where an exact count is out of reach, a bound is reported as a bound.
+- **Re-marking is not the whole freedom.** S1 to S4 keep the cells. A tiling can also differ in its cells (the bare chair
+  tiles space in many ways). Refilling an erased region with tiles in any position is left to a later stage, and no
+  statement about "free bits" from S1 is complete without it.
+- **H counts contacts, not energy.** All contacts are given the same price. A physical decoration would not. Results that
+  depend on the count being unweighted are marked.
+- **The prediction in S3 may be wrong for a simple reason.** Chair44's law was found for its own contact classes; P\*
+  has 44 poses where the hierarchy has 30. The comparison is of two rules, and the plan does not assume they agree.
+
+## 7. Decisions for the author
+
+- **M1. The 3D rule.** The certified assignment of the paper's Figure 2 (default). Tsiokos' own child poses are its
+  conjugate by a cyclic permutation of the axes and give the same results up to renaming.
+- **M2. The 4D rule.** Class 0 of `n4/candidates4.py` (default), then classes 1 and 5 where Section 6 says so.
+- **M3. Whether to run N = 4 stages before the author of the paper has replied.** Default: yes, labelled as in Section 6.
+- **M4. Language.** Python, importing `chairN.py`, `cert3.py`, `cert6.py` and `n4/` unchanged (default). C only for a
+  stage that takes more than about ten minutes in Python, and then checked against the Python on a small case.
+- **M5. Layout.** `research/model_v1/`, modules `m1_*.py`, one `results_*.json` each, tests with `--tests`, a `README.md`
+  with one section per stage in the labels of `research/README.md`. P\* cached in `model_v1/cache/` and not committed.
+- **M6. Order.** S0, then S1 and S2 in one step (they share everything), then S3, stopping for the outcome; S4 at any
+  time (it is independent); S5 only on a law from S3.
+
+## 8. Modules planned
+
+| module | stage | what it will do |
+|---|---|---|
+| `m1_core.py` | S0 | rules, patches, contact graph with kinds, H, re-markings, interior tiles, the block; tests against `first_facts.py` and `cert3.Rules` |
+| `m1_erase.py` | S1 | erased balls and their admissible re-markings |
+| `m1_price.py` | S2 | single tiles, pairs, re-marked supertiles; walls |
+| `m1_block.py` | S3 | fillings of the block, their orbits, the law across a face |
+| `m1_orient.py` | S4 | the frame-to-frame matrices and the contact statistics in a tile's own frame |
+| `m1_curved.py` | S5 | complexes with hinges, minimal H |
+
+## 9. Sources (by name only; none opened for this plan)
+
+Matching rules and local derivability of substitution tilings (Goodman-Strauss). Defects of matching rules in
+quasicrystals. Regge calculus. The Penrose tiling as a code (Li and Boyle). To be read and checked before anything is
+quoted beyond this plan.
+
+## 10. Outcomes
+
+Details and numbers: [`README.md`](README.md).
+
+- **S0.** Done. The numbers of `first_facts.py` are reproduced. Kill condition not met.
+- **S1.** Done for N = 3 (r = 1 to 4) and N = 4 class 0 (r = 1). Every erased ball has one marking, found by propagation
+  alone. A whole patch with all frames erased has 3 (N = 3) or 12 (N = 4) markings, which are the patch turned as a
+  whole. Kill condition for "the rule is a code" not met: answer one of Section 0 holds for re-markings.
+- **S2.** Done. Kill condition not met (prices depend on what and where, and do not add). Result 2 of Section 5 is
+  **negative**: there is no wall with a price per face. Turning a supertile of any size measured costs a fixed number of
+  contacts (2 or 4 for N = 3; 2, 10, 12 or 15 for N = 4 at level 2). For N = 3 the turn changes only the 2^m tiles on
+  the supertile's diagonal, and those tiles are a three-state chain with one unit of H per change of state.
+- **Correction to S2(c).** "Re-marked as another solution would mark them" is not defined under one rule. It was
+  replaced by turning the supertile by a rotation of its own cells.
+- **S3.** Done. N = 3: the prediction holds as a law for D (contacts in P\* of a kind no supertile contains), not for H:
+  under P\* every pair of blocks fits across every face. The plan did not have this distinction; 30 of the 44 kinds of
+  P\* occur inside supertiles (88 of 228 for N = 4 class 0). N = 4: **kill condition met.** The block has
+  15,610,118,760 markings, more than 12^8; fillings are not a variable on blocks. The variable in 4D is the frame of
+  each chair, with a hard condition inside the block and D across faces.
+- **Not done.** N = 4 erasure at r = 2; S1 and S2 for N = 4 classes 1 and 5; S4, S5.
+- **Note made before S3.** Prices of touching tiles on different diagonals do not add
+  (708 of 1915 pairs, N = 3), so the law between blocks may be a law between chains.
