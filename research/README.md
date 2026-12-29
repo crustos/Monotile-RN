@@ -58,6 +58,11 @@ Order we would take them in: D1 (short, exact, decides whether there is a four-d
 together (the same code: what an erased region can be refilled with, and what a wrong mark costs), D3 (one matrix), then
 D2, which is the one that could connect to an action. D4, D5, D7 and D9 to D12 are independent of those.
 
+## Models
+
+- [`model_v1/`](model_v1/PLAN.md): the marking as a variable. Takes D8, D6, D1 and D3, then D2, in six stages with kill
+  conditions. Plan only, nothing run.
+
 ## How the notes meet the walls of the other repository
 
 | wall, and where it was found | note | what the tile offers |
