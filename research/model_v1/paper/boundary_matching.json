@@ -1,0 +1,82 @@
+[
+ {
+  "tiles": 12,
+  "pairs_cut": 22,
+  "touched_inside": 10,
+  "touched_outside": 14,
+  "matching": 10,
+  "S": 10
+ },
+ {
+  "tiles": 28,
+  "pairs_cut": 38,
+  "touched_inside": 17,
+  "touched_outside": 21,
+  "matching": 17,
+  "S": 17
+ },
+ {
+  "tiles": 50,
+  "pairs_cut": 44,
+  "touched_inside": 21,
+  "touched_outside": 27,
+  "matching": 21,
+  "S": 21
+ },
+ {
+  "tiles": 79,
+  "pairs_cut": 61,
+  "touched_inside": 29,
+  "touched_outside": 35,
+  "matching": 29,
+  "S": 29
+ },
+ {
+  "tiles": 113,
+  "pairs_cut": 76,
+  "touched_inside": 37,
+  "touched_outside": 40,
+  "matching": 35,
+  "S": 35
+ },
+ {
+  "tiles": 154,
+  "pairs_cut": 87,
+  "touched_inside": 42,
+  "touched_outside": 49,
+  "matching": 42,
+  "S": 42
+ },
+ {
+  "tiles": 201,
+  "pairs_cut": 97,
+  "touched_inside": 46,
+  "touched_outside": 53,
+  "matching": 45,
+  "S": 45
+ },
+ {
+  "tiles": 314,
+  "pairs_cut": 122,
+  "touched_inside": 63,
+  "touched_outside": 68,
+  "matching": 60,
+  "S": 60
+ },
+ {
+  "tiles": 452,
+  "pairs_cut": 145,
+  "touched_inside": 71,
+  "touched_outside": 81,
+  "matching": 71,
+  "S": 71
+ },
+ {
+  "tiles": 616,
+  "pairs_cut": 169,
+  "touched_inside": 86,
+  "touched_outside": 93,
+  "matching": 84,
+  "S": 84
+ }
+]

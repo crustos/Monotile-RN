@@ -1,0 +1,674 @@
+% chair_directors.tex
+% Build:  python3 make_figures.py; latexmk -pdf chair_directors.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\belowcaptionskip}{5pt}
+\setcounter{tocdepth}{1}
+
+\newcommand{\exact}{\textbf{Exact}}
+\newcommand{\numeric}{\textbf{Numeric}}
+\newcommand{\argu}{\textbf{Argument}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Srel}{S_{\mathrm{rel}}}
+\theoremstyle{definition}
+\newtheorem{result}{Result}
+\newtheorem{proposition}[result]{Proposition}
+
+\title{What Aperiodic Monotiles Supply for Quantum Gravity:\\ Counts, a Lapse, and a Critical Matter Field}
+\author{Brent Hartshorn and James Lockwood}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A tiling by an aperiodic monotile is a state in which almost nothing is left to choose. We collect what such states, and the events that form them, supply toward a quantum theory of gravity. \emph{Counts.} If nothing is fixed at the start, Born's rule is the share of the initial state that a record leaves. A perfect Spectre tiling of $n$ tiles leaves $\log_2 n$ free bits, so its information is a position. A pure state fixed by local operators has an area law; on the Spectre the entropy of a region is the largest number of touching pairs across its boundary that share no tile. \emph{A lapse.} The relative entropy of an excitation is its energy weighted by its distance from the cut. A link that scales the whole local energy follows it, cannot acquire a mass from the matter, makes energy attract energy by the Newtonian law of one dimension, and makes slow, wide packets fall with weight equal to inertia, all with one constant. That link is the local rate of events. \emph{Matter.} The marked chair, a monotile of three dimensions, leaves one three-state director per cube of any space built of cubes, with a law that follows from the matching rule. The directors have a continuous transition at $J=1.444(1)$ and remain tied to the directions of space on every lattice up to $48^3$. Lines of curvature have a finite cost, attract each other at the critical point, and act on the directors as the directors act on them, also when the lines move freely. We prove which curvature an ordered state admits, and what that asks of a fluctuating space. What joins the three parts is criticality. The law that sets the lapse, and matter that stays critical on a freely fluctuating geometry, are still missing, and we say which calculations would decide about them.
+\end{abstract}
+
+{\small\renewcommand{\baselinestretch}{0.8}\selectfont\tableofcontents}
+
+%---------------------------------------------------------------------------------------------------
+\section{Introduction}
+An aperiodic monotile is a single shape that tiles space, but never periodically. In the plane the Spectre is one \cite{smith2023}. In three dimensions there is a chair of seven cubes with marks that force its hierarchy \cite{tsiokos2026,flicker2026}. Such a tiling is an odd kind of order. It follows from a local rule, no shift carries it into itself, and once one knows where in it one stands, all the rest is fixed.
+
+This makes monotiles useful for a question about gravity. The thermodynamic argument obtains Einstein's equations from three ingredients: an entropy proportional to area, a temperature tied to acceleration, and the relation $dS=dQ/T$ \cite{jacobson1995}. In its modular form the entropy is a relative entropy, equal to energy weighted by distance \cite{doraumuch}. Neither argument says what the area is a count of, or what the matter is. A discrete model can be asked both.
+
+We bring together three lines of work. The first treats a measurement as an event that fixes a bit, and a perfect tiling as the state in which nothing is left to fix (Sections~\ref{sec:free} and~\ref{sec:events}). The second asks which ingredients of the thermodynamic argument lattice states have, and what a variable must be like to answer them as a geometry would (Sections~\ref{sec:area} and~\ref{sec:lapse}). The third studies the variable that the three-dimensional monotile leaves free on curved spaces, as a candidate for matter (Sections~\ref{sec:matter} and~\ref{sec:curv}).
+
+The emphasis is on what works, and on why it works: where a statement has a short proof we give it. What does not work is collected in Section~\ref{sec:missing}, and it matters just as much for what should be tried next. Nothing here is yet a theory of gravity.
+
+\paragraph{Labels.} \exact: an identity, a proof, or every case enumerated. \numeric: a computed or sampled number on a finite system. \argu: a deduction with an unproved step. For most tests the outcome that would end the line of work was written down before the computation. Errors in parentheses refer to the last digits.
+
+%---------------------------------------------------------------------------------------------------
+\section{What a monotile leaves free}\label{sec:free}
+\subsection{In the plane: a position}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/tiling.png}
+\caption{The information in a Spectre tiling is a position. (a) A patch of $71$ tiles. A line joins every two tiles that share an edge; this is the \emph{meeting graph}. (b) For a tile taken at random, the entropy of the first $k$ steps of its address in the hierarchy, and $\log_2$ of the mean number of tiles those steps fix. They differ by $2.890$ bits at every level.}\label{fig:tiling}
+\end{figure}
+
+The Spectre tiling is built by a substitution on nine tile types: tiles form supertiles, these form larger ones, without end. Seen from one of its tiles, the tiling is given by that tile's address: its slot in its supertile, that supertile's slot in the next, and so on.
+
+\begin{result}[\exact]\label{res:tiling}
+The number of tiles grows by $4+\sqrt{15}=7.873$ per level. The entropy of the first $k$ steps of an address is $\log_2$ of the number of tiles they fix plus $2.890$ bits, at every level (Table~\ref{tab:tiling}, Figure~\ref{fig:tiling}). A perfect tiling therefore has $\log_2 n$ free bits in a region of $n$ tiles, up to a constant.
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{The address of a random tile: tiles fixed by its first $k$ steps, and the entropy of those steps.}\label{tab:tiling}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+steps $k$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+\midrule
+tiles fixed (mean) & $7.9$ & $62.1$ & $489$ & $3849$ & $30\,304$ & $238\,580$\\
+bits & $5.87$ & $8.85$ & $11.82$ & $14.80$ & $17.78$ & $20.75$\\
+bits $-\log_2(\text{tiles})$ & $2.890$ & $2.890$ & $2.890$ & $2.890$ & $2.890$ & $2.890$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nine tile types with no rule would have $\log_29=3.17$ bits for each tile. The rule leaves one thing open: where in the tiling one is. One step of the address costs $\log_2 7.873=2.98$ bits and multiplies what is known by $7.873$. Orientation and handedness add $\log_224=4.6$ bits, once for the whole tiling.
+
+\subsection{In space: the marks of the chair}
+For the chair (Figure~\ref{fig:chair}a) we use the form of the rule given by Kamenetsky \cite{kamenetsky2026}. Every tile carries a frame, an orientation of its own axes. The matching rule is a finite list $P^*$ of allowed relative poses of touching tiles. The shape of a chair has a threefold axis, so a tile whose cells are given still has three possible frames. The list has $44$ members, of which $30$ occur inside supertiles, however large.
+
+We erased frames, kept the cells, and counted the ways to restore them.
+
+\begin{result}\label{res:rigid}
+\numeric: erase the frames of all tiles within $r$ contacts of a tile inside a patch of $4096$ tiles, for $r=1$ to $4$, that is $8$ to $192$ tiles. In each of $626$ balls there is exactly one way to restore them. It is found by elimination alone: a frame with no allowed partner is struck out, and this is repeated. \exact: erase all frames of a supertile. There are three ways to restore them, which are the supertile turned about its diagonal.
+\end{result}
+
+The tiles outside a ball do not settle it by themselves. Checked only against them, a tile of the ball keeps on average between $1.24$ ($r=1$) and $2.07$ ($r=4$) of its three frames. The answer is worked out from the surface inward, and it is always unique. The marks behave as a code: what is erased can be read off from its surroundings.
+
+What does it cost to break the rule? Turn a supertile inside a larger tiling about its own diagonal. All its cells stay in place and all contacts inside it stay allowed.
+
+\begin{result}[\exact]\label{res:chain}
+Turning a supertile of $8^m$ tiles changes the frames of $2^m$ tiles only, those on its diagonal. Let each tile on the diagonal have its own state $t_i\in\{0,1,2\}$, the number of turns. For every supertile examined, up to $512$ tiles, and for every one of the $3^{2^m}$ states, the number of forbidden contacts is
+\begin{equation}\label{eq:chain}
+H=\sum_{i}[\,t_i\neq t_{i+1}]+[\,t_1\neq0]+b\,[\,t_{2^m}\neq0],\qquad b\in\{1,3\}.
+\end{equation}
+\end{result}
+
+This is a Potts chain in one dimension. A turned stretch costs one unit where it begins and one where it ends, and nothing in between. A supertile of $512$ tiles, with about $390$ contacts on its surface, is as cheap to turn as a single tile. In three dimensions, violations of this rule are not walls. They are points on a line, free to move along it.
+
+\subsection{One director per cube}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/chair.pdf}
+\caption{From the tile to a field. (a) The chair, a cube of $2\times2\times2$ cells without one. (b) Eight chairs around a point, drawn apart. Together they fill a cube of $4\times4\times4$ cells except its corners. (c) An ordered state of the directors. Each rod is the director of one cube: one direction on even cubes, another on odd cubes. The vertical direction is missing.}\label{fig:chair}
+\end{figure}
+
+So the marks, too, leave only a position. Freedom appears when a few cells are left open. Build a closed space from cubes and cut each cube into $4\times4\times4$ cells. Put eight chairs into each cube, one in every octant, each with its notch at a corner of the cube (Figure~\ref{fig:chair}b). The corner cells stay empty.
+
+\begin{result}[\exact]\label{res:law}
+The eight frames of a cube can be chosen in exactly three ways. Each way is preserved by quarter turns about one axis, its \emph{director} $t\in\{1,2,3\}$. Any two choices may meet across a face. If $a$ is the axis normal to the face, the number of contacts there that never occur in a supertile is
+\begin{equation}\label{eq:law}
+D(t,t')=\begin{cases}4 & \text{if } t=t'\neq a,\\ 0 & \text{otherwise.}\end{cases}
+\end{equation}
+\end{result}
+
+The count goes as follows. Two chairs that touch inside a cube admit $3$ of the $9$ pairs of frames, so one frame fixes its neighbours and, passed around the cube, all eight. Three choices remain, and all three close up. Across a face four pairs of chairs touch. All $9$ pairs of frames are in $P^*$, so no contact is forbidden and $H=0$. But only $7$ of the $9$ occur inside supertiles. The other two are met by all four pairs at once when the cubes have the same director and it lies in the face, and by none of them otherwise.
+
+There are then two counts. $H$ counts contacts that the rule forbids. $D$ counts contacts that the rule allows and that no supertile contains. The directors exist because $H$ does not see them, and they interact through $D$. The tile thus supplies a field with an energy, on any space made of cubes, and nothing in \eqref{eq:law} was chosen. Sections~\ref{sec:matter} and~\ref{sec:curv} ask what kind of field it is.
+
+%---------------------------------------------------------------------------------------------------
+\section{Events and Born's rule}\label{sec:events}
+\subsection{Three kinds of event}
+Take $N$ qubits. A state is a list of $r$ independent commuting Pauli operators whose values are \emph{fixed}; the other $N-r$ bits are \emph{free}, and $N-r$ is the entropy. With an empty list nothing is fixed, and the state is maximally mixed. These are the stabilizer states \cite{aaronson2004}. An \emph{event} is a measurement of a Pauli operator $m$. It is of one of three kinds:
+\begin{itemize}[nosep]
+\item it \emph{fixes} a free bit, if $m$ commutes with all fixed operators and is not a product of them;
+\item it \emph{replaces} a fixed bit, if $m$ fails to commute with one of them;
+\item its outcome was \emph{known}, if $m$ is a product of them.
+\end{itemize}
+
+\begin{result}[\exact]\label{res:events}
+Conditioning on a record never raises the entropy of the initial state. At most $N$ events can ever fix a bit. After that, every event is known or a replacement, and if the gates between events are classical no event ever replaces.
+\end{result}
+
+The first statement holds because the number of fixed bits changes by $+1$ or $0$, and because the state now and the initial state given the record have the same entropy: if $K$ is the product of gates and projectors, they are $KK^\dagger$ and $K^\dagger K$ up to normalisation, with the same spectrum.
+
+In a system that mixes, replacement is the common case (Table~\ref{tab:rates}). When events are sparse, the gates hide the free bits from them, and the beginning stays open for as long as we ran. This is the purification transition of monitored circuits \cite{gullans2020}, read as a statement about the past.
+
+\begin{table}[h]
+\centering\small
+\caption{What events do to a ring of $48$ qubits that starts with nothing fixed. In each of $192$ layers, random two-qubit gates act and every site is measured with probability $p$. Means over $10$ circuits.}\label{tab:rates}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$p$ & $0.02$ & $0.05$ & $0.1$ & $0.16$ & $0.25$ & $0.4$\\
+\midrule
+bits still free at the end & $27.9$ & $15.6$ & $3.8$ & $0$ & $0$ & $0$\\
+share of events that fix & $0.113$ & $0.071$ & $0.048$ & $0.033$ & $0.021$ & $0.013$\\
+share that replace & $0.876$ & $0.902$ & $0.898$ & $0.863$ & $0.801$ & $0.734$\\
+share already known & $0.011$ & $0.027$ & $0.054$ & $0.104$ & $0.178$ & $0.253$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Born's rule as a count}
+A history $h$ of gates and outcomes is an ordered product $K_h$ of gates and projectors.
+
+\begin{result}[\exact]\label{res:born}
+If nothing is fixed at the start, the probability of a record $h$ is
+\begin{equation}\label{eq:count}
+P(h)=\Tr\bigl(K_h\tfrac{1}{d}K_h^\dagger\bigr)=\frac{\Tr\bigl(K_h^\dagger K_h\bigr)}{d},
+\end{equation}
+with $d$ the dimension: the share of the initial state space that the record leaves. For classical gates it is the number of initial bit strings compatible with the record, over $2^N$.
+\end{result}
+
+The identity takes one line; the reading is what matters. Every probability of quantum theory is a ratio of two such counts, a prepared state being an earlier part of the record. Born's rule says that all parts of an unfixed beginning count equally. Gleason's theorem \cite{gleason1957} says that in three or more dimensions no other assignment adds up over orthogonal projectors, and \eqref{eq:count} says what the assignment counts. What is postulated is that nothing is fixed at the start.
+
+The count is not a classical one in disguise. Start three qubits from nothing and let three events fix $ZZI$, $IZZ$ and $XXX$. The result is the three-qubit state for which $XXX$ has the value $+1$ and $XYY$, $YXY$, $YYX$ all have the value $-1$ \cite{mermin1990}. No assignment of values to the single qubits gives those four products. Three fixing events are enough to reach what no hidden list of facts can reproduce. Which bit of the beginning an event fixes depends on what is asked elsewhere; what can be seen elsewhere does not.
+
+\subsection{Order that was there and could not be seen}
+A tiling is highly ordered, and one would like it to arise without breaking quantum theory. There are three places to put the demand for order. Two of them fail.
+
+\emph{In the events.} Let agreeing outcomes be favoured by a factor $w$ over Born's weights. Take a tile that is definite and a neighbour whose qubit shares a Bell pair with a distant qubit $B$, and ask whether the two tiles agree. Then $B$ is polarised by $(w-1)/(w+1)$, in a direction set by the question asked. The slope at $w=1$ is $\tfrac12$: any bias toward order, however weak, sends signals. This is the usual fate of changes to quantum theory \cite{gisin1990}.
+
+\emph{In the record as a whole.} Demand that the parity of five outcomes be even: those of $A$ and $B$, who share a Bell pair, and of three other fair qubits. Let $B$ ask $Z$, and let a helper qubit carry the parity of the three, read before anything else happens. If $A$ will ask $Z$, the outcomes of $A$ and $B$ agree, so the parity of the three must be even, and the helper reads $0$ with certainty. If $A$ will ask $X$, the helper reads $0$ half of the time. The condition carries a later choice into the past.
+
+\emph{In the beginning.} This one works.
+
+\begin{result}[\exact]\label{res:start}
+A condition on what is fixed at the start is ordinary quantum theory. Born's rule holds and nothing signals, whatever the experimenters arrange. If every nontrivial product of the fixed operators involves at least $\ell$ sites, any set of fewer than $\ell$ sites is exactly as if nothing were fixed.
+\end{result}
+\begin{proof}
+The condition says only that the initial state is $\rho$, the normalised projector on the fixed values, in place of $1/d$. Then $P(h)=\Tr(K_h\rho K_h^\dagger)$, the usual rule. For the second part, $\rho$ is proportional to the sum of all products of the fixed operators, with signs. Tracing out all but a set $A$ of sites removes every product that acts outside $A$. If $A$ has fewer than $\ell$ sites only the identity is left.
+\end{proof}
+
+Gates alone can bring such hidden bits into local reach. We scrambled a ring of $48$ definite sites by $48$ layers of random gates and ran the inverse circuit forward. All $48$ bits are fixed throughout. At first every block of $14$ neighbours looks completely free. A single site keeps its full bit of entropy through layer $30$, has $0.77$ of a bit on average at layer $42$, and none at layer $48$, when every site is definite. A beginning can look like nothing and still hold the pattern. What this does not give is an arrow: read backwards, it is the ordinary scrambling of an ordered state.
+
+%---------------------------------------------------------------------------------------------------
+\section{Area, temperature and relative entropy}\label{sec:area}
+\subsection{What the area counts}
+Let $S(A)$ be the entropy of a region $A$, its free bits. Call a fixed operator \emph{cut} if it acts both inside and outside $A$.
+
+\begin{proposition}[\exact]\label{prop:area}
+In a pure stabilizer state fixed by $N$ independent operators, $S(A)$ is at most half the number of those operators that the boundary of $A$ cuts.
+\end{proposition}
+\begin{proof}
+Let $a$ of the operators act only inside $A$, $b$ only outside, and let $m$ be cut, so $a+b+m=N$. The free bits of $A$ are its number of sites less the number of independent fixed operators supported in it, so $S(A)\le|A|-a$. In the same way $S(B)\le|B|-b$ for the rest $B$. The state is pure, so $S(A)=S(B)$. Adding the two, $2S(A)\le N-a-b=m$.
+\end{proof}
+
+Whatever the operators are, as long as each reaches only a bounded number of neighbours, a region has an area law. For a tiling we take the simplest such state: a qubit on every tile, and for each tile the operator $X$ on it times $Z$ on all tiles that share an edge with it. This is the graph state \cite{hein2004} of the meeting graph. Its entropy can be computed exactly on large patches.
+
+\begin{result}\label{res:area}
+For the graph state of a Spectre patch of $4401$ tiles and discs of $12$ to $616$ tiles:
+\begin{enumerate}[label=(\alph*),nosep]
+\item \numeric: $S=0.503\,(\text{pairs cut})-1.9$, half a bit for each pair of tiles that the boundary separates (Figure~\ref{fig:cut}a).
+\item \exact, for each of ten discs: $S$ equals the largest number of pairs across the boundary of which no two share a tile (Table~\ref{tab:discs}).
+\end{enumerate}
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{What the entropy of a disc of Spectre tiles counts. The last row is both the entropy in bits and the largest number of disjoint pairs across the boundary; the two agree in every disc.}\label{tab:discs}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+tiles in the disc & $12$ & $28$ & $50$ & $79$ & $113$ & $154$ & $201$ & $314$ & $452$ & $616$\\
+\midrule
+pairs cut & $22$ & $38$ & $44$ & $61$ & $76$ & $87$ & $97$ & $122$ & $145$ & $169$\\
+tiles touched inside & $10$ & $17$ & $21$ & $29$ & $37$ & $42$ & $46$ & $63$ & $71$ & $86$\\
+tiles touched outside & $14$ & $21$ & $27$ & $35$ & $40$ & $49$ & $53$ & $68$ & $81$ & $93$\\
+\midrule
+$S$ (bits) $=$ disjoint pairs & $10$ & $17$ & $21$ & $29$ & $35$ & $42$ & $45$ & $60$ & $71$ & $84$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Part (b) says what the area is a count of. The entropy of a graph state is the rank, over the field of two elements, of the matrix that records which tiles inside touch which tiles outside \cite{hein2004}. The rank of any matrix is at most the largest number of its nonzero entries with no two in a row or column. Here the bound is reached. Each unit of area is one tile inside paired with one tile outside, every tile used once, and almost every tile on the inner side of the boundary takes part: $84$ of $86$ in the largest disc. Half a bit per pair is what this comes to, because a boundary tile touches about two tiles across.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cut.pdf}
+\caption{A boundary counts bits, and at a critical point a region responds to energy far from its boundary. (a) Free bits of a region against the size of its boundary, for discs of Spectre tiles (Result~\ref{res:area}) and for half a cylinder of critical fermions on a plane (Result~\ref{res:critical}). (b) Change of the free bits of half the plane when a little energy is mixed in at a distance, as a share of the first-law value. \emph{Wide} packets have half the width of their distance. Only at the critical point, and for wide packets, does the response not fall with distance.}\label{fig:cut}
+\end{figure}
+
+\subsection{A temperature}
+Stabilizer states have no temperature. All nonzero eigenvalues of the state of a region are equal, so it answers no energy at all: the entropy of the region is the same in every eigenstate. For a temperature one needs terms that do not commute. The simplest case is the Ising chain
+\begin{equation}
+H=-\sum_j\sigma^x_j\sigma^x_{j+1}-h\sum_j\sigma^z_j,\qquad h\ge1,
+\end{equation}
+agreement of neighbours against a term on each site. In its ground state, the state of half the chain is its own local energy at a temperature that falls with distance $x$ from the cut:
+\begin{equation}\label{eq:temp}
+\rho_A\propto e^{-K_A},\qquad K_A\simeq c\sum_{x}x\,h_x,\qquad T(x)=\frac{1}{c\,x},
+\end{equation}
+with $h_x$ the energy at $x$. The form is known from the corner transfer matrix \cite{peschel1999}, and in the continuum it is the theorem of Bisognano and Wichmann \cite{bisognano1975}. On a chain of $240$ sites it reproduces every correlation among the $60$ sites next to the cut to $6\times10^{-7}$, with one fitted number.
+
+\begin{table}[h]
+\centering\small
+\caption{The coefficient of the temperature. $K'$ is the complementary complete elliptic integral.}\label{tab:heat}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+field $h$ & $1.05$ & $1.25$ & $1.5$ & $2$ & $3$\\
+\midrule
+entropy of half the chain, bits & $0.577$ & $0.330$ & $0.221$ & $0.128$ & $0.062$\\
+fitted $c\,h$ & $3.2187$ & $3.5015$ & $3.8085$ & $4.3130$ & $5.0573$\\
+$2K'(1/h)$ & $3.2187$ & $3.5015$ & $3.8085$ & $4.3130$ & $5.0573$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+That number is $2K'(1/h)$ in units of $h$ (Table~\ref{tab:heat}). At the critical point it becomes $\pi$, which is $2\pi/v$ for excitations of speed $v=2$, and $T(x)=v/2\pi x$. This is the form of the temperature that an accelerated observer sees.
+
+\subsection{Where criticality enters}
+If energy $E$ is added at distance $x$, the first law predicts a change $c\,x\,E$ of the entropy of the region. This is a ceiling for every state, a form of Bekenstein's bound \cite{casini2008}. Is it reached? In a gapped chain it is not. The least energy of an excitation is $2(h-1)$, so $c\,x\,E$ grows without limit with the distance while the entropy that a little energy can carry does not.
+
+\begin{result}[\numeric]\label{res:critical}
+At the critical point the free bits of a region respond to energy at every distance from the cut, for excitations as wide as they are far. The share of the first-law value they reach does not fall with distance (Table~\ref{tab:critical}), and it tends to one as the added energy gets small. This holds on a chain of $512$ sites, and on a plane of critical fermions, $64\times48$ sites, where the state also has an area law of $0.442$ bits per row cut (Figure~\ref{fig:cut}).
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{Share of the first-law value reached by the entropy of half a chain of $512$ sites, for a packet at distance $x$ mixed into the ground state with weight $\epsilon$.}\label{tab:critical}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& distance $x$ & $4$ & $8$ & $16$ & $32$ & $64$ & $128$\\
+\midrule
+critical, width $x/2$ & energy & $0.558$ & $0.281$ & $0.141$ & $0.071$ & $0.035$ & $0.019$\\
+& share, $\epsilon=10^{-6}$ & $0.900$ & $0.907$ & $0.912$ & $0.917$ & $0.928$ & $0.929$\\
+& share, $\epsilon=10^{-8}$ & $0.958$ & $0.961$ & $0.964$ & $0.967$ & $0.973$ & $0.964$\\
+gapped, $h=1.25$, width $x/2$ & energy & $0.850$ & $0.620$ & $0.536$ & $0.510$ & $0.502$ & $0.501$\\
+& share, $\epsilon=10^{-6}$ & $0.909$ & $0.839$ & $0.573$ & $0.316$ & $0.162$ & $0.082$\\
+critical, width $2$ & share, $\epsilon=10^{-6}$ & $0.900$ & $0.700$ & $0.436$ & $0.242$ & $0.129$ & $0.072$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table shows the mechanism. At the critical point the energy of a packet falls as one over its width. A packet as wide as it is far then has $x\,E$ of order one at every distance, and the region can keep up. With a gap the energy stops falling, and the region is left behind. A narrow packet fails even at the critical point.
+
+On a line, a critical state pays for this: its entropy grows as $\tfrac1{12}\log_2N$, a count of scales and not of links \cite{calabrese2004}. In two dimensions it does not have to. The plane of Result~\ref{res:critical} is the square lattice with half a flux quantum through every square, whose excitations are massless in two cones. Its entropy is $0.4422$ bits for each row cut, less $0.339$, to within $0.007$ bits for $8$ to $48$ rows, and it does not grow with the depth of the region. With no fitted number the share is $0.984$ at the least $\epsilon$ tried. One state can thus have both an area law and a response at a distance. That a critical point is needed at all is the reason to ask, in Section~\ref{sec:matter}, whether the field that the chair supplies has one.
+
+\subsection{The quantity that obeys the law exactly}
+The modular argument does not use the entropy of a region but the relative entropy between the excited state and the vacuum, $\Srel=\Tr\rho'(\ln\rho'-\ln\rho)$.
+
+\begin{result}\label{res:rel}
+\exact: for an excitation made by a unitary inside the region, $\Srel$ equals the change of $\langle K_A\rangle$ at any strength. \numeric: in a gapped chain it is the energy weighted by the distance, $c\sum_x x\,\delta e(x)$, short of it by shares from $10^{-16}$ at distance $2$ to $2.8\times10^{-4}$ at distance $12$, an effect of the finite chain. Its second difference in the position of the cut is $c$ times the energy at the cut.
+\end{result}
+\begin{proof}[Proof of the exact part]
+With $\rho'=U\rho\,U^\dagger$ and $K_A=-\ln\rho$ up to a constant, $\Srel=-S(\rho')+\Tr\rho'K_A+\text{const}$. The unitary does not change the entropy, and $\Srel=0$ for $\rho'=\rho$. So $\Srel=\Tr\rho'K_A-\Tr\rho K_A$.
+\end{proof}
+
+The last sentence of the result is the lattice form of the linearised Raychaudhuri equation, the relation that the derivation of Einstein's equations needs. It holds here at any strength of the excitation, in a gapped state, with no critical point. In numbers: at $h=2$ the relative entropy of one excitation grows by $1.60237$ nats for every site that separates it from the cut, against $c\,E=1.60241$.
+
+\subsection{Two meanings of an area}\label{sec:two}
+A lattice thus has two quantities that could be called the area of a cut, and they are different. One is what the two sides share. The other is how well the region can be told from its vacuum. Three computations on the critical plane, $64\times64$ sites, separate them.
+\begin{itemize}[nosep]
+\item \emph{Energy mixed in.} The entropy of the region rises, but at the place of the energy and not at the cut. For a packet at depth $16$ the mean depth of the gain is $17.8$. Along the cut the gain lies in the rows that hold the energy. The other side gains about a thousandth as much.
+\item \emph{A pure excitation} made inside the region changes no entropy at all, exactly. Its first-law value is all relative entropy.
+\item \emph{Energy that crosses.} A pure packet that runs through the cut entangles the two sides while it is on both, by at most $2.4\%$ of its first-law value. Once it has passed, the entropy returns to where it was, to $2\times10^{-4}$ of that value.
+\end{itemize}
+
+The second quantity obeys the law that gravity needs, and the first does not. On a lattice whose links do not change there is no heat that a boundary could keep. If geometry is to answer the relative entropy, it needs a variable of its own.
+
+%---------------------------------------------------------------------------------------------------
+\section{A lapse that attracts}\label{sec:lapse}
+\subsection{What the variable must couple to}
+The smallest candidate is a classical variable $\phi_k$ on every bond $k$ of the chain, with elastic energy $\tfrac K2\sum_k(\phi_{k+1}-\phi_k)^2$, coupled to the matter with strength $\lambda$. It can scale the whole local energy, bond and sites together, by $1+\lambda\phi_k$; we call that a \emph{lapse}. Or it can scale only the term that makes neighbours agree. The matter answers the link, and to first order in the added energy $\delta e$
+\begin{equation}\label{eq:back}
+(K\,L+\lambda^2R)\,\phi=-\lambda\,\delta e,\qquad (L\phi)_k=2\phi_k-\phi_{k+1}-\phi_{k-1},
+\end{equation}
+where $R_{kk'}$ is the change of the energy at $k$ when the link at $k'$ is raised. By Result~\ref{res:rel} the relative entropy of the region beyond $k$ satisfies $L\,\Srel=-c\,\delta e$. If $R$ could be left out, the solution that vanishes behind the excitation would be $\phi=(\lambda/Kc)\,\Srel$. Everything depends on what $R$ does at long distance.
+
+\begin{result}\label{res:back}
+\exact: a uniform lapse multiplies the Hamiltonian by a number and changes no state. So every row of $R$ sums to zero: the matter gives the lapse no mass, at any coupling and for any matter. \numeric: the lapse follows the relative entropy at distances from $5$ to $70$ bonds, within $4\times10^{-8}$, $4\times10^{-7}$ and $4\times10^{-6}$ for $\lambda=0.1$, $0.3$ and $1$. The variable that scales only agreement gets a mass from the matter and fails (Figure~\ref{fig:lapse}a).
+\end{result}
+
+This is the lattice form of the reason a metric is massless: it couples to everything. The matter also adds nothing to the elastic constant of the lapse. Its answer begins at the fourth power of the wave number, which is why \eqref{eq:back} is solved so well by leaving $R$ out. For the agreement variable the rows of $R$ sum to $-0.278$. Such a link is unstable, and its ratio to the first-law value is $\sin(qx)/(qx)$ with $q=\lambda\sqrt{0.278/K}$, to within $0.007$.
+
+The protection is specific. On the critical plane, scale the bonds that cross the cut by $a$ and those that run along it by $b$. The matter's answer to a uniform change is the matrix $0.164\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$. It vanishes for $a=b$, the lapse, and for no other combination.
+
+\subsection{Attraction and fall}
+\begin{result}\label{res:fall}
+Let $g=\lambda^2/K$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Two excitations of energies $E_1$, $E_2$ attract with a force that does not depend on their distance, $F=\tfrac g2E_1E_2$, the Newtonian law of one dimension. With the lapse held at zero at the ends of $n$ bonds, and the pair at distance $s$ in the middle, $F=\tfrac g2E_1E_2(1-s/n)$. \exact\ at first order; measured to $2.3\times10^{-5}$ (Figure~\ref{fig:lapse}b).
+\item In a lapse of gradient $a$, a slow packet accelerates toward lower lapse by $4h\,a$, its rest energy divided by its inertial mass. Its weight equals its inertia. \exact\ for a packet with one momentum; \numeric\ for wide packets (Table~\ref{tab:fall}).
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) At the minimum over $\phi$ the energy is $-\tfrac g2\,\delta e\cdot G\,\delta e$, with $G$ the inverse of $L$. For $\phi=0$ at bonds $0$ and $n$, $G(y,z)=y(n-z)/n$ for $y\le z$. The part that involves both excitations is $-g\,E_1E_2\,G(y,z)$. For $y=(n-s)/2$ and $z=(n+s)/2$ it is $-g\,E_1E_2\,(n-s)^2/4n$, and its derivative in $s$ is $\tfrac g2E_1E_2(1-s/n)$.
+
+(b) A packet at $x$ with momentum $k$ has the energy $N(x)\,\varepsilon(k)$, with $N=1+a(x-x_0)$ and $\varepsilon=2\sqrt{1+h^2-2h\cos k}$. Then $\dot k=-a\,\varepsilon$ and $\dot x=N\varepsilon'$, so at $N=1$
+\begin{equation}\label{eq:fall}
+\ddot x=-a\,(\varepsilon\,\varepsilon''-\varepsilon'^2)=-a\,(4h\cos k-2\varepsilon'^2).
+\end{equation}
+At rest this is $-4h\,a$. It is also $-a\,\varepsilon(0)\,\varepsilon''(0)$: the rest energy times the inverse inertial mass.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\caption{Fall of wide packets in a lapse of gradient $a$. Accelerations toward lower lapse, in units of $a$. The middle row is \eqref{eq:fall} averaged over the momenta of the packet.}\label{tab:fall}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+field $h$ & $2$ & $1.25$ & $1.05$\\
+\midrule
+at rest, $4h$ & $8$ & $5$ & $4.2$\\
+from the packet's momenta & $7.989$ & $4.938$ & $4.083$\\
+measured & $7.909$ & $4.910$ & $4.064$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second term in \eqref{eq:fall} says that motion reduces the fall. A packet narrow enough to hold fast parts therefore falls less. The equivalence of weight and inertia is a property of slow matter here, and not a principle of the lattice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/lapse.pdf}
+\caption{A link that scales all of the energy behaves as gravity does on a line. (a) The link at five distances from an excitation, as a share of the first-law value ($\lambda=0.3$). The lapse stays on it to within $4\times10^{-7}$. A link that scales only the agreement term acquires a mass and loses it. (b) The attraction between two excitations, measured from the interaction energy, and the formula of Result~\ref{res:fall}(a) with $n=118$.}\label{fig:lapse}
+\end{figure}
+
+One constant $g$ sets all three: how far the lapse follows the relative entropy, $\delta N=(g/c)\,\Srel$, how strongly energies attract, and how matter falls toward them.
+
+\subsection{Where the lapse comes from}
+It need not be added to a model made of events.
+
+\begin{result}[\exact]\label{res:rate}
+Let the event of bond $k$ be the gate $e^{-i\,dt\,N_k e_k}$, with $e_k$ the energy at the bond. To first order in $dt$ a step of all events is the evolution with $\sum_kN_ke_k$. A local rate of events is a lapse.
+\end{result}
+
+It is universal because a rate multiplies whole events, whatever they do. It has no mass because a uniform change of rate is a change of the unit of time. In simulation a packet falls toward the place where events are rarer, with acceleration $7.260\,a$ from events of duration $0.05$ against $7.273\,a$ from the lapse.
+
+Two details matter. First, events must be small or regular. If they come by chance, the mean rate is the same but the noise heats the matter (Table~\ref{tab:chance}), and the fall is recovered only as each event becomes small. Second, the order of events can matter while their timing does not. If neighbouring events keep a fixed order of precedence, the final state depends on that order only. A scrambled ring of $24$ sites, run back at uniform, lowered or random local rates, always ends with every site definite, after different numbers of steps. Time, in such a model, is only how far each place has got.
+
+\begin{table}[h]
+\centering\small
+\caption{The same mean rate, from events that happen by chance. Means over $32$ histories; standard errors of the acceleration from $0.02$ to $0.22$. The lapse gives $-7.27$.}\label{tab:chance}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+duration of one event & $0.1$ & $0.025$ & $0.00625$ & $0.0015625$\\
+\midrule
+acceleration, in units of $a$ & $+1.65$ & $-2.27$ & $-5.54$ & $-6.84$\\
+share of the packet's energy lost & $90\%$ & $51\%$ & $18\%$ & $5.7\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An attempt at the law of the lapse}\label{sec:supply}
+In Result~\ref{res:fall} the elastic energy is assumed. Can events supply it? There is one conserved quantity to build on, the free bits: gates move them and only events use them up. Take a line where free bits enter at the two ends, where neighbouring sites are exchanged at random, and where matter in the middle keeps fixing bits.
+
+\begin{result}\label{res:supply}
+\exact: the mean density $a(x)$ of free bits obeys the discrete Laplace equation away from the matter, which is a sink. If a fixed bit can change only by exchange with a free neighbour, every local process runs at a rate proportional to $a$. \numeric: two different processes, a clock and a flipping colour, have the same profile, and near the matter both run four times slower than near the supply. But fixed bits do not fall toward the matter. They drift away from it.
+\end{result}
+
+This comes close. A conservation law alone gives one rate for everything, a long-ranged field with a Laplace equation, and clocks that run slow near matter. The failure is instructive too. A rate that is lowered by using up a supply needs a current of the supply. The free bits flow in, so fixed bits flow out, and they carry everything with them. The lapse of Result~\ref{res:back} is static. The law of the lapse is not a conservation law of free bits.
+
+%---------------------------------------------------------------------------------------------------
+\section{Matter with a critical point}\label{sec:matter}
+We return to the chair. With the weight $e^{-\beta D}$ and $J=4\beta$, the directors of Result~\ref{res:law} on a cubic lattice have
+\begin{equation}\label{eq:model}
+Z=\sum_{\{t\}}\exp\Bigl(-J\sum_{\langle xy\rangle}[\,t_x=t_y\neq a(xy)\,]\Bigr).
+\end{equation}
+Neighbours prefer to differ, except along the axis they both name. Turning the lattice and the directors together is a symmetry; turning the directors alone is not. Without the exception this is the three-state Potts antiferromagnet, our reference, where every permutation of the states is a symmetry. Its transition is at $0.81563(3)$, in the class of the O(2) model \cite{gottlob1994}.
+
+At large $J$ the directors order: one director on even cubes, another on odd cubes (Figure~\ref{fig:chair}c). The third we call the \emph{missing director}. There are six such states. Represent the three directors by unit vectors in a plane at $120^\circ$ to each other. The order parameter is their staggered sum, a vector $m$ in that plane, and the six states are six directions of $m$ at $60^\circ$.
+
+\subsection{The transition}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/critical.pdf}
+\caption{The director field has a continuous transition and stays tied to the directions of space. (a) Fourth-moment ratio of the staggered order $m$ on $L^3$ lattices; the curves cross near $J=1.444$. (b) At the transition, correlation of the field component along the wave vector's own axis divided by the one across it, at the smallest wave vector. For the director law it is read where the correlation length is $0.475L$; for the Potts antiferromagnet, at $J=0.8156$. Bars: one standard error, from $20$ blocks of one long run per point.}\label{fig:critical}
+\end{figure}
+
+\begin{result}[\numeric]\label{res:crit}
+The transition is continuous on lattices from $L=8$ to $48$ (Figure~\ref{fig:critical}a), at $J_c=1.444(1)$, with $\nu=0.70(2)$ and $\eta=-0.01(3)$.
+\end{result}
+
+The specific heat stays finite and no second phase appears. So the field has a continuum limit. The O(2) model has $\nu=0.6717(1)$ and $\eta=0.038$ \cite{chester2020}, within about two of our errors. Whether the class is that of O(2) is not decided. At the transition the fourth-moment ratio is $1.305(10)$, against $1.236$ in the reference at $L=32$ and still rising. That difference cannot settle the matter, because the ratio also depends on how anisotropic the lattice is.
+
+\subsection{A field that knows directions}
+In the reference model the order is an internal angle. Here it is not.
+
+\begin{result}[\numeric]\label{res:tie}
+At the transition, fluctuations along a director's own axis are stronger than those across it (Table~\ref{tab:tie}). In the reference model the factor is $1.00$ to $1.01$ (Figure~\ref{fig:critical}b).
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{The tie between director and space at the transition: correlation of the component along the wave vector's axis over the one across it, where the correlation length is $0.475L$.}\label{tab:tie}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$L$ & $8$ & $12$ & $16$ & $24$ & $32$ & $48$\\
+\midrule
+tie & $3.464(5)$ & $3.476(11)$ & $3.474(11)$ & $3.434(13)$ & $3.400(16)$ & $3.395(26)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The factor changes by $2\%$ while the lattice grows six times. The stiffness of the field depends on the value of the field, so the director acts as a metric for its own waves. \argu: at the O(2) point the term responsible has two derivatives and two units of charge. Its dimension must exceed $3$, and we expect it to do so only slightly, in which case the tie would fade as a very small power of $L$. The data allow this, and they also allow a critical point at which it stays.
+
+\subsection{Below the transition: a light angle}
+In the ordered phase the direction $\theta$ of $m$ could turn freely, as in the O(2) model, or lock to the six states. The mean of $\cos6\theta$ tells: it is $0$ for a free angle and $-1$ for a locked one.
+
+\begin{table}[h]
+\centering\small
+\caption{Mean of $\cos6\theta$ in the ordered phase.}\label{tab:pin}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$J$ & $L=16$ & $L=32$ & $L=64$\\
+\midrule
+$1.50$ & $0.00(1)$ & $-0.03(1)$ & $-0.05(4)$\\
+$1.55$ & $-0.03(1)$ & $-0.06(2)$ & $-0.24(5)$\\
+$1.60$ & $-0.02(1)$ & $-0.11(3)$ & $-0.32(6)$\\
+$1.70$ & $-0.05(1)$ & $-0.20(2)$ & $-0.73(2)$\\
+$2.00$ & $-0.19(1)$ & $-0.61(2)$ & $-0.95(0)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pin} shows both. At every $J$ the angle is free over short distances and locks over long ones, and the length at which this happens grows toward the transition. At the transition itself the mean is zero within errors at every size. So the ordered phase has a wave that is light but not massless. Close to the critical point it is long-ranged on any scale one can afford to look at, and only there.
+
+\subsection{A step of time}
+Read one axis as time. The matter then lives in $2{+}1$ dimensions, and one can ask whether it is a quantum theory.
+
+\begin{proposition}[\exact]\label{prop:rp}
+The model \eqref{eq:model} is positive under reflection in a plane through a layer of cubes. The matrix $T$ that carries the state by one step of time can be chosen symmetric. It has negative eigenvalues for every $J>0$; $T^2$ is positive.
+\end{proposition}
+\begin{proof}
+A reflection of one axis carries every axis to itself, so directors are unchanged. Fix the directors $s$ of the reflected layer. The weights of the two sides are then independent and equal, and for any function $F$ of the layer and one side,
+\begin{equation}
+\langle\theta(F)\,F\rangle=\frac1Z\sum_sw(s)\Bigl|\sum_{s_+}W(s,s_+)\,F(s,s_+)\Bigr|^2\ge0,
+\end{equation}
+where $w>0$ is the weight inside the layer and $W$ that of one side. The step is $T=w^{1/2}\bigl(\bigotimes_xM\bigr)w^{1/2}$, with $M$ the $3\times3$ matrix of one bond along time. All entries of $M$ are $1$, except that the two spatial directors have $e^{-J}$ on the diagonal. $M$ is symmetric, so $T$ is, and $T^2$ is positive. On the difference of the two spatial directors $M$ has the eigenvalue $e^{-J}-1<0$. Its other two eigenvalues have the product $e^{-J}-1$, so one of them is negative as well. By Sylvester's law $T$ has as many negative eigenvalues as $\bigotimes_xM$.
+\end{proof}
+
+By the standard argument \cite{os1973} the model then has a Hilbert space and a self-adjoint evolution. The sign has a plain meaning: the ordered state is staggered in time as well as in space, so a single step takes it to its partner. The natural unit of time is two steps, and $T^2=e^{-2H}$ defines a Hamiltonian.
+
+%---------------------------------------------------------------------------------------------------
+\section{Matter and curvature}\label{sec:curv}
+In a space of cubes, curvature sits on the edges. Where $k$ cubes meet at an edge the deficit angle is $(4-k)\pi/2$. An edge with $k\ne4$ is a \emph{hinge}. The law \eqref{eq:law} says nothing about edges, so whatever the directors feel of curvature comes from summing over them.
+
+\subsection{Fixed hinges}
+Join two copies of a torus crosswise along a slit of width $r$. The edges of the slit are two hinges of deficit $-2\pi$ at distance $r$. Let $F(r)$ be their cost, $-\ln Z(r)+\ln Z(0)$, per unit length. If time runs across the slit, $F$ is the second R\'enyi entropy of a strip \cite{calabrese2004}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/hinges.pdf}
+\caption{Curvature and directors act on each other. (a) Force between two hinges of deficit $-360^\circ$ at $J=1.444$ on $L\times2L\times L$ lattices, scaled by $L^2$. Points for different $L$ fall on one curve. (b) Cost of a hinge pair at distance $4$ in the ordered phase, $L=12$, for the three possible directions of the missing director. Bars: one standard error; in (b) from eight independent runs per point.}\label{fig:hinges}
+\end{figure}
+
+\begin{result}[\numeric]\label{res:hinge}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item $F(r)$ levels off: a hinge has a finite cost per length. For the pair it is $0.0148(2)$ at $J=1.0$ and $0.0978(6)$ at $J_c$, on $L=16$. In the language of entropy this is an area law, now for the matter of the chair.
+\item At $J_c$ the two hinges attract. The force is $L^{-2}$ times a function of $r/L$, to about $10\%$ for $L=8,16,24$ (Figure~\ref{fig:hinges}a). At $J=1.0$ it is zero within errors beyond two cubes.
+\item In the ordered phase, a hinge along the missing director costs two to three times as much as one along either of the others (Figure~\ref{fig:hinges}b).
+\end{enumerate}
+\end{result}
+
+Point (b) is what any critical field does between such lines, a Casimir force, and not in itself a sign of gravity. It does show that the critical field carries influence between curvatures at every distance, with no length of its own. Point (c) belongs to the director: the state of the matter singles out directions for curvature. The numbers at $J=3$ are $0.058(3)$ along the missing director against $0.027(1)$ and $0.028(3)$ for the other two. The last two should agree, because a quarter turn about the hinge exchanges them, and they do.
+
+\subsection{Moving hinges}
+On a two-sheeted cover, let every link carry a variable that says whether it changes sheet. A square with an odd number of changes is a unit of hinge. Hinges are then closed lines that bend, join, appear and vanish, with weight $e^{-\mu_a}$ per unit of length along axis $a$. Without matter this is the gauge theory of the group of two elements. Now both sides fluctuate.
+
+\begin{result}[\numeric]\label{res:cover}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item Matter acts on curvature: hinges are rarer along the missing director, by about $1\%$ ($J=3$, $L=8$). The sign is the same in all ordered states and at every $\mu$ tried.
+\item Curvature acts on matter: when hinges are made cheap along one axis ($\mu=1.2$ against $1.6$), the state whose missing director lies along it is found $0.250(20)$ of the time instead of $1/3$; when they are made dear, $0.497(28)$ ($J=3$, $L=12$).
+\item The transition stays continuous on lattices up to $L=24$, with hinges on $10\%$ and on $35\%$ of the squares. It moves to $J\approx1.375$ and $1.33$: fluctuating curvature helps the directors order.
+\end{enumerate}
+\end{result}
+
+The effect in (a) is far smaller than the factor of two or three for a straight hinge. Moving hinges form short loops or a dense network, and each unit of length feels its neighbours more than the directors. It still adds up: (b) grows with the volume. In (c) the fourth-moment ratios for different sizes again cross near $1.30$, the value without hinges.
+
+This is a model in which matter and curvature both fluctuate, act on each other, and keep a continuum limit.
+
+\subsection{Which curvature admits order}
+The covers above only have edges with $k$ a multiple of $4$. In general there is a rule.
+
+\begin{proposition}[\exact]\label{prop:odd}
+Let $k$ cubes meet at an edge along axis $c$, and let the directors around it be in an ordered state, $A$ on even and $B$ on odd cubes. If $k$ is even, the state closes up around the edge. If $k$ is odd, it closes up if and only if the missing director is $c$.
+\end{proposition}
+\begin{proof}
+Carry the axes of the first cube from cube to cube around the edge. In the carried axes the cubes hold $A,B,A,\dots$ in turn. After $k$ steps we return to the first cube with axes turned by $k$ quarter turns about $c$. If $k$ is even, the state expected there is $A$, and a turn by a multiple of $\pi$ maps every axis to itself. If $k$ is odd, the state expected is $B$, and the turn exchanges the two axes orthogonal to $c$. The state closes if and only if this exchange takes $B$ to $A$. Since $A\ne B$, that holds exactly when $A$ and $B$ are the two axes orthogonal to $c$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/edges.pdf}
+\caption{Order around an edge (Proposition~\ref{prop:odd}), seen along the edge, the black dot. Rods are directors in the plane of the drawing; a dot in a circle is a director along the edge. (a) Four cubes: the staggered state. (b) Three cubes, with the missing director along the edge. In every cube the rod lies along the same one of its two sides at the edge, and the pattern closes as a pinwheel. (c) Three cubes, with the missing director across the edge. Two neighbours have the same director, in their common face, and pay the cost.}\label{fig:edges}
+\end{figure}
+
+Figure~\ref{fig:edges} shows why. An odd number of steps exchanges even and odd cubes. An odd number of quarter turns exchanges two axes. The two exchanges cancel for one choice of the missing director, and the staggered pattern becomes a pinwheel.
+
+\begin{table}[h]
+\centering\small
+\caption{Order on spaces with odd edges. Second column: squared overlap of two independent samples at $J=1.6$. Third: share of cubes at $J=4$ whose director lies along the odd edges (along one fixed axis in the first and last rows); $1/3$ means no preference.}\label{tab:odd}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+space & cubes & squared overlap & share along the lines\\
+\midrule
+flat torus & $512$ & $0.0471(3)$ & $0.332(2)$\\
+surface of a cube $\times$ circle ($k=3$) & $2592$ & $0.0412(2)$ & $0.246(2)$\\
+surface of an L $\times$ circle ($k=3$ and $5$) & $2688$ & $0.0419(4)$ & $0.251(2)$\\
+surface of a 4-dimensional box ($k=3$, every way) & $1000$ & $0.0031$ & $0.335(1)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Simulations agree (Table~\ref{tab:odd}). Where all odd edges are parallel the directors order, and they avoid the direction of the edges, as the rule implies. Where odd edges run in all directions, no single ordered state fits, and at this coupling the order is gone. At $J=2.5$ the overlap on boxes grows again with their size (Figure~\ref{fig:slices}a), which we read as large flat parts ordering each by itself. Note that the preference is the opposite of the one in Result~\ref{res:hinge}(c). There all states are allowed and a hinge along the missing director costs more. Here the other states are not allowed at all.
+
+\subsection{What this asks of a fluctuating space}\label{sec:even}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/slices.pdf}
+\caption{Directors on spaces that fluctuate freely. (a) The number $n$ of cubes times the squared overlap of two samples, at $J=2.5$. It grows with $n$ where there is order and stays put where there is none. (b) How many cubes meet at an edge, pooled over $12$ slices of the sum over histories. Bars: one standard error.}\label{fig:slices}
+\end{figure}
+
+To see what the rule means in practice we took spaces from a sum over geometries. Its histories are built of unit four-dimensional cubes in the spirit of causal dynamical triangulations \cite{ajl2005}. Space at each instant is a three-sphere made of cubes. From one instant to the next some of the cubes are replaced, each replacement being the passage from one part of the boundary of a four-dimensional cube to the rest. The weight is an action of Regge's kind \cite{regge1961}, with separate couplings for steps in time and in space. In $12$ slices of $314$ to $1222$ cubes, $88\%$ of the edges are odd, and most of them have three cubes (Figure~\ref{fig:slices}b).
+
+\begin{result}[\numeric]\label{res:slices}
+The directors do not order on these slices at any $J$ from $1$ to $6$ (Figure~\ref{fig:slices}a). Dividing every cube into $m^3$ brings order back in part: for a slice of $314$ cubes at $J=2.5$, $n$ times the squared overlap is $2.2$, $3.7$, $54(8)$ and $250(33)$ for $m=1$ to $4$.
+\end{result}
+
+Every slice still has a state with $D=0$. So curvature does not force defects. It forbids the ordered pattern, which is a stronger statement about long distances and a weaker one about energy.
+
+Can a sum over spaces avoid odd edges? Two facts narrow this down.
+
+\begin{proposition}[\exact]\label{prop:mean}
+In a closed three-dimensional space made of $n$ cubes with $V$ vertices, the mean number of cubes at an edge is $12/(2+V/n)$.
+\end{proposition}
+\begin{proof}
+The Euler number of a closed three-dimensional manifold is zero, $V-E+F-n=0$. Each cube has six faces, each shared by two, so $F=3n$ and $E=V+2n$. Each cube has $12$ edges, so the mean is $12n/E$.
+\end{proof}
+
+In the slices the mean is $3.59$, so there are $1.34$ vertices for each cube, against $1$ in flat space. A space with only even edges can have a mean below $4$ only if some of its edges join just two cubes. At this mean at least a fifth of them must, since the mean is at least $2p+4(1-p)$ when a share $p$ has $k=2$. The slices have no such edges, because the sum we took them from does not allow two cubes to share two faces.
+
+The second fact is about topology. Around a vertex, the edges, squares and cubes that meet there form a triangulated sphere: edges give its points, squares its lines, cubes its triangles. Suppose that no two cubes share two faces, that every edge joins at least four cubes, and that around every vertex any three points joined pairwise by lines bound a triangle. By Gromov's criterion \cite{gromov1987} such a space has non-positive curvature, and it cannot be a three-sphere. A three-sphere with only even edges must break one of the three conditions, and the natural spaces do not come for free. We see two ways out. One is to allow edges with two cubes, which are lines of strong positive curvature. Two copies of a box glued along their surfaces make a three-sphere whose edges all have $k=2$ or $4$. The other is to give space the topology of a torus, where flat space with $k=4$ everywhere is the natural reference. In either case Proposition~\ref{prop:odd} puts no local obstacle in the way of order.
+
+%---------------------------------------------------------------------------------------------------
+\section{How the parts fit}\label{sec:fit}
+The three parts were worked out on different models. Table~\ref{tab:fit} sets them side by side. Three things connect them.
+
+\paragraph{A boundary counts something, every time.} On the Spectre it is disjoint pairs of tiles, one bit for each. In a critical plane it is $0.442$ bits for each row. Among directors it is a finite cost per length of a hinge, which is an entropy by the replica construction. In each case the count comes from what is shared across the cut and not from the bulk.
+
+\paragraph{Criticality is what lets a region answer.} In gapped states the entropy of a region follows only the energy near its boundary. At a critical point it follows energy at every distance (Result~\ref{res:critical}). The director field has a critical point (Result~\ref{res:crit}), and precisely there two lines of curvature feel each other at every distance (Result~\ref{res:hinge}). So the matter of the chair meets the first condition that this route sets for matter. Whether it obeys the first law has not been tested.
+
+\paragraph{What couples to everything stays massless.} The lapse escapes a mass because it scales the whole local energy. \argu: the same should hold for the directors. In the Hamiltonian form that Proposition~\ref{prop:rp} provides, a lapse would scale every term at a place, and a uniform one would again only change the unit of time.
+
+\begin{table}[t]
+\centering\small
+\caption{What each part supplies, and on which model.}\label{tab:fit}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.40\textwidth}p{0.24\textwidth}@{}}
+\toprule
+ingredient & what is found & model\\
+\midrule
+probability & a count of the unfixed beginning (\ref{res:born}) & qubits, events\\
+information & a position, $\log_2n$ bits (\ref{res:tiling}) & Spectre tiling\\
+area & disjoint pairs across the cut (\ref{res:area}) & Spectre graph state\\
+temperature & $1/(c\,x)$, with $c\to2\pi/v$ (eq.~\ref{eq:temp}) & Ising chain\\
+source & energy times distance (\ref{res:rel}) & Ising chain\\
+attraction and fall & one constant $g$; weight $=$ inertia (\ref{res:back}, \ref{res:fall}) & Ising chain with a link\\
+lapse & local rate of events (\ref{res:rate}) & events as gates\\
+matter & directors, continuous transition (\ref{res:crit}) & marked chair, $2{+}1$\\
+matter $\leftrightarrow$ curvature & each acts on the other (\ref{res:hinge}, \ref{res:cover}) & marked chair on covers\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%---------------------------------------------------------------------------------------------------
+\section{What is still missing}\label{sec:missing}
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{The law of the lapse.} Nothing found here makes events rarer where energy is. The elastic energy of the link, its coupling to the whole local energy, the subtraction of the vacuum energy and the constant $g$ are put in by hand. This is the same assumption as the step from relative entropy to area in the continuum derivations. The link is classical, static, in one dimension and of first order. The matter does not supply the elastic term either: on the critical plane its answer to a lapse of wave number $q$ begins as $0.017\,|q|^3$, with no term in $q^2$, and with the sign that destabilises.
+\item \emph{Locality along the cut.} On a plane, a lapse with a Laplace law spreads along the cut over its distance from the energy. The first-law value stays in the rows of the energy. The bonds that lie along the cut would answer row by row, but the matter gives them a mass. A lapse is not the whole of a geometry.
+\item \emph{The count at the cut and the relative entropy are different things} (Section~\ref{sec:two}). The derivations identify them.
+\item \emph{A freely fluctuating geometry.} On the slices of Section~\ref{sec:even} the directors do not order. Letting them act on the geometry does not help: one copy of the field changes the share of odd edges from $0.827(2)$ to $0.824(3)$.
+\item \emph{Regge's action.} The cost of a hinge is not proportional to its deficit \cite{regge1961}. Doubling the deficit multiplies it by $1.605(10)$ and not by $2$.
+\item \emph{A long-range gravitational field.} The moving curvature of Section~\ref{sec:curv} comes in one size and one sign, and has no wave of its own. The ordered directors do not supply a massless field either (Table~\ref{tab:pin}).
+\item \emph{Limits of the numbers.} The class of the director transition is open. Result~\ref{res:hinge}(c) is measured at one size and one deficit, and Result~\ref{res:cover}(b) rests on $L=12$.
+\end{enumerate}
+
+\section{Three calculations that would decide}\label{sec:next}
+\begin{enumerate}[nosep]
+\item \emph{The first law for the directors.} Mix a little energy into the critical directors at a distance from a cut and measure the change of the entropy of the region, as in Table~\ref{tab:critical}. If the share of the first-law value falls with distance for wide packets, the directors are not the matter that this route needs.
+\item \emph{A lapse on the directors.} Give the Hamiltonian of Proposition~\ref{prop:rp} a lapse and measure its response. A mass would end the argument of Section~\ref{sec:fit}. No mass would put a monotile's own matter in the field of a lapse that it sources.
+\item \emph{Even spaces.} Restrict the sum over geometries to spaces in which every edge is even, on a torus or with edges of two cubes allowed. The line ends if the directors still do not order, or if the restriction leaves only spaces that do not fluctuate at long distance.
+\end{enumerate}
+
+%---------------------------------------------------------------------------------------------------
+\section{Conclusion}
+An aperiodic monotile is a rule that leaves almost nothing free, and the little it leaves is useful. In the plane it is a position, and the boundary of a region counts pairs of tiles. In space it is a director for every cube, a field with a law it did not choose, a continuum limit, and a sense of direction that ties it to curvature. Between them, events supply a lapse that attracts and lets matter fall. What sets the lapse, and how the directors stay critical when space itself fluctuates, are the two questions on which the rest depends.
+
+\paragraph{Code and data.} {\raggedright For Sections~\ref{sec:events} to~\ref{sec:lapse}: \url{https://github.com/brentharts/spectre-monotile-py}. For the chair and the directors: \url{https://github.com/crustos/Monotile-RN}, folder \texttt{research/model\_v1}.\par}
+
+\paragraph{Acknowledgements.} The formalism of frames and relative poses, and the three-dimensional rule in that form, are D.~Kamenetsky's \cite{kamenetsky2026}. We thank Tristan Romanov, with whom the directors on curved spaces and the sum over histories of Section~\ref{sec:even} were developed.
+
+\begin{thebibliography}{99}\small
+\bibitem{smith2023} D.~Smith, J.~S. Myers, C.~S. Kaplan and C.~Goodman-Strauss, \emph{A chiral aperiodic monotile}, Combinatorial Theory \textbf{4}(2) (2024), arXiv:2305.17743.
+\bibitem{tsiokos2026} I.~Tsiokos, \emph{A strongly aperiodic monotile in three dimensions}, arXiv:2609.19214 (2026).
+\bibitem{flicker2026} F.~Flicker, \emph{Matching rules for a three-dimensional strongly aperiodic monotile}, arXiv:2609.23783 (2026).
+\bibitem{jacobson1995} T.~Jacobson, \emph{Thermodynamics of spacetime: the Einstein equation of state}, Phys.\ Rev.\ Lett.\ \textbf{75}, 1260--1263 (1995).
+\bibitem{doraumuch} P.~Dorau and A.~Much, \emph{From quantum relative entropy to the semiclassical Einstein equations}, Phys.\ Rev.\ Lett.\ \textbf{136}, 091602 (2026), arXiv:2510.24491.
+\bibitem{kamenetsky2026} D.~Kamenetsky, \emph{Towards strongly aperiodic monotiles in higher dimensions}, arXiv:2610.00916 (2026).
+\bibitem{aaronson2004} S.~Aaronson and D.~Gottesman, \emph{Improved simulation of stabilizer circuits}, Phys.\ Rev.\ A \textbf{70}, 052328 (2004).
+\bibitem{gullans2020} M.~J. Gullans and D.~A. Huse, \emph{Dynamical purification phase transition induced by quantum measurements}, Phys.\ Rev.\ X \textbf{10}, 041020 (2020).
+\bibitem{gleason1957} A.~M. Gleason, \emph{Measures on the closed subspaces of a Hilbert space}, J.\ Math.\ Mech.\ \textbf{6}, 885--893 (1957).
+\bibitem{mermin1990} N.~D. Mermin, \emph{Extreme quantum entanglement in a superposition of macroscopically distinct states}, Phys.\ Rev.\ Lett.\ \textbf{65}, 1838--1840 (1990).
+\bibitem{gisin1990} N.~Gisin, \emph{Weinberg's non-linear quantum mechanics and supraluminal communications}, Phys.\ Lett.\ A \textbf{143}, 1--2 (1990).
+\bibitem{hein2004} M.~Hein, J.~Eisert and H.~J. Briegel, \emph{Multiparty entanglement in graph states}, Phys.\ Rev.\ A \textbf{69}, 062311 (2004).
+\bibitem{peschel1999} I.~Peschel, M.~Kaulke and {\"O}.~Legeza, \emph{Density-matrix spectra for integrable models}, Ann.\ Phys.\ (Leipzig) \textbf{8}, 153--164 (1999).
+\bibitem{bisognano1975} J.~J. Bisognano and E.~H. Wichmann, \emph{On the duality condition for a Hermitian scalar field}, J.\ Math.\ Phys.\ \textbf{16}, 985--1007 (1975).
+\bibitem{casini2008} H.~Casini, \emph{Relative entropy and the Bekenstein bound}, Class.\ Quantum Grav.\ \textbf{25}, 205021 (2008).
+\bibitem{calabrese2004} P.~Calabrese and J.~Cardy, \emph{Entanglement entropy and quantum field theory}, J.\ Stat.\ Mech.\ P06002 (2004), arXiv:hep-th/0405152.
+\bibitem{gottlob1994} A.~P. Gottlob and M.~Hasenbusch, \emph{Three-state anti-ferromagnetic Potts model in three dimensions: universality and critical amplitudes}, arXiv:cond-mat/9404087 (1994).
+\bibitem{chester2020} S.~M. Chester, W.~Landry, J.~Liu, D.~Poland, D.~Simmons-Duffin, N.~Su and A.~Vichi, \emph{Carving out OPE space and precise O(2) model critical exponents}, JHEP \textbf{06}, 142 (2020), arXiv:1912.03324.
+\bibitem{os1973} K.~Osterwalder and R.~Schrader, \emph{Axioms for Euclidean Green's functions}, Commun.\ Math.\ Phys.\ \textbf{31}, 83--112 (1973).
+\bibitem{ajl2005} J.~Ambj{\o}rn, J.~Jurkiewicz and R.~Loll, \emph{Reconstructing the universe}, Phys.\ Rev.\ D \textbf{72}, 064014 (2005), arXiv:hep-th/0505154.
+\bibitem{regge1961} T.~Regge, \emph{General relativity without coordinates}, Nuovo Cimento \textbf{19}, 558--571 (1961).
+\bibitem{gromov1987} M.~Gromov, \emph{Hyperbolic groups}, in Essays in Group Theory, MSRI Publ.\ \textbf{8}, 75--263 (Springer, 1987).
+\end{thebibliography}
+\end{document}

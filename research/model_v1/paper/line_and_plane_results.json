@@ -1,0 +1,17 @@
+{
+ "source": "Graph state on a Spectre patch, critical fermions on a plane, and the Ising chain with a link: research/toymodel_v20 of github.com/brentharts/spectre-monotile-py, commit 45139f8",
+ "spectre_pairs_cut": [22, 44, 76, 97, 122, 145, 169],
+ "spectre_free_bits": [10, 21, 35, 45, 60, 71, 84],
+ "plane_rows": [8, 16, 24, 32, 40, 48],
+ "plane_free_bits": [3.191, 6.739, 10.278, 13.814, 17.348, 20.882],
+ "share_distance": [2, 4, 8, 16],
+ "share_critical_wide": [0.876, 0.843, 0.845, 0.845],
+ "share_gapped_wide": [0.863, 0.802, 0.679, 0.460],
+ "share_critical_narrow": [0.876, 0.648, 0.368, 0.193],
+ "link_distance": [5, 10, 20, 40, 70],
+ "link_agreement_lambda_0.3": [0.904, 0.639, -0.002, 0.004, -0.090],
+ "link_lapse_lambda_0.3_largest_deviation": 4e-7,
+ "force_distance": [10, 20, 30, 40, 60],
+ "force": [0.022740, 0.020635, 0.018529, 0.016424, 0.012213],
+ "force_g": 0.09, "force_E": 0.7431, "force_n": 118
+}
