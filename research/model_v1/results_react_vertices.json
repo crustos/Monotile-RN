@@ -1,0 +1,138 @@
+[
+ {
+  "copies": 2,
+  "J": 2.5,
+  "g": 0.0,
+  "k2t": -1.0,
+  "therm": 2500,
+  "meas": 2500,
+  "cubes_in_slices": 1626.7,
+  "acceptance": {
+   "ins": 0.00366,
+   "del": 0.0036,
+   "fwd": 6e-05,
+   "bwd": 6e-05
+  },
+  "slices": 1250,
+  "mean_size": 162.7,
+  "odd": 0.8412,
+  "odd_halves": [
+   0.8399,
+   0.8425
+  ],
+  "mean_degree": 3.612,
+  "D_per_cube": 0.087,
+  "n_overlap2_small_large": [
+   [
+    129,
+    2.04
+   ],
+   [
+    194,
+    2.06
+   ]
+  ]
+ },
+ {
+  "copies": 2,
+  "J": 2.5,
+  "g": 0.0,
+  "k2t": -3.0,
+  "therm": 2500,
+  "meas": 2500,
+  "cubes_in_slices": 408.0,
+  "acceptance": {
+   "ins": 2e-05,
+   "del": 0.0,
+   "fwd": 1e-05,
+   "bwd": 0.0
+  },
+  "slices": 250,
+  "mean_size": 76.0,
+  "odd": 0.8682,
+  "odd_halves": [
+   0.8682,
+   0.8682
+  ],
+  "mean_degree": 3.535,
+  "D_per_cube": 0.0838,
+  "n_overlap2_small_large": [
+   [
+    74,
+    2.28
+   ],
+   [
+    78,
+    2.18
+   ]
+  ]
+ },
+ {
+  "copies": 2,
+  "J": 2.5,
+  "g": 0.2,
+  "k2t": -1.0,
+  "therm": 2500,
+  "meas": 2500,
+  "cubes_in_slices": 1619.4,
+  "acceptance": {
+   "ins": 0.00239,
+   "del": 0.00233,
+   "fwd": 5e-05,
+   "bwd": 5e-05
+  },
+  "slices": 1250,
+  "mean_size": 161.9,
+  "odd": 0.848,
+  "odd_halves": [
+   0.847,
+   0.849
+  ],
+  "mean_degree": 3.594,
+  "D_per_cube": 0.0798,
+  "n_overlap2_small_large": [
+   [
+    117,
+    2.04
+   ],
+   [
+    207,
+    2.12
+   ]
+  ]
+ },
+ {
+  "copies": 2,
+  "J": 2.5,
+  "g": 0.2,
+  "k2t": -3.0,
+  "therm": 2500,
+  "meas": 2500,
+  "cubes_in_slices": 496.0,
+  "acceptance": {
+   "ins": 2e-05,
+   "del": 0.0,
+   "fwd": 7e-05,
+   "bwd": 7e-05
+  },
+  "slices": 375,
+  "mean_size": 90.7,
+  "odd": 0.8848,
+  "odd_halves": [
+   0.8848,
+   0.8848
+  ],
+  "mean_degree": 3.548,
+  "D_per_cube": 0.0851,
+  "n_overlap2_small_large": [
+   [
+    72,
+    2.23
+   ],
+   [
+    100,
+    2.18
+   ]
+  ]
+ }
+]

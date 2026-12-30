@@ -6,6 +6,11 @@ Scripts for the plan in [`PLAN.md`](PLAN.md). One section per stage. Labels as i
 The N = 3 rule is the certified assignment of the paper. The N = 4 rule is class 0 of `n4/`, which is our computation
 and **has not been reviewed by the author**. Every N = 4 line below carries that condition.
 
+A paper is in [`paper/`](paper/): `chair_directors.tex`, by B. Hartshorn and J. Lockwood. It joins the results that work here with parts of `quantgrav_initial_state.tex` and
+`quantgrav_lapse.tex` of spectre-monotile-py; build with `python3 make_figures.py` and `latexmk -pdf chair_directors.tex`.
+`paper/boundary_matching.py` computes one number that is in the paper only: on ten discs of Spectre tiles the free bits of the graph state equal the
+largest number of touching pairs across the boundary that share no tile (Exact, those discs).
+
 | file | stage | run | time |
 |---|---|---|---|
 | `m1_core.py` | S0 | `python3 research/model_v1/m1_core.py --tests` | 6 s |
@@ -18,6 +23,7 @@ and **has not been reviewed by the author**. Every N = 4 line below carries that
 | `m1_hinge.py`, `c/hinge.c` | S5a | `python3 research/model_v1/m1_hinge.py run`, `ordered` (`--tests`; needs gcc) | 2.5 h; 10 min |
 | `m1_cover.py`, `c/cover.c` | S5b | `python3 research/model_v1/m1_cover.py critical`, `directions` (`--tests`; needs gcc) | 80 min; 40 min |
 | `m1_slices.py`, `c/graph.c` | S5c | `python3 research/model_v1/m1_slices.py holonomy`, `census`, `order` (`--tests`; needs gcc, `census` needs python-sat); `engine PATH` remakes `slices_engine.json.gz` from spectre-monotile-py | 1 min; 10 s; 17 min; 25 min |
+| `m1_react.py`, `c/matter.inc` | S5d | `python3 research/model_v1/m1_react.py PATH scan`, `seeds`, `control`, `vertices` (`--tests`: 4 min); PATH is a clone of spectre-monotile-py; needs gcc | 45, 50, 20, 25 min |
 
 `cache/` holds P\* for each rule after the first run and is not committed.
 
@@ -559,7 +565,69 @@ One slice of 314 cubes with every cube divided into m³:
 - **Meaning.** The matter needs a scale of its own, finer than the scale at which the geometry fluctuates. That is an extra assumption, not
   something the model gives.
 
-## What S1 to S5c say together
+## S5d. Directors that act on the engine's geometry
+
+**Setting.** The history engine of toymodel_v16 (thin steps, delta = −1, k2s = 1, k2t = 0.5, T = 10 slices, N4 = 2000; slices of about 165 cubes)
+with c copies of the director field on every slice. The slices are not coupled in time. A move that replaces some cubes sums over all directors
+of the new ones, so the joint weight of geometry and matter is sampled exactly. Each cube's sum is divided by 3: without that, matter
+at J = 0 would push on the volume.
+
+**Checks.** J = 0 leaves the geometry alone (77.36 ± 0.03 cubes against 77.43 ± 0.03 without matter), and summing over the new directors agrees with
+drawing them blindly at three couplings, on a small history that mixes. At other couplings small histories stick in one state and
+cannot be compared, and one of 14 comparison runs fell into the minimal state and stayed there.
+
+### (a) One copy does not smooth space. Kill condition met
+
+Share of edges with an odd number of cubes; the condition asked for a drop of at least 0.05.
+
+| copies | J | runs | share of odd edges |
+|---|---|---|---|
+| 0 | | 5 | 0.827 ± 0.002 |
+| 1 | 1.0 | 1 | 0.827 |
+| 1 | 2.5 | 5 | 0.824 ± 0.003 |
+| 1 | 5.0 | 1 | 0.821 |
+
+(S5c found 0.86 to 0.89 on the largest slices of bigger histories; these slices are smaller.)
+
+### (b) Nor do eight, within reach of the runs
+
+| copies | J | runs | share of odd edges |
+|---|---|---|---|
+| 2 | 1.0, 2.5, 5.0 | 1 each | 0.817, 0.807, 0.800 |
+| 4 | 1.0, 2.5, 5.0 | 1 each | 0.823, 0.806, 0.818 |
+| 8 | 2.5 | 5 | 0.814 ± 0.006 |
+| 8 | 1.0, 5.0 | 1 each | 0.849, 0.834 |
+
+- Eight copies lower the share by 0.013 ± 0.006, a hint and not a finding.
+- **Caution.** Runs with eight copies differ among themselves by up to 0.03 while each is steady, so their geometry is not in equilibrium: matter
+  makes moves rarer (shifts are accepted 40 times less often than without matter). Single runs in the table scatter by at least 0.01.
+
+### (c) No order
+
+n times the squared overlap of two copies is 1.1 at J = 1, 2.1 to 2.3 at 2.5 and 2.7 to 3.0 at 5, for every number of copies, and the same on
+the smaller and the larger half of the slices. These are the values S5c found on fixed slices. The round box boundary of 216 cubes has 5.5 at J = 2.5.
+
+### (d) The control does not order either
+
+With a term put in by hand that favours four cubes at an edge (strength g; two copies, J = 2.5):
+
+| g | 0 | 0.05 | 0.1 | 0.2 | 0.4 | 0.8 |
+|---|---|---|---|---|---|---|
+| share odd | 0.807 | 0.793 | 0.755 | 0.752 | 0.730 | 0.799 |
+
+- The best share is 0.73, with no order. At g = 0.8 the runs are stuck.
+- The mean number of cubes at an edge stays between 3.57 and 3.61 throughout. It is fixed by the number of vertices per cube, and flat space needs 4.
+  Asking for fewer vertices (k2t = −1) gives 3.61 and a share of 0.84; at k2t = −3 the engine accepts almost no moves and those runs are not used.
+- So the second kill condition, which compares with the share at which the control orders, **cannot be judged as written: the control never
+  ordered.** What can be said: in this engine neither the directors nor a direct smoothing term reaches a geometry on which directors order.
+
+### What this closes
+
+The hope that matter smooths space by itself, so that S3d's continuum limit appears in the engine, is **closed for one copy** and has no
+support for up to eight. The obstacle is not the strength of the matter alone: the engine's geometries are far from flat at the scale of a
+cube, and nothing tried here moves them.
+
+## What S1 to S5d say together
 
 1. With the cells kept, the marking of a supertile has no freedom at all: one frame fixes a patch of any size.
 2. A wrong marking of a region of any size measured costs a fixed, small number of contacts (H). In three dimensions that
@@ -581,6 +649,8 @@ One slice of 314 cubes with every cube divided into m³:
 10. Curvature of odd multiples of 90 degrees allows an ordered state only if its missing director lies along the hinge. The 3+1
     engine's slices have such hinges on almost nine edges in ten, and there the directors do not order. The two halves of the programme,
     a geometry that fluctuates freely and matter with a continuum limit, do not yet fit together at one scale.
+11. Letting the directors act on the engine's geometry does not change this. One copy moves the share of odd edges by less than 0.01, and
+    a smoothing term put in by hand does not reach an ordering geometry either.
 
 **Hypothesis** (not tested): for N = 3 the chains of S2 and the director of S3 are the same degree of freedom seen under
 H and under D.

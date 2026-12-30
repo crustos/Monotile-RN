@@ -154,6 +154,14 @@ have not been reviewed. A stage that works for N = 3 and fails for N = 4 is repo
   far apart?
   *Kill for (a):* an ordered state with its missing director off an odd edge has the same energy as one along it. *Kill for (c),
   meaning that S3d's continuum limit does not carry over to the engine:* N <overlap^2> stays bounded as N grows, at every J.
+- **S5d. Directors that act on the engine's geometry (added after S5c, before its runs).** The history engine of toymodel_v16
+  (thin steps, delta = -1) with c copies of the director field on every slice, slices not coupled in time. A move that replaces cubes
+  sums over all directors of the new cubes, so the joint weight is sampled exactly. Reference: 86% to 89% of edges odd without matter.
+  Questions: (a) does one copy lower the share of odd edges? (b) do c = 2, 4, 8 copies? (c) does order appear on the slices, by the
+  overlap of two copies? (d) control: with a term put in by hand that favours four cubes at every edge (CAUSAL_G of S39 there), how
+  smooth must slices be before directors order?
+  *Kill for "matter smooths space by itself":* one copy lowers the share of odd edges by less than 0.05 at every J. *Kill for the route as
+  a whole:* with eight copies the share stays above the value at which (d) shows order, and N <overlap^2> stays bounded.
 - **S5. Curvature (D2). Only if S3 gives a law.** The smallest closed complexes with hinges of degree 3 and 5 (in 3D
   the ones already used in the other repository; in 4D the boundary of the 5-cube), blocks with states, H minimised
   exactly or by annealing.
@@ -268,6 +276,9 @@ Details and numbers: [`README.md`](README.md).
   them. (b) 86% to 89% of the edges on the engine's slices are odd; every slice still has a state with D = 0. (c) **Kill condition met:** n
   <overlap^2> stays between 1 and 3 from 314 to 1222 cubes at every J, so S3d's continuum limit does not carry over to the
   engine. (d) Dividing each cube into m^3 brings order back in part (m = 3, 4).
+- **S5d.** Done. (a) **Kill condition met:** one copy lowers the share of odd edges by less than 0.01 at every J (0.827 +- 0.002 to
+  0.824 +- 0.003 at J = 2.5). (b) Eight copies: 0.814 +- 0.006, runs not in equilibrium. (c) No order anywhere. (d) The control never ordered
+  (best share 0.73, mean edge degree stuck near 3.6), so the second kill condition cannot be judged as written; the route has no support.
 - **Not done.** N = 4 erasure at r = 2; S1 and S2 for N = 4 classes 1 and 5; S4, S5.
 - **Note made before S3.** Prices of touching tiles on different diagonals do not add
   (708 of 1915 pairs, N = 3), so the law between blocks may be a law between chains.

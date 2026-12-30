@@ -1,0 +1,300 @@
+[
+ {
+  "copies": 0,
+  "J": 0.0,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1649.6,
+  "slices": 1500,
+  "mean_size": 165.0,
+  "odd": 0.8275,
+  "odd_halves": [
+   0.827,
+   0.8279
+  ],
+  "mean_degree": 3.569,
+  "D_per_cube": 0.0
+ },
+ {
+  "copies": 1,
+  "J": 1.0,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1650.6,
+  "slices": 1500,
+  "mean_size": 165.1,
+  "odd": 0.8272,
+  "odd_halves": [
+   0.8277,
+   0.8267
+  ],
+  "mean_degree": 3.571,
+  "D_per_cube": 0.3747
+ },
+ {
+  "copies": 1,
+  "J": 2.5,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1641.4,
+  "slices": 1500,
+  "mean_size": 164.1,
+  "odd": 0.8246,
+  "odd_halves": [
+   0.8255,
+   0.8238
+  ],
+  "mean_degree": 3.567,
+  "D_per_cube": 0.0798
+ },
+ {
+  "copies": 1,
+  "J": 5.0,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1630.9,
+  "slices": 1500,
+  "mean_size": 163.1,
+  "odd": 0.8205,
+  "odd_halves": [
+   0.8188,
+   0.8221
+  ],
+  "mean_degree": 3.566,
+  "D_per_cube": 0.0039
+ },
+ {
+  "copies": 2,
+  "J": 1.0,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1653.0,
+  "slices": 1500,
+  "mean_size": 165.3,
+  "odd": 0.8174,
+  "odd_halves": [
+   0.8143,
+   0.8205
+  ],
+  "mean_degree": 3.568,
+  "D_per_cube": 0.3733,
+  "n_overlap2_small_large": [
+   [
+    146,
+    1.13
+   ],
+   [
+    182,
+    1.07
+   ]
+  ]
+ },
+ {
+  "copies": 2,
+  "J": 2.5,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1647.9,
+  "slices": 1500,
+  "mean_size": 164.8,
+  "odd": 0.8072,
+  "odd_halves": [
+   0.806,
+   0.8085
+  ],
+  "mean_degree": 3.567,
+  "D_per_cube": 0.0764,
+  "n_overlap2_small_large": [
+   [
+    147,
+    2.21
+   ],
+   [
+    179,
+    2.15
+   ]
+  ]
+ },
+ {
+  "copies": 2,
+  "J": 5.0,
+  "therm": 3000,
+  "meas": 3000,
+  "cubes_in_slices": 1647.8,
+  "slices": 1500,
+  "mean_size": 164.8,
+  "odd": 0.7996,
+  "odd_halves": [
+   0.7977,
+   0.8014
+  ],
+  "mean_degree": 3.567,
+  "D_per_cube": 0.0039,
+  "n_overlap2_small_large": [
+   [
+    148,
+    2.68
+   ],
+   [
+    179,
+    2.92
+   ]
+  ]
+ },
+ {
+  "copies": 4,
+  "J": 1.0,
+  "therm": 2000,
+  "meas": 2000,
+  "cubes_in_slices": 1642.6,
+  "slices": 1000,
+  "mean_size": 164.3,
+  "odd": 0.8225,
+  "odd_halves": [
+   0.8224,
+   0.8227
+  ],
+  "mean_degree": 3.568,
+  "D_per_cube": 0.372,
+  "n_overlap2_small_large": [
+   [
+    145,
+    1.11
+   ],
+   [
+    183,
+    1.11
+   ]
+  ]
+ },
+ {
+  "copies": 4,
+  "J": 2.5,
+  "therm": 2000,
+  "meas": 2000,
+  "cubes_in_slices": 1643.3,
+  "slices": 1000,
+  "mean_size": 164.3,
+  "odd": 0.8056,
+  "odd_halves": [
+   0.8063,
+   0.805
+  ],
+  "mean_degree": 3.568,
+  "D_per_cube": 0.0754,
+  "n_overlap2_small_large": [
+   [
+    140,
+    2.16
+   ],
+   [
+    182,
+    2.2
+   ]
+  ]
+ },
+ {
+  "copies": 4,
+  "J": 5.0,
+  "therm": 2000,
+  "meas": 2000,
+  "cubes_in_slices": 1651.6,
+  "slices": 1000,
+  "mean_size": 165.2,
+  "odd": 0.8177,
+  "odd_halves": [
+   0.8167,
+   0.8187
+  ],
+  "mean_degree": 3.569,
+  "D_per_cube": 0.0037,
+  "n_overlap2_small_large": [
+   [
+    122,
+    2.87
+   ],
+   [
+    207,
+    2.65
+   ]
+  ]
+ },
+ {
+  "copies": 8,
+  "J": 1.0,
+  "therm": 1500,
+  "meas": 1500,
+  "cubes_in_slices": 1627.8,
+  "slices": 750,
+  "mean_size": 162.8,
+  "odd": 0.8486,
+  "odd_halves": [
+   0.8496,
+   0.8477
+  ],
+  "mean_degree": 3.574,
+  "D_per_cube": 0.3758,
+  "n_overlap2_small_large": [
+   [
+    124,
+    1.13
+   ],
+   [
+    200,
+    1.12
+   ]
+  ]
+ },
+ {
+  "copies": 8,
+  "J": 2.5,
+  "therm": 1500,
+  "meas": 1500,
+  "cubes_in_slices": 1646.9,
+  "slices": 750,
+  "mean_size": 164.7,
+  "odd": 0.8025,
+  "odd_halves": [
+   0.8015,
+   0.8036
+  ],
+  "mean_degree": 3.571,
+  "D_per_cube": 0.0739,
+  "n_overlap2_small_large": [
+   [
+    138,
+    2.18
+   ],
+   [
+    188,
+    2.16
+   ]
+  ]
+ },
+ {
+  "copies": 8,
+  "J": 5.0,
+  "therm": 1500,
+  "meas": 1500,
+  "cubes_in_slices": 1636.9,
+  "slices": 698,
+  "mean_size": 171.9,
+  "odd": 0.8342,
+  "odd_halves": [
+   0.8334,
+   0.835
+  ],
+  "mean_degree": 3.571,
+  "D_per_cube": 0.0037,
+  "n_overlap2_small_large": [
+   [
+    103,
+    2.98
+   ],
+   [
+    234,
+    2.95
+   ]
+  ]
+ }
+]
