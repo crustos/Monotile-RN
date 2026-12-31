@@ -28,17 +28,17 @@
 
 \title{What Aperiodic Monotiles Supply for Quantum Gravity:\\ Counts, a Lapse, and a Critical Matter Field}
 \author{Brent Hartshorn and James Lockwood}
-\date{29 December 2026}
+\date{31 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-A tiling by an aperiodic monotile is a state in which almost nothing is left to choose. We collect what such states, and the events that form them, supply toward a quantum theory of gravity. \emph{Counts.} If nothing is fixed at the start, Born's rule is the share of the initial state that a record leaves. A perfect Spectre tiling of $n$ tiles leaves $\log_2 n$ free bits, so its information is a position. A pure state fixed by local operators has an area law; on the Spectre the entropy of a region is the largest number of touching pairs across its boundary that share no tile. \emph{A lapse.} The relative entropy of an excitation is its energy weighted by its distance from the cut. A link that scales the whole local energy follows it, cannot acquire a mass from the matter, makes energy attract energy by the Newtonian law of one dimension, and makes slow, wide packets fall with weight equal to inertia, all with one constant. That link is the local rate of events. \emph{Matter.} The marked chair, a monotile of three dimensions, leaves one three-state director per cube of any space built of cubes, with a law that follows from the matching rule. The directors have a continuous transition at $J=1.444(1)$ and remain tied to the directions of space on every lattice up to $48^3$. Lines of curvature have a finite cost, attract each other at the critical point, and act on the directors as the directors act on them, also when the lines move freely. We prove which curvature an ordered state admits, and what that asks of a fluctuating space. What joins the three parts is criticality. The law that sets the lapse, and matter that stays critical on a freely fluctuating geometry, are still missing, and we say which calculations would decide about them.
+A tiling by an aperiodic monotile is a state in which almost nothing is left to choose. We collect what such states, and the events that form them, supply toward a quantum theory of gravity. \emph{Counts.} If nothing is fixed at the start, Born's rule is the share of the initial state that a record leaves. A perfect Spectre tiling of $n$ tiles leaves $\log_2 n$ free bits, so its information is a position. A pure state fixed by local operators has an area law; on the Spectre the entropy of a region is the largest number of touching pairs across its boundary that share no tile. \emph{A lapse.} The relative entropy of an excitation is its energy weighted by its distance from the cut. A link that scales the whole local energy follows it, cannot acquire a mass from the matter, makes energy attract energy by the Newtonian law of one dimension, and makes slow, wide packets fall with weight equal to inertia, all with one constant. That link is the local rate of events. \emph{Curvature.} On a graph whose bonds have no length a stretch costs nothing, curvature changes the count of a cut with the weight that energy has in the first law, and energy prefers positive curvature, though around it and not where it is. \emph{Matter.} The marked chair, a monotile in three dimensions, leaves one three-state director per cube of any space built of cubes, with a law that follows from the matching rule. The directors have a continuous transition at $J=1.444(1)$ and remain tied to the directions of space on every lattice up to $48^3$. Lines of curvature have a finite cost, attract each other at the critical point, and act on the directors as the directors act on them, also when the lines move freely. We prove which curvature an ordered state admits: on a simply connected space whose edges all join an even number of cubes, all six ordered states exist. On fluctuating spaces of this kind the directors do order, even where four edges in five are curved, and they decide which phase the space is in. The law that sets the lapse, and a sum over even spaces that is three-dimensional at long distance, are still missing, and we say which calculations would decide about them.
 \end{abstract}
 
-{\small\renewcommand{\baselinestretch}{0.8}\selectfont\tableofcontents}
+{\small\makeatletter\renewcommand{\addvspace}[1]{\vspace{1.5pt}}\makeatother\tableofcontents}
 
 %---------------------------------------------------------------------------------------------------
 \section{Introduction}
@@ -46,7 +46,7 @@ An aperiodic monotile is a single shape that tiles space, but never periodically
 
 This makes monotiles useful for a question about gravity. The thermodynamic argument obtains Einstein's equations from three ingredients: an entropy proportional to area, a temperature tied to acceleration, and the relation $dS=dQ/T$ \cite{jacobson1995}. In its modular form the entropy is a relative entropy, equal to energy weighted by distance \cite{doraumuch}. Neither argument says what the area is a count of, or what the matter is. A discrete model can be asked both.
 
-We bring together three lines of work. The first treats a measurement as an event that fixes a bit, and a perfect tiling as the state in which nothing is left to fix (Sections~\ref{sec:free} and~\ref{sec:events}). The second asks which ingredients of the thermodynamic argument lattice states have, and what a variable must be like to answer them as a geometry would (Sections~\ref{sec:area} and~\ref{sec:lapse}). The third studies the variable that the three-dimensional monotile leaves free on curved spaces, as a candidate for matter (Sections~\ref{sec:matter} and~\ref{sec:curv}).
+We bring together three lines of work. The first treats a measurement as an event that fixes a bit, and a perfect tiling as the state in which nothing is left to fix (Sections~\ref{sec:free} and~\ref{sec:events}). The second asks which ingredients of the thermodynamic argument lattice states have, and what a variable must be like to answer them as a geometry would (Sections~\ref{sec:area} to~\ref{sec:graph}). The third studies the variable that the three-dimensional monotile leaves free on curved spaces, as a candidate for matter (Sections~\ref{sec:matter} and~\ref{sec:curv}).
 
 The emphasis is on what works, and on why it works: where a statement has a short proof we give it. What does not work is collected in Section~\ref{sec:missing}, and it matters just as much for what should be tried next. Nothing here is yet a theory of gravity.
 
@@ -407,6 +407,69 @@ In Result~\ref{res:fall} the elastic energy is assumed. Can events supply it? Th
 This comes close. A conservation law alone gives one rate for everything, a long-ranged field with a Laplace equation, and clocks that run slow near matter. The failure is instructive too. A rate that is lowered by using up a supply needs a current of the supply. The free bits flow in, so fixed bits flow out, and they carry everything with them. The lapse of Result~\ref{res:back} is static. The law of the lapse is not a conservation law of free bits.
 
 %---------------------------------------------------------------------------------------------------
+\section{Curvature without lengths}\label{sec:graph}
+\subsection{Bonds that are relations}
+A lapse is not the whole of a geometry. On a plane, the first-law value stays in the rows of the lattice that hold the energy, while a lapse with a Laplace law spreads along the cut. The variable that would answer row by row is the scale of the bonds that lie along the cut, and to that scale the matter gives a mass (Section~\ref{sec:lapse}). In the continuum a uniform stretch of space is a change of coordinates and costs nothing. A lattice whose sites have fixed distances has no such freedom.
+
+So take the distances away. Let the geometry be a graph, that is, which sites are joined, and nothing else. Every site has three neighbours, and the graph is drawn without crossings on a closed surface. On each site there is one fermion level, with
+\begin{equation}\label{eq:graph}
+H=-\sum_{\langle ij\rangle}\bigl(c_i^\dagger c_j+c_j^\dagger c_i\bigr),
+\end{equation}
+half filled. The flat case is the honeycomb, whose faces have six sides. A face with $n$ sides has the curvature $(6-n)\pi/3$. The smallest change of the geometry turns one bond, by which two faces gain a side and two lose one. The target is known. In two space dimensions Einstein's equations are local: empty space is flat, a mass at rest is the tip of a cone \cite{deser1984}, and curvature equals energy density times one constant.
+
+\begin{result}\label{res:graph}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item \numeric: a stretch has no price. Join the same number of sites into tori of different shapes, from $1:4$ to $4:1$. The energy per site differs by $1.4\times10^{-3}$ at $576$ sites and by $2.1\times10^{-4}$ at $2304$. The honeycomb has an area law, $0.581$ bits for each bond cut, and it answers distant energy as the critical plane of Result~\ref{res:critical} does.
+\item \exact, by counting on a closed graph of $11\,520$ sites: a ball of radius $r$ around a flat face cuts $6r$ bonds, and around a face with five sides $5r$. If the five-sided face lies at distance $x$ from the centre, the ball cuts $6r$ for $r\le x$ and $6r-(r-x)$ beyond.
+\item \numeric: curvature has a fixed price and is free to move. Two pairs of a five- and a seven-sided face cost $0.19$ to $0.22$ together at every separation from $1$ to $17$ faces.
+\end{enumerate}
+\end{result}
+
+Part (b) deserves a second look. Positive curvature lowers the count of a cut by the distance of the cut beyond it. That is the weight with which energy enters the relative entropy (Result~\ref{res:rel}). If curvature were energy times a constant, the count of every such cut would change by that constant times the first-law value. This would follow from counting alone, with no lapse and no Laplace equation.
+
+\subsection{Which sign of curvature does energy prefer?}
+What is left is whether curvature goes where the energy is, and with the right sign. Hold one excitation in a trap whose centre is $x$ faces from a defect, and let $s_n(x)$ be the share by which its energy is lower near a face of $n$ sides than near a flat one. Energy favours positive curvature if the share is larger at the positive face.
+
+With faces of five and seven sides the answer is spoiled. An odd face lets a particle and a hole, a site filled above and one emptied below the middle, have different energies. The difference between the two kinds of face then has no fixed sign. In the widest trap we used, $11$ faces, a particle prefers the five-sided face and a hole the seven-sided one, so there it is charge that chooses. An even face cannot do this. If all faces have an even number of sides, the sites are of two kinds with every bond between them, and a particle and a hole have the same energies, exactly.
+
+\begin{result}[\numeric]\label{res:sign}
+On tori with two faces of four sides and two of eight, with $9000$ to $17\,640$ sites:
+\begin{enumerate}[label=(\alph*),nosep]
+\item Energy prefers positive curvature around it. The difference $D=s_4-s_8$, averaged over distances of $4$ to $8$ faces, is positive in every trap at every size, by at least $11$ times its resolution (Table~\ref{tab:sign}).
+\item It has no such preference where it is densest. At the face itself $D$ goes to zero for traps that are narrow beside the graph (Figure~\ref{fig:sign}). No multiple of the energy density fits $D$.
+\end{enumerate}
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{Preference of energy for positive curvature around it, $D=s_4-s_8$ at $4$ to $8$ faces from the defect. The ideal cone is solved without a lattice and has no fitted number. The defects are $k$ faces apart.}\label{tab:sign}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+width of the trap (faces) & $5.3$ & $7.3$ & $8.5$ & $11.0$\\
+\midrule
+ideal cone & $0.052$ & $0.064$ & $0.068$ & $0.069$\\
+$k=42$ & $0.056$ & $0.066$ & $0.067$ & $0.059$\\
+$k=30$ & $0.055$ & $0.062$ & $0.059$ & --\\
+$k=32$ & $0.083$ & $0.110$ & $0.120$ & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/graph_even.png}
+\caption{Energy prefers positive curvature around it, and not where it is (Result~\ref{res:sign}). (a) $D$, in per cent, against the distance from the face over the width of the trap, for three sizes of the graph. Solid: the ideal cone. Dotted: the density of the energy, scaled. (b) $D$ at the face against the width of the trap over $k$, with straight fits continued to zero.}\label{fig:sign}
+\end{figure}
+
+The ideal cone explains the numbers. On a cone whose tip is a face with $n$ sides, the waves of the honeycomb \cite{lammert2000} have the angular momenta $j=(6/n)(m-n/4)$, with $m$ whole, and their negatives. A trap centred on the tip feels only the least $|j|$. This is $\tfrac12$ on the plane, $\tfrac3{10}$ for five sides, $\tfrac3{14}$ for seven, and $0$ for both four and eight. So at the tip four and eight sides cannot be told apart, and around it they can. At $k=32$, which is not a multiple of three, the lattice gives up to $1.8$ times the value of the cone, so sizes of this order are not yet the limit.
+
+\subsection{An argument from scale}\label{sec:scale}
+The sign is right and the law is missing. The reason is simple, and it reaches beyond this model. Massless matter has no length of its own. A state held at the width $w$ has the energy $E\propto1/w$, and by dimension alone its preference for curvature at distance $x$ is $E$ times a function of $x/w$. Spread it to twice the width: half the energy now prefers positive curvature with the same shares, over four times the area. A source equal to the energy density would do something else. Its total would follow the energy alone and not the area.
+
+\argu: matter without a length of its own, held at a given spread, can choose the sign of curvature but cannot tie curvature to the place of the energy. Matter with a length can escape this.
+
+%---------------------------------------------------------------------------------------------------
 \section{Matter with a critical point}\label{sec:matter}
 We return to the chair. With the weight $e^{-\beta D}$ and $J=4\beta$, the directors of Result~\ref{res:law} on a cubic lattice have
 \begin{equation}\label{eq:model}
@@ -588,17 +651,74 @@ The Euler number of a closed three-dimensional manifold is zero, $V-E+F-n=0$. Ea
 
 In the slices the mean is $3.59$, so there are $1.34$ vertices for each cube, against $1$ in flat space. A space with only even edges can have a mean below $4$ only if some of its edges join just two cubes. At this mean at least a fifth of them must, since the mean is at least $2p+4(1-p)$ when a share $p$ has $k=2$. The slices have no such edges, because the sum we took them from does not allow two cubes to share two faces.
 
-The second fact is about topology. Around a vertex, the edges, squares and cubes that meet there form a triangulated sphere: edges give its points, squares its lines, cubes its triangles. Suppose that no two cubes share two faces, that every edge joins at least four cubes, and that around every vertex any three points joined pairwise by lines bound a triangle. By Gromov's criterion \cite{gromov1987} such a space has non-positive curvature, and it cannot be a three-sphere. A three-sphere with only even edges must break one of the three conditions, and the natural spaces do not come for free. We see two ways out. One is to allow edges with two cubes, which are lines of strong positive curvature. Two copies of a box glued along their surfaces make a three-sphere whose edges all have $k=2$ or $4$. The other is to give space the topology of a torus, where flat space with $k=4$ everywhere is the natural reference. In either case Proposition~\ref{prop:odd} puts no local obstacle in the way of order.
+The second fact is about topology. Around a vertex, the edges, squares and cubes that meet there form a triangulated sphere: edges give its points, squares its lines, cubes its triangles. Suppose that no two cubes share two faces, that every edge joins at least four cubes, and that around every vertex any three points joined pairwise by lines bound a triangle. By Gromov's criterion \cite{gromov1987} such a space has non-positive curvature, and it cannot be a three-sphere. A three-sphere with only even edges must break one of the three conditions, and the natural spaces do not come for free. We see two ways out. One is to allow edges with two cubes, which are lines of strong positive curvature. Two copies of a box glued along their surfaces make a three-sphere whose edges all have $k=2$ or $4$. The other is to give space the topology of a torus, where flat space with $k=4$ everywhere is the natural reference. For the first the rule holds not only edge by edge but for the space as a whole.
+
+\begin{proposition}[\exact]\label{prop:global}
+Take a closed space of cubes in which every loop can be shrunk to a point and every edge joins an even number of cubes. Then the cubes can be coloured in two colours with neighbours always different, the three axes can be named consistently throughout, and all six ordered states exist, each with $D=0$.
+\end{proposition}
+\begin{proof}
+Walk from cube to cube through faces. A closed walk that can be shrunk is made of turns around single edges and of steps taken back. A turn around an edge with $k$ cubes has $k$ steps, so with all $k$ even every closed walk has an even number of steps, and two colours suffice. The same turn rotates the axes by $k$ quarter turns, a multiple of $\pi$, which maps every axis to itself. So carrying the names of the axes along any walk gives the same result. Now put the axis named $A$ on one colour and $B\neq A$ on the other. Neighbours always differ, so $D=0$ by \eqref{eq:law}.
+\end{proof}
+
+The two copies of a box are an example: the second copy has the axes of the first, and the colours exchanged. On a torus the loops that cannot be shrunk have to be checked as well. For the flat torus they are in order if each side is an even number of cubes.
+
+\subsection{Spaces with only even edges}\label{sec:evenrun}
+Proposition~\ref{prop:global} says that the ordered states exist on even spaces. It does not say that the directors find them when the space fluctuates. To test this we need a sum over even spaces, and evenness makes one easy to build.
+
+Name the six sides of one cube, two for each axis, and carry the names to its neighbours by reflection in the common face. Around an edge the names come back if $k$ is even. So in the spaces of Proposition~\ref{prop:global} every face has one name for both of its cubes, and the whole space is a graph: $n/2$ white and $n/2$ black cubes, joined by six perfect matchings, one for each side. An edge of the space is a cycle that alternates between two matchings, and its length is even by construction. Coloured graphs of this kind are used in tensor models of gravity \cite{gurau2011}. A move cuts the space along two faces of the same name and joins the four sides the other way. We allow it only if the two faces together form a disc. Then the number of cubes and the topology never change. We checked the program against exact enumeration on all $56$ spaces of four cubes and all $23\,772$ of six that the moves reach. Whether they reach every space of the given topology is not proved.
+
+The weight of a space is $\exp\bigl(\lambda V-\gamma\sum_{\text{edges}}(k/2-2)^2\bigr)$, with $V$ the number of vertices. At fixed $n$ the first term is Regge's action. The directors enter with $e^{-JD}$, and both fluctuate together. We used three-tori, and three-spheres as a check.
+
+\begin{result}[\numeric]\label{res:evenrun}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item The directors order on fluctuating even spaces (Table~\ref{tab:evenrun}, Figure~\ref{fig:evenrun}a). In the \emph{crumpled} spaces found at small $\lambda$, four edges in five are hinges, and $n\langle m^2\rangle$ still grows in proportion to $n$ up to $4096$ cubes. At the same $J$ the mean of $m^2$ is $79$ to $82\%$ of its value on nearly flat space. Order sets in between $J=1.5$ and $1.6$, not far from the flat value $1.444$.
+\item At large $\lambda$ the spaces are \emph{tree-like}, with a dimension of $1.8$ to $1.9$, and there is no order.
+\item Between the two the space jumps. Nothing three-dimensional lies in between at $\gamma=0.1$, where runs from a flat and from a fully crumpled start agree.
+\item The directors move the jump. For $1728$ cubes it lies between $\lambda=1.05$ and $1.1$ without them and between $0.95$ and $1.0$ at $J=2$ (Figure~\ref{fig:evenrun}b).
+\end{enumerate}
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{Directors at $J=2.5$ on fluctuating three-tori with only even edges. The staggered order is that of the whole space, and $n\langle m^2\rangle=1$ means none. The dimension is read from the growth of the mean distance between the last two sizes.}\label{tab:evenrun}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & edges with & & \multicolumn{4}{c}{$n\langle m^2\rangle$ at $n=$}\\
+space, at $(\lambda,\gamma)$ & $k\neq4$ & dimension & $216$ & $512$ & $1728$ & $4096$\\
+\midrule
+crumpled, $(0,0.1)$ & $78\%$ & grows, $>6$ & $66.5(3)$ & $155.3(3)$ & $514.5(8)$ & $1218(3)$\\
+nearly flat, $(1,0.7)$ & $0.01\%$ & $3$ & $84.0(3)$ & $194.6(5)$ & $635.7(8)$ & $1492(2)$\\
+tree-like, $(1.2,0.1)$ & $77\%$ & $1.9$ & $4.5(2)$ & $4.4(1)$ & $4.4(1)$ & $4.2(1)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/even.pdf}
+\caption{Directors on fluctuating spaces with only even edges. (a) Number of cubes times the square of the order, at $J=2.5$. For even spaces the order is the staggered one of the whole space; the spaces with mostly odd edges are those of Figure~\ref{fig:slices}, where only the overlap of two samples can be used. (b) Vertices per cube against $\lambda$ at $\gamma=0.1$, for $1728$ cubes. The directors move the jump from crumpled to tree-like spaces. Bars: one standard error over four runs.}\label{fig:evenrun}
+\end{figure}
+
+Part (a) settles what stood in the way before. The crumpled even spaces are strongly curved too, with hinges on $78\%$ of their edges, and the order is there. The obstacle was parity, and not the amount of curvature.
+
+Part (d) shows that matter of this kind can act strongly on space. At $\lambda=1.0$ the same $1728$ cubes have $0.64$ vertices each without directors and $1.69$ with them. The directors tip the space into another phase, and into the one where they cannot order.
+
+What the sum does not give is a space that is three-dimensional and fluctuates at long distance. The crumpled and the tree-like phase, and the jump between them, are known from sums over spaces made of tetrahedra \cite{renken1998}, so this is a property of plain sums over spaces and not of cubes or directors. At large $\gamma$ there is a nearly flat phase. The directors order on it and its dimension is $3$, but its hinges are single small defects, one in ten thousand edges, and at long distance it is a lattice. Whether it is stable is not known: at $\gamma\ge0.7$ runs from a flat and from a crumpled start never met.
 
 %---------------------------------------------------------------------------------------------------
 \section{How the parts fit}\label{sec:fit}
-The three parts were worked out on different models. Table~\ref{tab:fit} sets them side by side. Three things connect them.
+The parts were worked out on different models. Table~\ref{tab:fit} sets them side by side. Four things connect them.
 
 \paragraph{A boundary counts something, every time.} On the Spectre it is disjoint pairs of tiles, one bit for each. In a critical plane it is $0.442$ bits for each row. Among directors it is a finite cost per length of a hinge, which is an entropy by the replica construction. In each case the count comes from what is shared across the cut and not from the bulk.
 
 \paragraph{Criticality is what lets a region answer.} In gapped states the entropy of a region follows only the energy near its boundary. At a critical point it follows energy at every distance (Result~\ref{res:critical}). The director field has a critical point (Result~\ref{res:crit}), and precisely there two lines of curvature feel each other at every distance (Result~\ref{res:hinge}). So the matter of the chair meets the first condition that this route sets for matter. Whether it obeys the first law has not been tested.
 
 \paragraph{What couples to everything stays massless.} The lapse escapes a mass because it scales the whole local energy. \argu: the same should hold for the directors. In the Hamiltonian form that Proposition~\ref{prop:rp} provides, a lapse would scale every term at a place, and a uniform one would again only change the unit of time.
+
+\paragraph{Evenness removes what gets in the way.} On the graph, odd faces let charge interfere with the sign of curvature, and with even faces the energy chooses, rightly (Result~\ref{res:sign}). In spaces of cubes, odd edges forbid the ordered states of the directors unless they are all parallel, and even edges allow all of them (Propositions~\ref{prop:odd} and~\ref{prop:global}), also when the space fluctuates (Result~\ref{res:evenrun}). The two have one root. Both kinds of matter need two colours, sites of two kinds there and even and odd cubes here, and two colours close up around a defect only if it has an even number of members. There is one difference. A director names an axis, so an odd turn can be mended by an exchange of axes, the pinwheel of Figure~\ref{fig:edges}(b). The fermion of \eqref{eq:graph} has nothing to exchange.
+
+\paragraph{A tension.} The free bits of a region answer distant energy only if the matter has no gap (Result~\ref{res:critical}). To tie curvature to the place of the energy, the matter seems to need a length (Section~\ref{sec:scale}). Both cannot be had at once from free bits. But the relative entropy needs no critical point: it follows the energy in a gapped state too, at any strength (Result~\ref{res:rel}). \argu: if gravity is to come from matter of this kind, the quantity to build on is the relative entropy, and the matter may have a length. The directors offer both cases. At $J_c$ they have no length, and the force between hinges there is a function of $r/L$ alone, as the argument from scale would have it. Away from $J_c$ they have one that can be set at will.
 
 \begin{table}[t]
 \centering\small
@@ -614,8 +734,11 @@ temperature & $1/(c\,x)$, with $c\to2\pi/v$ (eq.~\ref{eq:temp}) & Ising chain\\
 source & energy times distance (\ref{res:rel}) & Ising chain\\
 attraction and fall & one constant $g$; weight $=$ inertia (\ref{res:back}, \ref{res:fall}) & Ising chain with a link\\
 lapse & local rate of events (\ref{res:rate}) & events as gates\\
+curvature in the count & lowers a cut by the distance beyond it (\ref{res:graph}) & graph without lengths\\
+sign of curvature & energy prefers positive, around it (\ref{res:sign}) & the same, even faces\\
 matter & directors, continuous transition (\ref{res:crit}) & marked chair, $2{+}1$\\
 matter $\leftrightarrow$ curvature & each acts on the other (\ref{res:hinge}, \ref{res:cover}) & marked chair on covers\\
+order on curved space & on fluctuating even spaces (\ref{res:evenrun}) & the same, even spaces\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -624,26 +747,27 @@ matter $\leftrightarrow$ curvature & each acts on the other (\ref{res:hinge}, \r
 \section{What is still missing}\label{sec:missing}
 \begin{enumerate}[label=(\roman*),nosep]
 \item \emph{The law of the lapse.} Nothing found here makes events rarer where energy is. The elastic energy of the link, its coupling to the whole local energy, the subtraction of the vacuum energy and the constant $g$ are put in by hand. This is the same assumption as the step from relative entropy to area in the continuum derivations. The link is classical, static, in one dimension and of first order. The matter does not supply the elastic term either: on the critical plane its answer to a lapse of wave number $q$ begins as $0.017\,|q|^3$, with no term in $q^2$, and with the sign that destabilises.
-\item \emph{Locality along the cut.} On a plane, a lapse with a Laplace law spreads along the cut over its distance from the energy. The first-law value stays in the rows of the energy. The bonds that lie along the cut would answer row by row, but the matter gives them a mass. A lapse is not the whole of a geometry.
+\item \emph{Curvature at the place of the energy.} On a lattice with lengths the variable that would answer the first-law value locally has a mass. On a graph without lengths the mass is gone and the sign is right, but the curvature that energy prefers lies around it, over the width of the state (Result~\ref{res:sign}). The states there are held by a trap, the graph is classical, and the preference is read from prices; no graph has been set free to follow it.
 \item \emph{The count at the cut and the relative entropy are different things} (Section~\ref{sec:two}). The derivations identify them.
-\item \emph{A freely fluctuating geometry.} On the slices of Section~\ref{sec:even} the directors do not order. Letting them act on the geometry does not help: one copy of the field changes the share of odd edges from $0.827(2)$ to $0.824(3)$.
+\item \emph{A freely fluctuating geometry.} On the slices of Section~\ref{sec:even} the directors do not order. Letting them act on the geometry does not help: one copy of the field changes the share of odd edges from $0.827(2)$ to $0.824(3)$. With only even edges they do order (Result~\ref{res:evenrun}), but the sum over even spaces has no phase that is three-dimensional and fluctuates at long distance. What is missing is now on the side of the geometry.
 \item \emph{Regge's action.} The cost of a hinge is not proportional to its deficit \cite{regge1961}. Doubling the deficit multiplies it by $1.605(10)$ and not by $2$.
 \item \emph{A long-range gravitational field.} The moving curvature of Section~\ref{sec:curv} comes in one size and one sign, and has no wave of its own. The ordered directors do not supply a massless field either (Table~\ref{tab:pin}).
 \item \emph{Limits of the numbers.} The class of the director transition is open. Result~\ref{res:hinge}(c) is measured at one size and one deficit, and Result~\ref{res:cover}(b) rests on $L=12$.
 \end{enumerate}
 
-\section{Three calculations that would decide}\label{sec:next}
+\section{Four calculations that would decide}\label{sec:next}
 \begin{enumerate}[nosep]
 \item \emph{The first law for the directors.} Mix a little energy into the critical directors at a distance from a cut and measure the change of the entropy of the region, as in Table~\ref{tab:critical}. If the share of the first-law value falls with distance for wide packets, the directors are not the matter that this route needs.
 \item \emph{A lapse on the directors.} Give the Hamiltonian of Proposition~\ref{prop:rp} a lapse and measure its response. A mass would end the argument of Section~\ref{sec:fit}. No mass would put a monotile's own matter in the field of a lapse that it sources.
-\item \emph{Even spaces.} Restrict the sum over geometries to spaces in which every edge is even, on a torus or with edges of two cubes allowed. The line ends if the directors still do not order, or if the restriction leaves only spaces that do not fluctuate at long distance.
+\item \emph{Histories of even spaces.} For spaces made of simplices, the two unwanted phases gave way to an extended one when space and time were kept apart \cite{ajl2005}. Do the same with even spaces: a sum over histories whose slices have only even edges. The line ends if the slices are again crumpled or tree-like at every coupling, or if the directors do not order on slices that are three-dimensional.
+\item \emph{Matter with a length.} Repeat the measurement of Table~\ref{tab:sign} for matter with a gap; on a graph with even faces, a staggered energy on the two kinds of site gives one. The argument of Section~\ref{sec:scale} fails if the preference still depends only on the distance over the width once the width is larger than the length of the matter. The route fails if the preference then has the wrong sign, or does not follow the energy density.
 \end{enumerate}
 
 %---------------------------------------------------------------------------------------------------
 \section{Conclusion}
-An aperiodic monotile is a rule that leaves almost nothing free, and the little it leaves is useful. In the plane it is a position, and the boundary of a region counts pairs of tiles. In space it is a director for every cube, a field with a law it did not choose, a continuum limit, and a sense of direction that ties it to curvature. Between them, events supply a lapse that attracts and lets matter fall. What sets the lapse, and how the directors stay critical when space itself fluctuates, are the two questions on which the rest depends.
+An aperiodic monotile is a rule that leaves almost nothing free, and the little it leaves is useful. In the plane it is a position, and the boundary of a region counts pairs of tiles. In space it is a director for every cube, a field with a law it did not choose, a continuum limit, and a sense of direction that ties it to curvature. Between them, events supply a lapse that attracts and lets matter fall, and a graph without lengths supplies curvature that the count of a cut feels as it should. Even numbers around every defect are what both kinds of matter ask of space. When space offers them, the directors order on it even where it is strongly curved. What sets the lapse, and which sum over even spaces is three-dimensional, are the two questions on which the rest depends.
 
-\paragraph{Code and data.} {\raggedright For Sections~\ref{sec:events} to~\ref{sec:lapse}: \url{https://github.com/brentharts/spectre-monotile-py}. For the chair and the directors: \url{https://github.com/crustos/Monotile-RN}, folder \texttt{research/model\_v1}.\par}
+\paragraph{Code and data.} {\raggedright For Sections~\ref{sec:events} to~\ref{sec:graph}: \url{https://github.com/brentharts/spectre-monotile-py}. For the chair and the directors: \url{https://github.com/crustos/Monotile-RN}, folder \texttt{research/model\_v1}.\par}
 
 \paragraph{Acknowledgements.} The formalism of frames and relative poses, and the three-dimensional rule in that form, are D.~Kamenetsky's \cite{kamenetsky2026}. We thank Tristan Romanov, with whom the directors on curved spaces and the sum over histories of Section~\ref{sec:even} were developed.
 
@@ -664,11 +788,15 @@ An aperiodic monotile is a rule that leaves almost nothing free, and the little 
 \bibitem{bisognano1975} J.~J. Bisognano and E.~H. Wichmann, \emph{On the duality condition for a Hermitian scalar field}, J.\ Math.\ Phys.\ \textbf{16}, 985--1007 (1975).
 \bibitem{casini2008} H.~Casini, \emph{Relative entropy and the Bekenstein bound}, Class.\ Quantum Grav.\ \textbf{25}, 205021 (2008).
 \bibitem{calabrese2004} P.~Calabrese and J.~Cardy, \emph{Entanglement entropy and quantum field theory}, J.\ Stat.\ Mech.\ P06002 (2004), arXiv:hep-th/0405152.
+\bibitem{deser1984} S.~Deser, R.~Jackiw and G.~'t~Hooft, \emph{Three-dimensional Einstein gravity: dynamics of flat space}, Ann.\ Phys.\ \textbf{152}, 220--235 (1984).
+\bibitem{lammert2000} P.~E. Lammert and V.~H. Crespi, \emph{Topological phases in graphitic cones}, Phys.\ Rev.\ Lett.\ \textbf{85}, 5190--5193 (2000).
 \bibitem{gottlob1994} A.~P. Gottlob and M.~Hasenbusch, \emph{Three-state anti-ferromagnetic Potts model in three dimensions: universality and critical amplitudes}, arXiv:cond-mat/9404087 (1994).
 \bibitem{chester2020} S.~M. Chester, W.~Landry, J.~Liu, D.~Poland, D.~Simmons-Duffin, N.~Su and A.~Vichi, \emph{Carving out OPE space and precise O(2) model critical exponents}, JHEP \textbf{06}, 142 (2020), arXiv:1912.03324.
 \bibitem{os1973} K.~Osterwalder and R.~Schrader, \emph{Axioms for Euclidean Green's functions}, Commun.\ Math.\ Phys.\ \textbf{31}, 83--112 (1973).
 \bibitem{ajl2005} J.~Ambj{\o}rn, J.~Jurkiewicz and R.~Loll, \emph{Reconstructing the universe}, Phys.\ Rev.\ D \textbf{72}, 064014 (2005), arXiv:hep-th/0505154.
 \bibitem{regge1961} T.~Regge, \emph{General relativity without coordinates}, Nuovo Cimento \textbf{19}, 558--571 (1961).
+\bibitem{gurau2011} R.~Gurau, \emph{Colored group field theory}, Commun.\ Math.\ Phys.\ \textbf{304}, 69--93 (2011), arXiv:0907.2582.
+\bibitem{renken1998} R.~L. Renken, S.~M. Catterall and J.~B. Kogut, \emph{Phase structure of dynamical triangulation models in three dimensions}, Nucl.\ Phys.\ B \textbf{523}, 553 (1998), arXiv:hep-lat/9712011.
 \bibitem{gromov1987} M.~Gromov, \emph{Hyperbolic groups}, in Essays in Group Theory, MSRI Publ.\ \textbf{8}, 75--263 (Springer, 1987).
 \end{thebibliography}
 \end{document}

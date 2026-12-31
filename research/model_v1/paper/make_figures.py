@@ -1,4 +1,4 @@
-"""The figures of chair_directors.tex.  critical, hinges and slices: from the results_*.json files one folder up.  cut and lapse: from
+"""The figures of chair_directors.tex.  critical, hinges, slices and even: from the results_*.json files one folder up.  cut and lapse: from
 line_and_plane_results.json.  chair and edges: drawings, no data.  tiling.png is not drawn here.  react is not in the paper; --all draws it.
 python3 make_figures.py (needs matplotlib)"""
 import json
@@ -145,6 +145,44 @@ def slices():
     print("odd share pooled", sum(sum(v for k, v in x["edge_degrees"].items() if int(k) % 2) for x in c) / n)
 
 
+def even():
+    """Stage S6: order on spaces with only even edges, and the change from crumpled to tree-like spaces."""
+    d = load("results_even.json")
+    fig, (a, b) = panels()
+
+    def mean(v):
+        return np.mean(v), np.std(v, ddof=1) / len(v) ** 0.5
+    for lg, lab, m, col, ls in (((1, 0.7), "even, flat with rare hinges", "o", BLUE, "-"), ((0, 0.1), "even, crumpled", "D", "#5B9BD0", "-"),
+                                ((1.2, 0.1), "even, tree-like", "v", GREY, ":")):
+        g = {}
+        for x in d["phases"]:
+            if (x["lam"], x["gam"]) == lg:
+                g.setdefault(x["n"], []).append(x["n"] * x["m2"])
+        v = [mean(g[n]) for n in sorted(g)]
+        a.errorbar(sorted(g), [q[0] for q in v], [q[1] for q in v], marker=m, ms=4.5, color=col, ls=ls, capsize=2, label=lab)
+    q = sorted((x for x in load("results_slices_order.json") if x["space"].startswith("engine slice, ") and x["J"] == 2.5), key=lambda x: x["cubes"])
+    a.errorbar([x["cubes"] for x in q], [x["n_overlap2"][0] for x in q], [x["n_overlap2"][1] for x in q], marker="s", ms=4.5, color=ORANGE, ls="--", capsize=2, label="mostly odd edges")
+    a.axhline(1, color="0.8", lw=0.8, zorder=0)
+    a.text(4400, 0.62, "no order", color=GREY, fontsize=8, ha="right")
+    a.set(xscale="log", yscale="log", xlabel="number of cubes n", ylabel=r"$n\,\times$ order squared", xticks=[200, 500, 1000, 2000, 4000], ylim=(0.45, 2e5), yticks=[1, 10, 100, 1000])
+    a.set_xticklabels([200, 500, "1k", "2k", "4k"])
+    a.set_yticklabels([1, 10, 100, "1k"])
+    a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    a.legend(loc="upper left", fontsize=8)
+    for J, lab, m, col, ls in ((0, "without directors", "o", GREY, "--"), (2, "with directors, J = 2", "s", BLUE, "-")):
+        g = {}
+        for x in d["change"]:
+            if x["J"] == J and x["n"] == 1728:
+                g.setdefault(x["lam"], []).append(x["V"])
+        v = [mean(g[l]) for l in sorted(g)]
+        b.errorbar(sorted(g), [q[0] for q in v], [q[1] for q in v], marker=m, ms=4.5, color=col, ls=ls, capsize=2, label=lab)
+    b.text(1.21, 1.53, "tree-like", color="black", fontsize=8, va="center", ha="right")
+    b.text(0.79, 0.17, "crumpled", color="black", fontsize=8, va="center")
+    b.set(xlabel=r"coupling $\lambda$", ylabel="vertices per cube", ylim=(0, 2.5))
+    b.legend(loc="upper left", fontsize=8)
+    save(fig, "even")
+
+
 def react():
     s, g = load("results_react_scan.json") + load("results_react_seeds.json"), load("results_react_control.json")
     fig, (a, b) = panels(sharey=True)
@@ -255,5 +293,6 @@ if __name__ == "__main__":
     slices()
     chair()
     edges()
+    even()
     if "--all" in sys.argv:
         react()
