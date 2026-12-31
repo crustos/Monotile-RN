@@ -282,3 +282,33 @@ Details and numbers: [`README.md`](README.md).
 - **Not done.** N = 4 erasure at r = 2; S1 and S2 for N = 4 classes 1 and 5; S4, S5.
 - **Note made before S3.** Prices of touching tiles on different diagonals do not add
   (708 of 1915 pairs, N = 3), so the law between blocks may be a law between chains.
+
+## S6. Directors on spaces with only even edges (written 31 December, before any run)
+
+*The space.* If every edge joins an even number of cubes and every loop shrinks, cubes have two colours and axes have names (paper, last
+proposition of the section on curvature). Then the sides of a cube have names too: reflect the names at each face, and a turn around an even edge brings them
+back. So the space is n cubes, half of each colour, and six perfect matchings between the colours, one for each side x0, x1, y0, y1, z0, z1. An
+edge is a cycle that alternates between two sides of different axes, so it is even by construction. A vertex is a component of three sides, one of each axis;
+the space is a manifold if every such component is a sphere. A flat torus with even sides is of this form too.
+
+*The moves.* Take two faces of the same side, a-b and a'-b', and join a-b', a'-b. Allowed only if the two squares together are a disc: they
+share one edge, two adjacent edges, or three edges, and the vertices away from the shared edges are different. Cutting along a disc and closing the cut the other way keeps the topology.
+The number of cubes never changes. V changes by -2, 0, +2. Not proved: that the moves reach every space of the same topology.
+
+*The weight.* exp(lambda V - gamma sum over edges (k/2 - 2)^2) times exp(-J D) for the directors. At fixed n, lambda V is Regge's action.
+The directors act on the space and the space on them.
+
+*Questions.* (a) At which (lambda, gamma) does the space fluctuate, and what is its dimension (how the mean distance grows with n)?
+(b) Do the directors order, now with one order parameter for the whole space: m = sum of (+1 or -1 by colour) e_t / n?
+(c) Is there a region where both hold?
+
+*Kill.* The line of even spaces ends if, at every (lambda, gamma) where the density of hinges stays finite as n grows, n <m^2> does not grow with n
+for any J up to 6; or if order appears only where the space is not three-dimensional at long distance or not fluctuating (hinge density going to
+zero with n). *Success* needs n <m^2> growing in proportion to n over at least a factor of 8 in n, at a point where the hinge density is finite and does
+not fall with n and the distances grow as n^(1/3) within errors. *Checks first:* every reachable space of 4 and 6 cubes against its exact weight; manifold, Euler number and first
+homology after long runs; J_c = 1.444 on the frozen flat torus; two starts for the three-sphere.
+
+*Outcome (31 December).* The checks passed. (a) Three kinds of space: crumpled, tree-like (dimension 1.8 to 1.9), and flat with rare hinges; the first two are separated by a jump. (b) Yes on the crumpled
+and the flat ones: n <m^2> grows in proportion to n up to 4096 cubes. No on the tree-like ones. (c) No region where the space is three-dimensional and fluctuates at long distance. **The kill condition is met in its second form.** The
+success line was met to the letter by the flat space with hinge density 1 in 10^4, which is not what it was meant for: it should have asked for fluctuation at long distance. Not planned: the directors move
+the jump from lambda = 1.05-1.1 to 0.95-1.0. *Next, if wanted:* the same moves on histories, with space and time kept apart (causal), which is what cured the same two phases for triangulations.

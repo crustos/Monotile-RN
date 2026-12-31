@@ -7,7 +7,7 @@ The N = 3 rule is the certified assignment of the paper. The N = 4 rule is class
 and **has not been reviewed by the author**. Every N = 4 line below carries that condition.
 
 A paper is in [`paper/`](paper/): `chair_directors.tex`, by B. Hartshorn and J. Lockwood. It joins the results that work here with parts of `quantgrav_initial_state.tex` and
-`quantgrav_lapse.tex` of spectre-monotile-py; build with `python3 make_figures.py` and `latexmk -pdf chair_directors.tex`.
+`quantgrav_lapse.tex` of spectre-monotile-py (with its results on graphs without lengths, toymodel_v21; `figures/graph_even.png` is its `even.png`); build with `python3 make_figures.py` and `latexmk -pdf chair_directors.tex`.
 `paper/boundary_matching.py` computes one number that is in the paper only: on ten discs of Spectre tiles the free bits of the graph state equal the
 largest number of touching pairs across the boundary that share no tile (Exact, those discs).
 
@@ -24,6 +24,7 @@ largest number of touching pairs across the boundary that share no tile (Exact, 
 | `m1_cover.py`, `c/cover.c` | S5b | `python3 research/model_v1/m1_cover.py critical`, `directions` (`--tests`; needs gcc) | 80 min; 40 min |
 | `m1_slices.py`, `c/graph.c` | S5c | `python3 research/model_v1/m1_slices.py holonomy`, `census`, `order` (`--tests`; needs gcc, `census` needs python-sat); `engine PATH` remakes `slices_engine.json.gz` from spectre-monotile-py | 1 min; 10 s; 17 min; 25 min |
 | `m1_react.py`, `c/matter.inc` | S5d | `python3 research/model_v1/m1_react.py PATH scan`, `seeds`, `control`, `vertices` (`--tests`: 4 min); PATH is a clone of spectre-monotile-py; needs gcc | 45, 50, 20, 25 min |
+| `m1_even.py`, `c/even.c` | S6 | `python3 research/model_v1/m1_even.py --run phases ordering sphere change crystal slow far` (`--tests`: 15 s; needs gcc) | 1 min for `sphere` to 20 min for `change` |
 
 `cache/` holds P\* for each rule after the first run and is not committed.
 
@@ -627,7 +628,52 @@ The hope that matter smooths space by itself, so that S3d's continuum limit appe
 support for up to eight. The obstacle is not the strength of the matter alone: the engine's geometries are far from flat at the scale of a
 cube, and nothing tried here moves them.
 
-## What S1 to S5d say together
+## S6. Directors on spaces with only even edges
+
+`m1_even.py`, `c/even.c`; `results_even.json`; figure `paper/figures/even.pdf`. Written after S5c had found that odd edges forbid the ordered
+states. **Kill condition: met as to its purpose** (order needs a space that is not three-dimensional, or one that hardly fluctuates), and the
+success line was met to the letter by a case that should not count; both below.
+
+- **Exact.** A closed space of cubes with only even edges, in which loops shrink, is six perfect matchings between n/2 white and n/2 black cubes, one for
+  each side of a cube. Every edge is a cycle that alternates between two of them, so evenness is automatic. (Coloured graphs, as in tensor models.)
+- **Exact.** Cutting along two faces that together are a disc, and re-joining, keeps n and the topology. *Tests:* all 56 reachable spaces of 4 cubes with
+  their directors (81 states each) and all 23772 of 6 cubes, against the weights: largest deviation of a class of equal weight 1.4 standard errors.
+  After long runs every vertex link is a sphere, V - E + F - n = 0, and the first Betti number over two elements is 0 (three-sphere) or 3 (three-torus). Not proved: that the moves
+  reach every space of the topology.
+- **Numeric. Three kinds of space** (three-torus, lambda V - gamma sum (k/2-2)^2):
+
+| kind | at (lambda, gamma) | vertices per cube, n = 4096 | edges with k != 4 | mean distance, n = 216, 512, 1728, 4096 | dimension |
+|---|---|---|---|---|---|
+| crumpled | (0, 0.1) | 0.109 | 0.785 | 4.03, 4.81, 6.00, 6.87 | grows: 4.9, 5.5, 6.3 |
+| tree-like | (1.2, 0.1) | 1.809 | 0.766 | 14.0, 22.3, 43.2, 67.7 | 1.85, 1.84, 1.92 |
+| flat | (1, 0.7) | 0.9999 | 0.0001 | 4.5, 6, 9, 12 | 3 |
+
+- **Numeric. The directors order.** n <m^2> at J = 2.5 (four runs; the staggered order of the whole space; 1 means none):
+
+| n | 216 | 512 | 1728 | 4096 |
+|---|---|---|---|---|
+| crumpled | 66.5(3) | 155.3(3) | 514.5(8) | 1218(3) |
+| flat | 84.0(3) | 194.6(5) | 635.7(8) | 1492(2) |
+| tree-like | 4.5(2) | 4.4(1) | 4.4(1) | 4.2(1) |
+
+  In the crumpled spaces four edges in five are hinges, and <m^2> is still 79 to 82 per cent of its value on the flat space at the same J. On the odd slices of S5c nothing ordered
+  at any J. So parity was the obstacle there, and not the amount of curvature. Trees do not order, as a branching chain cannot.
+- **Numeric.** On the crumpled spaces (gamma = 0.1, lambda = 0) order sets in between J = 1.5 and 1.6 (moment ratio 1.47, 1.42, 1.54 at 1.5 and 1.305, 1.300, 1.226 at
+  1.6 for n = 216, 512, 1728), near the flat 1.444. Two starts of a three-sphere of 512 cubes agree (n <m^2> = 181.8(1.3), 184.3(3) at J = 4).
+- **Numeric. The change between crumpled and tree-like is a jump**, with no third kind in between (gamma = 0.1, n = 1728, a flat and a melted start agree at every point):
+  vertices per cube 0.64, 0.85, 1.69 at lambda = 1.0, 1.05, 1.1. Dynamical triangulations have the same two phases and the same jump.
+- **Numeric. The directors act strongly on the space.** With J = 2 the jump lies between lambda = 0.95 and 1.0 and not between 1.05 and 1.1. At lambda = 1.0 the space of 1728 cubes
+  has 0.641(5) vertices per cube without directors and 1.689(0) with them. Where S5d found no effect of note on odd edges, here the matter chooses the phase, and it chooses the
+  one in which it cannot order.
+- **Not settled.** At gamma = 0.4 the flat and the melted start still differ after 16000 sweeps at n = 1728 (`slow`), so nothing is claimed there. For gamma of 0.7 and more they never meet
+  (`far`, n = 216 and 512): which of the two is the stable one is not known. At gamma = 0.5 and 0.55 the flat space melts, slowly (`crystal`).
+
+**The verdict, and a criterion that was too weak.** The flat space at (1, 0.7) meets the success line as written: its hinge density, 0.6 to 1.1 in ten thousand, does not fall with n, its distances grow as
+n^(1/3), and the order grows in proportion to n. But its hinges are single small defects that come and go; at long distance it is a lattice. That is the model of S3d again and not a
+fluctuating space. A better line would have asked for a fluctuation of the space at long distance. What S6 shows: evenness is what the directors need, and enough where space is well enough connected.
+What it does not give is a three-dimensional space that fluctuates; that is missing from the geometry, with or without directors.
+
+## What S1 to S6 say together
 
 1. With the cells kept, the marking of a supertile has no freedom at all: one frame fixes a patch of any size.
 2. A wrong marking of a region of any size measured costs a fixed, small number of contacts (H). In three dimensions that
@@ -651,6 +697,8 @@ cube, and nothing tried here moves them.
     a geometry that fluctuates freely and matter with a continuum limit, do not yet fit together at one scale.
 11. Letting the directors act on the engine's geometry does not change this. One copy moves the share of odd edges by less than 0.01, and
     a smoothing term put in by hand does not reach an ordering geometry either.
+12. On fluctuating spaces with only even edges the directors do order, also where four edges in five are curved. Parity was the obstacle. What is missing
+    is a sum over such spaces that is three-dimensional at long distance; the plain sum gives crumpled or tree-like spaces, as for triangulations.
 
 **Hypothesis** (not tested): for N = 3 the chains of S2 and the director of S3 are the same degree of freedom seen under
 H and under D.
