@@ -312,3 +312,139 @@ homology after long runs; J_c = 1.444 on the frozen flat torus; two starts for t
 and the flat ones: n <m^2> grows in proportion to n up to 4096 cubes. No on the tree-like ones. (c) No region where the space is three-dimensional and fluctuates at long distance. **The kill condition is met in its second form.** The
 success line was met to the letter by the flat space with hinge density 1 in 10^4, which is not what it was meant for: it should have asked for fluctuation at long distance. Not planned: the directors move
 the jump from lambda = 1.05-1.1 to 0.95-1.0. *Next, if wanted:* the same moves on histories, with space and time kept apart (causal), which is what cured the same two phases for triangulations.
+
+## S7. Histories of even spaces (written 31 December, before any run)
+
+*Why 2+1.* The directors live on cubes, and with one direction as time they are a theory in 2+1 dimensions (S3c, S3d). So the history to sum over is a three-dimensional
+space of cubes with a time on it, whose slices are surfaces. (In 3+1 the passage across one 4-cube changes the number of cubes at every edge of the border of what it
+replaces by an odd number, 1 or 3 - so single steps never keep a slice even. That route needs compound steps and is not taken here.)
+
+*Time.* Every cube stands on a corner: each of its edges points up in time, and its four parallel edges point the same way. In the names of S6 this is one bit per cube and axis,
+o_a(cube) = which of the two sides of axis a is later. It is the same for cubes joined through a side of another axis, so it is one bit for each sheet of cubes across that axis.
+*Causal rule, checked at every vertex:* on the small sphere around it, the edges that go up and the edges that go down are divided by exactly one closed curve. Two vertices are excepted, the
+first (all up) and the last (all down). *Exact, on a three-sphere:* opposite sides of a square point the same way, so the steps add up to zero around every loop and a time exists for every vertex; by the
+rule it has no critical point but the two poles, so every slice between them is one two-sphere. This is what causal dynamical triangulations impose.
+
+*Moves.* Those of S6, allowed if the two white cubes agree on the other two axes and the causal rule holds at the vertices touched, with the number of first and last vertices kept;
+and turning one sheet over in time, if the rule holds on it. *Weight* as in S6: exp(lambda V - gamma sum (k/2-2)^2 - J D).
+
+*Questions.* (a) Do the crumpled and the tree-like kind give way to a third, extended one? (b) Do the directors order there?
+
+*Success* needs, at one (lambda, gamma) and from two different starts: the dimension from the mean distance between 2.7 and 3.3 for both of the last two pairs of sizes up to n = 4096; the length in time growing as n^(1/3) and the
+largest slice as n^(2/3), each exponent within 0.07; more than 5 in 100 edges with k != 4, not falling with n; and n <m^2> growing in proportion to n there for some J <= 6.
+*Kill:* no point with gamma <= 0.2 has the first three; or it exists and the directors do not order on it at any J up to 6. *Checks first:* all reachable histories of 4 and 6 cubes against
+their weights with an independent program; the causal rule, the time function and slices of Euler number 2 after long runs.
+
+*Amended after the first trial of the program (one run of 512 cubes), before any run that measures.* The trial kept V, the length in time and every slice exactly constant. This is a fact and not a fault:
+
+- **Exact.** A cube on its corner replaces three squares of a slice by three. So all slices between the first and the last vertex have the same number of squares: the area of space does not change in time.
+- **Exact.** Under the causal rule only the moves that share two adjacent edges remain, and they change neither V nor the time of any cube. *Proof.* A move that shares one edge merges the two pairs of ends of the
+  opposite edges. One end of an edge of a square is the square's earliest or latest corner; there the two edges of the square both go up or both go down. Merging two vertices along such a pair
+  puts the dividing curves of both on one sphere, two curves, which the rule forbids. (If one of the two is the first or the last vertex, that vertex is lost, which the count forbids.) A move that shares
+  three edges is the reverse.
+
+So lambda plays no part, the number of cubes at each time is an input, and the second success condition (length and largest slice) would be met by construction. **It is struck out.** What remains open is whether space itself, at
+given area, stays two-dimensional - or crumples or branches - and whether it does so while it fluctuates.
+
+*The test now.* Start from two copies of an L x L x L box, n = 2 L^3, L = 4 to 16, so that area grows as n^(2/3) and time as n^(1/3). Measure at gamma = 0, 0.05, 0.1, 0.2, from the flat start and from a start mixed at gamma = 0.
+*Success:* at one gamma <= 0.2 both starts agree within three standard errors; the dimension from the mean distance is between 2.7 and 3.3 for the last two pairs of sizes; more than 5 in 100 edges are hinges, not falling with n;
+n <m^2> grows in proportion to n for some J <= 6. *Kill:* no such gamma, or order fails there at every J up to 6. *Said now, not later:* the shape of the history is given from outside, so even a success is a
+statement about space at given area, and not about a universe that finds its own size.
+
+*What the first runs showed, and a correction.* From two copies of a box the success line above was met at every gamma (dimension 2.7 to 2.9, 20 to 39 in 100 edges hinges, both starts agree), and **it is not counted**. A look at which
+cubes had become neighbours showed why:
+
+- **Exact.** An even space with a time of this kind folds onto the flat cubic lattice: give a cube the cell next to its neighbour's if their common side is later for one and earlier for the other, and the same cell if it is later for both or
+  earlier for both. Around an edge the steps cancel, because the cell of a cube at an edge is fixed by its bits alone. Neighbours lie in the same or in adjacent cells, and time is x + y + z.
+- **Exact.** The moves above join sides that lie over the same square of the lattice. So every cube keeps its cell for ever, and distances cannot shrink below those of the box: the dimension came from the start.
+- *Correction.* The first of the two exact statements of the amendment ("the area of space does not change in time") is wrong as it stands: the number of cubes at a time does change along the history of a box. What is true is the second: the moves do not change it.
+
+### S7b. Histories whose shape is free (written before its program)
+
+*New move.* Cut the space along a disc of 2, 3 or 4 faces that lie as different sides of one cube would (two adjacent; three at a corner or in a strip; four around the two adjacent ones left out), and put in two cubes, twins, glued to each other along the sides left out.
+The reverse takes out twins. The causal rule allows it when the disc holds the earliest and the latest corner of the new cubes; it is checked at every vertex as before. n changes by 2 and V by 2, so V - n never changes, and
+neither does the length in time T. The number of cubes at each time is now free. *Weight:* exp(mu n - gamma sum (k/2-2)^2 - J D - eps (n - n0)^2), each space of unnamed cubes divided by its number of symmetries; mu is tuned while warming up.
+As n and V are tied, Regge's action has no free coupling left: gamma is the only one.
+
+*Questions.* (a) At given T and n0, does the volume spread over all times, or gather into one part with a thin stalk, and is its length then in proportion to n^(1/3)? (b) The dimension from distances. (c) Do the directors order?
+*Success:* at one gamma <= 0.2, with n0 = 512, 1024, 2048, 4096: from two starts of different shape and equal T, the same profile and the same mean distance within three standard errors; dimension 2.7 to 3.3 for the last two doublings with T grown as n0^(1/3), and
+more than 5 in 100 edges with k != 4; n <m^2> in proportion to n0 for some J <= 6. *Kill:* the distances grow slower than n^(1/3.5) or faster than n^(1/2.5) at every gamma <= 0.2, or the directors order at no J.
+*Checks first:* small histories against e^(-S) / symmetries, with weights from the independent program; the rule, the fold and the topology after long runs.
+
+*Changed while running, for cost:* n0 = 256, 512, 1024, 2048 at one length in time, T = 24, in place of 512 to 4096 with T growing. The first look had shown a bulk with a thin stalk at both ends when T is long enough, so T is then not a
+scale of the bulk; its length is read as the time between the quarter and three-quarter points of the volume. The limits of the kill condition stay (growth between n^(1/3.5) and n^(1/2.5)), read for that length and for the mean distance.
+
+*Added before it was run:* a set at T = 12, where no stalk fits, n0 = 512 to 4096, gamma = 0, 0.1, 0.2, J = 0 and 5 (`short`), because the runs at T = 24 left only one clean doubling.
+
+*A mistake, seen in the figure before anything was committed.* The set at T = 12 gives distances growing as n^0.19 to n^0.20 and a bulk whose length does not grow, which looked like the kill line. But at T = 12 the bulk fills all of the time there is, at every n. A slab of fixed
+length grows sideways only, whatever the phase; and at T = 24 the bulk of 2048 cubes is longer than that of 1024. So that set does not decide. The test as first planned, with T growing as n^(1/3), is run after all (`grow`): (T, n0) = (12, 512), (15, 1000), (18, 1728), (24, 4096), and T = 24 with 1024 and
+2048 besides; gamma = 0.1 and 0.2; from the box and from a compact start mixed at gamma = 0. Success and kill lines as written above.
+
+*Outcome (31 December).* Checks passed, after one flaw that they found (the length of a sweep depended on n). (a) A bulk with a stalk forms by itself; with T growing as n^(1/3) its length grows as n^0.24(3) and n^0.30(3) at gamma = 0.1 and 0.2; at fixed T = 24 only as n^0.12(5) and n^-0.02(10). (b) Distances grow as n^0.205(4) and n^0.228(8): **the kill line (slower than n^0.286) is met at both**,
+and at gamma = 0 in the set at T = 12 (n^0.19); gamma = 0.05 was not run. (c) Directors: no order shown; at gamma = 0.2, J = 5 n <m^2> grows as n^0.82(15), not excluded.
+*Next, if wanted:* (1) larger gamma with moves that reach equilibrium there, since gamma is the one coupling that makes space smooth and both exponents improve from 0.1 to 0.2; (2) a second kind of step in time, which would set V free; (3) the calculations of the paper that need no fluctuating space: the first law and the
+lapse for the directors.
+
+
+## S8. The first law for the directors (written 31 December, before any entropy was computed)
+
+Calculation 1 of the paper. Question: does the entropy of a region of critical directors answer energy at every distance from the cut, as free fermions do (Table 5)?
+
+*Where.* The entropy of a region of the 2+1 dimensional model is out of reach of Monte Carlo. A strip of directors, W cubes wide, with one axis as time, is a quantum chain and can be solved with matrix product states. Seen first on small rings (exact): one row (W = 1)
+has a gap at every J, also at J = infinity; an open strip with W = 2 has a crossing near J = 2.5, with a lowest exponent near 1/8. So the strip W = 2 is used, at its own critical coupling, which is not J_c = 1.444 of the full model.
+
+*What.* A state phi = T^tau O |0>, O the order operator on one column at distance x from the middle of a chain of N columns. This is a packet of width about tau; its energy is the derivative of its norm in tau, with no fit. rho' = (1 - eps) |0><0| + eps |phi><phi|.
+Share = change of the entropy of the half that holds x, over eps times the first-law value. The first-law value is 2 pi times the sum of distance times energy: the speed is 1 because a quarter turn exchanges x and time (no fitted number). Packets as wide as they are far: tau = x/2.
+Check: the same value from -ln rho of the half chain itself.
+
+*Kill.* At the critical coupling, eps = 1e-6, the share at the largest distance is below 0.9 of the share at x = 8. Then the directors are not the matter that this route needs.
+*Success.* Shares from x = 4 to the largest distance within 0.05 of each other, energy times distance constant to 10%, and the share grows toward 1 as eps falls.
+*The control must fail:* off the critical coupling the share at the largest distance has to fall below half of its value at x = 4; if not, the test does not discriminate and nothing is claimed.
+*Limits known now.* A strip is not the plane. For the plane only the scaling argument remains, unless a wider strip can be done.
+
+*Before the packets (facts, not choices).* On chains of 64 and 128 columns the strip W = 2 is critical at J = 2.547 and in the class of the Ising model: the ratio of correlations at N/2 and N/4 is 0.6339 at J = 2.55, N = 64, against 0.6338 in the exactly solved critical Ising chain of 64 sites. The operator with the slowest decay is the director along y
+(across the strip), staggered; it is used for the packets.
+
+*Amendment, made after the Ising reference and the gapped strip were seen and before the critical strip was.* In the Ising reference with N = 128 the packet at x = 32 feels the free end: its share is 0.847, and the kill line would reject Ising itself. With N = 256 it is 0.973. So the line is applied to chains of N = 256.
+N = 128 is kept to check the bond size. For finite chains the law is also given with the weight 2 N sin(pi x / N) in place of 2 pi x (known form for half a finite chain; named from memory).
+
+*Outcome (31 December).* **Kill condition not met.** N = 256, bond size 96, eps = 1e-6: shares 1.111, 1.074, 1.033, 0.998 at x = 4.5 to 32.5; the last over that at 8.5 is 0.93. Control: 1.126 to 0.373. The success line (spread at most 0.05) is missed: 0.11, an excess near the cut that fades with distance. x E is constant to 9%.
+*Next, if wanted:* (1) strips of 4 and 6 cubes (81 and 729 states on a column), toward the plane; (2) a lapse on the strip: calculation 2 of the paper, now within reach of the same program, since the state and its step are at hand.
+
+## S9. A lapse on the directors (written 1 January 2027, before any response was computed)
+
+Calculation 2 of the paper. Seen first: linked clusters of -1/2 ln T^2 on open strips of up to 3 columns have operator norms 2.9, 4.8, 1.4 at J = 2.547 (Ising: 0.44, 0.55, 0.033, 0.0030, ..., a factor 7 for each column).
+
+*What is trivial and will not be counted.* If H is a sum of local pieces e_k, a uniform lapse multiplies it by a number, so the rows of the response R sum to zero. That holds for any matter and any cut-off of the pieces. What is not trivial: the directors come with a finite step T and no Hamiltonian.
+
+1. **Is there a local energy?** H = -1/2 ln T^2 in linked clusters phi_l of l columns. Measure: the spread of phi_l in the ground state. *Kill:* it does not fall by a factor of 2 or more from l = 3 to l = 4 at the critical coupling. Then a lapse cannot be attached to places and the calculation ends.
+2. **No mass, without the logarithm.** Extra layers of cubes over l columns only: X = T_A^2, a local rate of events. G(l) = ln <X^2> - 2 ln <X>. If more layers are only a change of the unit of time, G comes from the two ends and levels off. Contrast: X scales only the agreement between columns.
+   *Kill:* the slope of G in l at l = 16 to 32 is above 1% of that of the contrast.
+3. **The matter's own answer.** With H cut at l = 3 (its own critical coupling found anew by the Ising ratio 0.6338 at N = 64) and lapse 1 + phi cos(q k): R(q). Expected for critical matter from the conformal anomaly, no fit: R = -(c v / 12 pi) q^2, c = 1/2. Gap: q^4. The paper says for the (gapped) Ising chain that the answer begins at q^4; that would not hold at the critical point.
+   *Line:* within 20% at the smallest q, and R/q^2 falling to less than a third of that with a gap. If it fails, the matter's elastic answer is not understood and is reported so.
+4. **Does everything fall alike?** A slow packet in a lapse of gradient a accelerates by a eps(0) eps''(0). In units where the speed of the critical theory is 1 (quarter turn) this should be 1 for every excitation. At J = 1.5 the ring has three below the threshold of two. Measured with T itself. *Kill:* the falls differ from each other or from 1 by more than 15% at J = 1.5, and not less nearer to the critical point.
+
+*Outcome (1 January 2027).* (1) Local energy: factor 1.98 from l = 3 to 4, line 2: **missed by 1%**; the single row decays steadily by 2.0 to 2.1 for each column up to 8; went on for that reason. (2) No mass: slope 0.08% of the contrast: **kill condition not met**. (3) Ising: the anomaly, to 1%. Directors: **not decided**, the runs were not accurate enough and were stopped.
+(4) Falls 0.57 to 0.95 (lightest) and 0.75 to 0.83 (next): different, but nearer to 1 toward the critical point: kill condition not met. The third excitation was not separated.
+*Next, if wanted:* (1) a lapse that fluctuates: sum over the number of layers on each column of the strip, whose ends already have a price; (2) the strip of four cubes.
+
+## S10. A lapse that fluctuates (written 1 January 2027, before the sum was run)
+
+Question (calculation 2 of the paper as it now stands): the number of layers over each column of the strip is summed over. Does the sum give the lapse a stiffness, with nothing put in by hand, and does the energy of the directors then set the lapse?
+
+*Seen first, from the runs of S9.* ln <X> for two extra layers over l columns is 1.980 l + 0.382 for the directors (J = 2.547) and 1.859 l - 0.534 for Ising. **The ends of a layer gain weight for the directors; they do not cost.** (S9's 0.34 was the second-order part.) A column alone has 2.915 for each two layers against 1.980 in the strip. So with rigid layers the columns would tear apart or pile up.
+The earlier remark that the ends "already have a cost" is wrong for the directors.
+
+*The model.* Columns of rods (W = 2, nine states), each a ring in time of n_x rods, n_x even. Neighbouring columns: a matching of their rods that keeps the order in time; a matched pair has the directors' weight between columns; unmatched rods have a free side. Layers come in pairs (the unit of time is T^2), so that a and b unmatched rods between two matches have a = b mod 2 and every loop is even.
+Every such space counts once (divided by its symmetry). Matching weight f = 1: no number put in by hand except the total volume (a cosmological constant). N columns in a ring, total volume held near N n0.
+*Argument, before the run:* columns cannot come apart for any f > 0, because a small density rho of matches gains -rho ln rho. Counting alone (no directors): stiffness kappa = 0.374 at f = 1, 0.256 at f = 0.5.
+
+*Measure.* Action for slow changes S = (kappa / 2) sum (n_{x+1} - n_x)^2 / n. Then N = n / n0 has the elastic energy (kappa / 2) N'^2, and <|n_q|^2> (2 - 2 cos q) = n0 / kappa.
+1. *Kill (tearing or piling up):* kappa at the longest wave falls by more than 20% at each doubling of N and n0 from 16 to 64, at a J below, near or above the strip's transition.
+2. *Kill (mass):* <|n_q|^2> (2 - 2 cos q) at the longest wave is less than 0.8 of that at the fourth.
+3. *Kill (too soft):* kappa below 0.05 (the anomaly takes away c v / 12 pi = 0.013 v; the measured kappa contains it already).
+4. *Does energy set the lapse?* Eight columns get another J'. Their extra energy for each layer follows from uniform runs, int v dJ, v the number of violated bonds. With kappa from the uniform run the profile of n_x is then predicted, no fit. *Kill:* the measured change of n in the middle of the block differs from it by more than 20%, or has the wrong sign (more energy must give fewer layers).
+5. *Is the matter still critical?* Fourth-moment ratio of the staggered order at N = n0 = 16, 32, 64. *Kill:* no crossing at any J up to 10: then the lapse has a law, but the matter that should feel it at every distance is gone.
+
+*Outcome (1 January 2027).* Kill conditions 1 to 4 not met: kappa = 0.27 to 0.32 at every size and wave, exact 3/8 without matter; energy sets the lapse within 11% of the prediction without a fit. **Kill condition 5 is met:** no order at f = 1 for any J up to 10. It returns near f = 12 (J = 10) and 35 (J = 3), a number put in by hand.
+*Next, if wanted:* (1) towers on a square lattice, four neighbours for each: does the critical point survive at f = 1? (2) close the free sides in pairs, so that the space has no boundary.
