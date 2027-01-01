@@ -28,14 +28,14 @@
 
 \title{What Aperiodic Monotiles Supply for Quantum Gravity:\\ Counts, a Lapse, and a Critical Matter Field}
 \author{Brent Hartshorn and James Lockwood}
-\date{31 December 2026}
+\date{1 January 2027}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-A tiling by an aperiodic monotile is a state in which almost nothing is left to choose. We collect what such states, and the events that form them, supply toward a quantum theory of gravity. \emph{Counts.} If nothing is fixed at the start, Born's rule is the share of the initial state that a record leaves. A perfect Spectre tiling of $n$ tiles leaves $\log_2 n$ free bits, so its information is a position. A pure state fixed by local operators has an area law; on the Spectre the entropy of a region is the largest number of touching pairs across its boundary that share no tile. \emph{A lapse.} The relative entropy of an excitation is its energy weighted by its distance from the cut. A link that scales the whole local energy follows it, cannot acquire a mass from the matter, makes energy attract energy by the Newtonian law of one dimension, and makes slow, wide packets fall with weight equal to inertia, all with one constant. That link is the local rate of events. \emph{Curvature.} On a graph whose bonds have no length a stretch costs nothing, curvature changes the count of a cut with the weight that energy has in the first law, and energy prefers positive curvature, though around it and not where it is. \emph{Matter.} The marked chair, a monotile in three dimensions, leaves one three-state director per cube of any space built of cubes, with a law that follows from the matching rule. The directors have a continuous transition at $J=1.444(1)$ and remain tied to the directions of space on every lattice up to $48^3$. Lines of curvature have a finite cost, attract each other at the critical point, and act on the directors as the directors act on them, also when the lines move freely. We prove which curvature an ordered state admits: on a simply connected space whose edges all join an even number of cubes, all six ordered states exist. On fluctuating spaces of this kind the directors do order, even where four edges in five are curved, and they decide which phase the space is in. The law that sets the lapse, and a sum over even spaces that is three-dimensional at long distance, are still missing, and we say which calculations would decide about them.
+A tiling by an aperiodic monotile is a state in which almost nothing is left to choose. We collect what such states, and the events that form them, supply toward a quantum theory of gravity. \emph{Counts.} If nothing is fixed at the start, Born's rule is the share of the initial state that a record leaves. A perfect Spectre tiling of $n$ tiles leaves $\log_2 n$ free bits, so its information is a position. A pure state fixed by local operators has an area law; on the Spectre the entropy of a region is the largest number of touching pairs across its boundary that share no tile. \emph{A lapse.} The relative entropy of an excitation is its energy weighted by its distance from the cut. A link that scales the whole local energy follows it, cannot acquire a mass from the matter, makes energy attract energy by the Newtonian law of one dimension, and makes slow, wide packets fall with weight equal to inertia, all with one constant. That link is the local rate of events. \emph{Curvature.} On a graph whose bonds have no length a stretch costs nothing, curvature changes the count of a cut with the weight that energy has in the first law, and energy prefers positive curvature, though around it and not where it is. \emph{Matter.} The marked chair, a monotile in three dimensions, leaves one three-state director per cube of any space built of cubes, with a law that follows from the matching rule. The directors have a continuous transition at $J=1.444(1)$ and remain tied to the directions of space on every lattice up to $48^3$. On a strip at its critical point the entropy of a region of directors follows the first law, at every distance reached, and the directors give a lapse no mass. Summing over the number of layers of cubes gives the lapse a stiffness, $\tfrac38$ from counting alone, and the energy of the directors then sets it, though they stay critical only if neighbouring columns are tied more strongly by hand. Lines of curvature have a finite cost, attract each other at the critical point, and act on the directors as the directors act on them, also when the lines move freely. We prove which curvature an ordered state admits: on a simply connected space whose edges all join an even number of cubes, all six ordered states exist. On fluctuating spaces of this kind the directors do order, even where four edges in five are curved, and they decide which phase the space is in. With a time on such spaces, a universe with a bulk and two thin ends forms by itself, though its space is still too rough. The law of the lapse in more than one dimension, and a sum over even spaces that is three-dimensional at long distance, are still missing, and we say which calculations would decide about them.
 \end{abstract}
 
 {\small\makeatletter\renewcommand{\addvspace}[1]{\vspace{1.5pt}}\makeatother\tableofcontents}
@@ -327,7 +327,7 @@ where $R_{kk'}$ is the change of the energy at $k$ when the link at $k'$ is rais
 \exact: a uniform lapse multiplies the Hamiltonian by a number and changes no state. So every row of $R$ sums to zero: the matter gives the lapse no mass, at any coupling and for any matter. \numeric: the lapse follows the relative entropy at distances from $5$ to $70$ bonds, within $4\times10^{-8}$, $4\times10^{-7}$ and $4\times10^{-6}$ for $\lambda=0.1$, $0.3$ and $1$. The variable that scales only agreement gets a mass from the matter and fails (Figure~\ref{fig:lapse}a).
 \end{result}
 
-This is the lattice form of the reason a metric is massless: it couples to everything. The matter also adds nothing to the elastic constant of the lapse. Its answer begins at the fourth power of the wave number, which is why \eqref{eq:back} is solved so well by leaving $R$ out. For the agreement variable the rows of $R$ sum to $-0.278$. Such a link is unstable, and its ratio to the first-law value is $\sin(qx)/(qx)$ with $q=\lambda\sqrt{0.278/K}$, to within $0.007$.
+This is the lattice form of the reason a metric is massless: it couples to everything. Away from its critical point the matter also adds nothing to the elastic constant of the lapse. Its answer begins at the fourth power of the wave number, which is why \eqref{eq:back} is solved so well by leaving $R$ out. At the critical point it begins at the second (Section~\ref{sec:dlapse}). For the agreement variable the rows of $R$ sum to $-0.278$. Such a link is unstable, and its ratio to the first-law value is $\sin(qx)/(qx)$ with $q=\lambda\sqrt{0.278/K}$, to within $0.007$.
 
 The protection is specific. On the critical plane, scale the bonds that cross the cut by $a$ and those that run along it by $b$. The matter's answer to a uniform change is the matrix $0.164\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$. It vanishes for $a=b$, the lapse, and for no other combination.
 
@@ -550,6 +550,107 @@ where $w>0$ is the weight inside the layer and $W$ that of one side. The step is
 
 By the standard argument \cite{os1973} the model then has a Hilbert space and a self-adjoint evolution. The sign has a plain meaning: the ordered state is staggered in time as well as in space, so a single step takes it to its partner. The natural unit of time is two steps, and $T^2=e^{-2H}$ defines a Hamiltonian.
 
+\subsection{The first law}\label{sec:first}
+Does a region of directors answer energy as the critical fermions of Section~\ref{sec:area} do? The entropy of a region cannot be had from sampled configurations. So we take a strip, two cubes wide and open at its sides, with one axis as time. The strip is a quantum chain with nine states on each column, and its ground state can be found as a matrix product state.
+
+The strip has a critical point of its own, at $J=2.547$. There it belongs to the class of the Ising model. The correlation of the order at half the length of the chain, over that at a quarter, is $0.6339$ at $J=2.55$ for $64$ columns, and $0.6338$ in the solved critical Ising chain of $64$ sites. The order is that of the director across the strip, staggered. A single row of directors has a gap at every $J$ that we tried, also as $J\to\infty$.
+
+Let $O$ be the order operator on one column, at distance $x$ from a cut in the middle. The state $T^{\tau}O\,|0\rangle$ is a packet of width about $\tau$, and the fall of its norm with $\tau$ gives its energy $E$. We mix it into the ground state with weight $\epsilon$ and compute the entropy of the half that holds it. The first-law value has no fitted number: the speed is one, because a quarter turn exchanges $x$ and time, so $c=2\pi$.
+
+\begin{result}[\numeric]\label{res:first}
+At the critical point of the strip the entropy follows the first law at every distance reached (Table~\ref{tab:first}, Figure~\ref{fig:first}). For packets with $\tau=x/2$ and $\epsilon=10^{-6}$ the share is $1.11$ at $x=4.5$ and $1.00$ at $x=32.5$. Away from it, at $J=2$, it falls to $0.37$.
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{Share of the first-law value reached by the entropy of half a strip of directors, for a packet with $\tau=x/2$. Critical chains have $256$ columns and bond size $96$ (directors) or $48$ (Ising), the gapped one $128$ columns. Between bond sizes $64$ and $96$ the directors' shares change by up to $0.02$, and by $0.06$ at $x=16.5$, $\epsilon=10^{-6}$.}\label{tab:first}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& distance $x$ & $4.5$ & $8.5$ & $16.5$ & $32.5$\\
+\midrule
+directors, critical & energy & $0.077$ & $0.037$ & $0.020$ & $0.012$\\
+& share, $\epsilon=10^{-4}$ & $0.996$ & $0.988$ & $0.979$ & $0.945$\\
+& share, $\epsilon=10^{-6}$ & $1.111$ & $1.074$ & $1.033$ & $0.998$\\
+Ising, critical & share, $\epsilon=10^{-4}$ & $0.937$ & $0.960$ & $0.966$ & $0.941$\\
+& share, $\epsilon=10^{-6}$ & $0.987$ & $1.001$ & $1.002$ & $0.973$\\
+directors, $J=2$ & energy & $0.275$ & $0.232$ & $0.207$ & $0.192$\\
+& share, $\epsilon=10^{-6}$ & $1.126$ & $0.962$ & $0.663$ & $0.373$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/first.pdf}
+\caption{The first law for directors on a strip. (a) Share of the first-law value against the distance of the packet from the cut, at weight $10^{-6}$. (b) Share of the critical directors divided by that of the critical Ising chain of the same length, at the same distance and weight.}\label{fig:first}
+\end{figure}
+
+Near the cut the share exceeds one. This is an effect of the lattice. A narrow packet also holds excitations of high energy, and for these a turn around the cut on the square lattice costs more than $2\pi$ times the distance (\argu). The excess over the Ising chain fades with distance, from $13\%$ to $3\%$ at $\epsilon=10^{-6}$. At $x=32.5$ the free end of the chain lowers both shares.
+
+On the full lattice one argument remains (\argu). At $J_c$ there is no length, and a quarter turn again fixes the speed to one. The energy of a packet is then a number over $\tau$. The share can depend only on $\tau/x$ and $\epsilon$, and not on the distance. The strip shows that the directors' own law permits this. It does not show it for the plane.
+
+\subsection{A lapse on the directors}\label{sec:dlapse}
+A lapse scales the energy at each place. That it gets no mass follows at once if the Hamiltonian is a sum of local energies, for any matter (Result~\ref{res:back}). The directors come with a finite step $T$ and not with such a sum. So we ask, on the same strip, what has to be true for the argument to apply.
+
+\emph{Is there a local energy?} We write $H=-\tfrac12\ln T^2$ as a sum of pieces on one, two, three, \dots\ neighbouring columns, each holding what the shorter ones leave over. In the critical ground state the pieces on three and four columns fluctuate by $0.366$ and $0.185$. For a single row of directors at the same $J$ we can go to eight columns, and there each further column lowers the fluctuation by a factor of $2.0$ to $2.1$. The energy is local, with a tail that is halved at each column. In the critical Ising model the factor is $6$.
+
+\emph{No logarithm.} By Result~\ref{res:rate} a lapse is a local rate of events. For the directors this means more layers of cubes in one place. Let $X=T_A^2$ add two layers over $\ell$ columns only, and let $G(\ell)=\ln\langle X^2\rangle-2\ln\langle X\rangle$. A mass would make $G$ grow in proportion to $\ell$.
+
+\begin{result}[\numeric]\label{res:dlapse}
+On the critical strip:
+\begin{enumerate}[label=(\alph*),nosep]
+\item Extra layers of cubes cost nothing for each column. $G$ is $0.353$, $0.342$, $0.339$, $0.339$, $0.339$ for $\ell=4,8,16,24,32$, all of it from the two ends. If only the agreement between columns is scaled, $G$ grows by $0.0265$ for each column (Figure~\ref{fig:pull}a).
+\item In a lapse of gradient $a$ a slow excitation falls with $a\,\varepsilon(0)\varepsilon''(0)$. Near the critical point this should be $a$, the square of the speed being one. For the lightest excitation it is $0.57(1)$, $0.68(1)$, $0.82(1)$ and $0.95(3)$ at $J=1.5$, $1.75$, $2$ and $2.25$ (Figure~\ref{fig:pull}b).
+\end{enumerate}
+\end{result}
+
+So the matter of the chair gives the lapse no mass, and the energy of the directors can be its source. Weight equals inertia for its lightest excitation as the critical point is approached. A second excitation stays heavy, $\varepsilon(0)=0.77$ at $J=2.25$, so its length never exceeds the lattice spacing by much. It falls at $0.83(1)$. Away from the critical point the two fall differently. As in the Ising chain, equal fall belongs to slow matter with a long length, and not to the lattice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pull.pdf}
+\caption{A lapse on the directors. (a) Second-order cost of extra time over some columns of the critical strip, as extra layers of cubes and as a stronger agreement between columns. (b) Fall of the two lightest excitations in a lapse, in units of its gradient, against their energy at rest, for $J=1.5$, $1.75$, $2$ and $2.25$ (lightest: from right to left). Dotted: the exact value $m/\sinh m$ for the Ising model on the square lattice.}\label{fig:pull}
+\end{figure}
+
+\emph{What critical matter does to the lapse.} A space with a lapse $N(x)$ is a curved surface in space and time, and the energy of critical matter on it is fixed by the conformal anomaly \cite{polyakov1981}. For central charge $c$ and speed $v$, and up to the ends of the line,
+\begin{equation}\label{eq:anomaly}
+E[N]-e\!\int\!N\,dx=-\frac{c\,v}{24\pi}\int\frac{N'^2}{N}\,dx ,\qquad\text{so}\qquad R(q)=-\frac{c\,v}{12\pi}\,q^2 .
+\end{equation}
+In the critical Ising chain we find this to $1\%$ for $q<0.4$, with no fitted number. With a gap $R/q^2$ goes to zero. Critical matter therefore lowers the elastic constant of the lapse from $K$ to $K-\lambda^2cv/12\pi$. For a smaller $K$ the lapse is unstable. The elastic energy still has to come from elsewhere. For the directors themselves our chains were not accurate enough to measure $R(q)$. Their strip is in the Ising class, with $v=1$, so \eqref{eq:anomaly} should hold with $c=\tfrac12$ (\argu).
+
+\subsection{A lapse that fluctuates}\label{sec:fluct}
+So far the elastic energy of the lapse was put in by hand. Now we sum over the number of layers. Every column $x$ of the strip is a ring in time with $n_x$ layers of its own. Layers come in pairs, since the unit of time is $T^2$. Neighbouring columns are joined by a matching of their layers that keeps the order in time. A matched pair has the directors' weight between columns, multiplied by a number $f$. An unmatched layer has a free side. Each such space is counted once, and the sum runs over all $n_x$, all matchings and all directors. At $f=1$ nothing is put in by hand but the total volume, which fixes the vacuum energy. Spaces of this kind are close to the causal triangulations of a surface \cite{ambjorn1998}. We checked the program against a list of all spaces of two columns with up to eight layers.
+
+One could fear that the columns fall apart. At first order two extra layers over some columns of the critical strip change the logarithm of the weight by $+0.38$ for their two ends together. For the Ising model it is $-0.53$. The directors gain by a free side, and with rigid layers they would tear the strip. But the layers of two columns can be lined up in many ways, and a small density $\rho$ of matches gains $-\rho\ln\rho$. So some are always made, for every $f>0$ (\argu).
+
+\begin{proposition}[\exact]\label{prop:count}
+Without directors, at $f=1$, the number of ways to join a column of $n$ layers to one of $m$ falls off as $\exp\bigl[-\tfrac{3}{16}(n-m)^2/\bar n\bigr]$ for $|n-m|\ll\bar n=(n+m)/2$. With $N=n/\bar n$ this is an elastic energy $\tfrac\kappa2\int N'^2dx$ of the lapse, with $\kappa=\tfrac38$.
+\end{proposition}
+\begin{proof}
+Give each layer of the two columns the weight $u$ and $v$. Between two matches there are $a$ and $b$ unmatched layers with $a\equiv b$ mod $2$, so that all loops are even. They sum to $G=(1+uv)/[(1-u^2)(1-v^2)]$. All matchings together give $G/(1-uv\,G)$, which is singular at $u^2+v^2+uv=1$. Put $u=\sqrt p\,e^{\delta}$ and $v=\sqrt p\,e^{-\delta}$. Then $p=1/(1+2\cosh2\delta)$. The number of ways grows as the smallest value over $\delta$ of $-\bar n\ln p-\delta\,(n-m)$, and $-\ln p=\ln3+\tfrac43\delta^2+\dots$. The minimum lies at $\delta=\tfrac38(n-m)/\bar n$, and its value is $\bar n\ln3-\tfrac3{16}(n-m)^2/\bar n$.
+\end{proof}
+
+The stiffness is measured from the waves of the number of layers. With $n_q$ the Fourier component of $n_x$ on $N_x$ columns, divided by $\sqrt{N_x}$, it is $\kappa=\bar n/[\langle|n_q|^2\rangle(2-2\cos q)]$. A mass would make $\kappa$ rise at long waves.
+
+\begin{result}[\numeric]\label{res:fluct}
+At $f=1$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item The lapse has a stiffness and no mass. $\kappa$ is $0.380(3)$ without directors, and $0.315(4)$, $0.282(2)$, $0.288(4)$ with directors at $J=1$, $3$, $10$. It is the same at all wavelengths (Figure~\ref{fig:layers}a), and from $16$ to $64$ columns. Nothing tears or piles up. Only when the columns are as short as the ring is wide, so that $n_x$ fluctuates by half of itself, is the longest wave softer, $0.18$ to $0.23$ for $J\ge3$.
+\item The energy of the directors sets the lapse. Where eight columns have more energy there are fewer layers, and in the amount that $\kappa$ and the energy predict, with no fit (Figure~\ref{fig:layers}b). The mean of the changes for more and for less energy is $0.89(3)$ and $0.93(2)$ of the predicted one, at $J=1$ and $3$.
+\item The directors have no order at any $J$ up to $10$. Only $37$ to $40\%$ of the layers find a partner. With stronger ties the order returns, at $f\approx12$ for $J=10$ and $f\approx35$ for $J=3$. There $\kappa$ is $1.5$ and about $4$.
+\end{enumerate}
+\end{result}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/layers.pdf}
+\caption{A lapse that fluctuates, $f=1$. (a) Stiffness of the lapse against the wave number, for columns four times as long as the ring of columns. Grey line: $\kappa=3/8$ of Proposition~\ref{prop:count}. (b) Mean number of layers over that of the whole ring, around a block of eight columns (shaded) whose coupling is $J=1.015$ or $0.985$ instead of $1$. Lines: minimum of the action with $\kappa$ and the energy taken from uniform runs, with no fit.}\label{fig:layers}
+\end{figure}
+
+This is the law that was missing in Section~\ref{sec:lapse}. To first order the mean lapse obeys $\kappa\,(LN)_x=-\delta e_x$, which is \eqref{eq:back} with $K=\kappa$ and $\lambda=1$. The constant of attraction is then not free: $g=1/\kappa$, which is $8/3$ from counting alone and $3.2$ to $3.5$ with directors. The measured $\kappa$ already contains what the matter takes away by \eqref{eq:anomaly}, which is small beside it.
+
+Part (c) is the price. At $f=1$ the lapse has a law, but the matter that should feel it at every distance has lost its critical point. Both are there together only if the ties between columns are strengthened by a number that we put in by hand. The sum is over shapes weighted as in statistical mechanics, on a strip, and the vacuum energy is still subtracted by fixing the volume.
+
 %---------------------------------------------------------------------------------------------------
 \section{Matter and curvature}\label{sec:curv}
 In a space of cubes, curvature sits on the edges. Where $k$ cubes meet at an edge the deficit angle is $(4-k)\pi/2$. An edge with $k\ne4$ is a \emph{hinge}. The law \eqref{eq:law} says nothing about edges, so whatever the directors feel of curvature comes from summing over them.
@@ -706,15 +807,61 @@ Part (d) shows that matter of this kind can act strongly on space. At $\lambda=1
 
 What the sum does not give is a space that is three-dimensional and fluctuates at long distance. The crumpled and the tree-like phase, and the jump between them, are known from sums over spaces made of tetrahedra \cite{renken1998}, so this is a property of plain sums over spaces and not of cubes or directors. At large $\gamma$ there is a nearly flat phase. The directors order on it and its dimension is $3$, but its hinges are single small defects, one in ten thousand edges, and at long distance it is a lattice. Whether it is stable is not known: at $\gamma\ge0.7$ runs from a flat and from a crumpled start never met.
 
+\subsection{Histories of even spaces}\label{sec:hist}
+For spaces made of simplices, the crumpled and the tree-like phase gave way to an extended one when space and time were kept apart \cite{ajl2005}. We did the same for even spaces. The directors are a theory in $2{+}1$ dimensions, so a history is a three-dimensional space of cubes with a time on it.
+
+Let every cube stand on a corner. Each of its edges then points up in time, and its four parallel edges point the same way. For each cube and each axis one bit says which of the two sides is later. The \emph{causal rule} is a condition at every vertex: on the small sphere around it, the edges that go up and the edges that go down are divided by one closed curve. Only a first vertex, where all edges go up, and a last one, where all go down, are excepted. Opposite edges of a square agree, so on a three-sphere every vertex has a time, and by the rule no level of it but the first and the last is singular. Every slice in between is one two-sphere.
+
+\begin{proposition}[\exact]\label{prop:fold}
+An even three-sphere with such a time folds onto the flat cubic lattice: its cubes can be mapped to cells so that neighbours lie in the same or in adjacent cells, and time is the sum of the three coordinates.
+\end{proposition}
+\begin{proof}
+Cross a side of axis $a$. If it is the later side for one cube and the earlier one for the other, go to the next cell along $a$. If it is later for both, or earlier for both, stay in the cell. Consider the cubes around an edge, which use sides of two axes $a$ and $b$, always with the same names. Where a cube lies relative to the edge, before or beyond it along $a$ and along $b$, is given by its own two bits, and the rule for crossing agrees with this at every step. So a turn around an edge leads back to the cell where it began, and by the argument of Proposition~\ref{prop:global} so does every closed walk. A step up along an edge raises one coordinate by one.
+\end{proof}
+
+So a causal even space has a flat shadow. Distances in it cannot be shorter than in the shadow, and a sum over histories is meaningful only if the shadow can change. The moves of Section~\ref{sec:evenrun} do not change it. Under the causal rule only those remain that share two adjacent edges, and they keep every cube over its cell. We therefore use a second move. It puts in, or takes out, two cubes glued to each other, along a bent disc of two to four faces that holds their earliest and their latest corner. We checked the program against a list, made by brute force, of all histories of up to six cubes with given ends. The moves reach all of them, with the right weights.
+
+Two things stay fixed: the length $T$ of the history, and $V-n$. The second means that Regge's action has no free coupling at given $n$. Only $\gamma$ is left.
+
+\begin{result}[\numeric]\label{res:hist}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item A universe forms by itself. When $T$ is long enough, the volume leaves the two ends, which become a thin stalk, and gathers in one bulk (Figure~\ref{fig:hist}a).
+\item When $T$ grows as $n^{1/3}$, the universe grows in time nearly as a three-dimensional space would, in space it does not (Table~\ref{tab:hist}, Figure~\ref{fig:hist}b). Distances grow too slowly, and the dimension read from them is $4.9$ at $\gamma=0.1$ and $4.4$ at $\gamma=0.2$.
+\item The directors show no order at $\gamma=0.1$. At $\gamma=0.2$ and $J=5$, $n\langle m^2\rangle$ grows as $n^{0.82(15)}$, from $33$ to $205$. This neither shows order nor excludes it.
+\end{enumerate}
+\end{result}
+
+\begin{table}[h]
+\centering\small
+\caption{Growth of histories with the number of cubes, from $n=512$ to $4096$, with $T$ growing as $n^{1/3}$ from $12$ to $24$. The length is the time between the quarter and the three-quarter point of the volume. Four runs for each size, two from a flat and two from a compact start; the last column has two runs for each size.}\label{tab:hist}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & three-dimensional & $\gamma=0.1$ & $\gamma=0.2$ & $\gamma=0.2$, $J=5$\\
+\midrule
+length in time & $n^{0.33}$ & $n^{0.24(3)}$ & $n^{0.30(3)}$ & $n^{0.35(4)}$\\
+mean distance & $n^{0.33}$ & $n^{0.205(4)}$ & $n^{0.228(8)}$ & $n^{0.24(1)}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/history.pdf}
+\caption{Histories of even spaces at $\gamma=0.1$, without directors. (a) Mean number of cubes at each time for $T=24$, each sample shifted so that its middle is at zero. (b) Length in time and mean distance against the number of cubes, with $T$ growing as $n^{1/3}$. Open marks are single runs. Dotted: growth as $n^{1/3}$ from the first point.}\label{fig:hist}
+\end{figure}
+
+Causality thus repairs one half of what was wrong. There is one universe, with a beginning, a bulk and an end, and neither a crumpled ball nor a tree. Its slices are still too rough. Part of the growth in time follows the time that is given: at fixed $T=24$ the length grows only as $n^{0.12(5)}$ at $\gamma=0.1$, and not measurably at $\gamma=0.2$, where the runs from the two starts still differ. Both exponents come closer to three dimensions from $\gamma=0.1$ to $0.2$. At larger $\gamma$ our runs do not reach equilibrium.
+
 %---------------------------------------------------------------------------------------------------
 \section{How the parts fit}\label{sec:fit}
 The parts were worked out on different models. Table~\ref{tab:fit} sets them side by side. Four things connect them.
 
 \paragraph{A boundary counts something, every time.} On the Spectre it is disjoint pairs of tiles, one bit for each. In a critical plane it is $0.442$ bits for each row. Among directors it is a finite cost per length of a hinge, which is an entropy by the replica construction. In each case the count comes from what is shared across the cut and not from the bulk.
 
-\paragraph{Criticality is what lets a region answer.} In gapped states the entropy of a region follows only the energy near its boundary. At a critical point it follows energy at every distance (Result~\ref{res:critical}). The director field has a critical point (Result~\ref{res:crit}), and precisely there two lines of curvature feel each other at every distance (Result~\ref{res:hinge}). So the matter of the chair meets the first condition that this route sets for matter. Whether it obeys the first law has not been tested.
+\paragraph{Criticality is what lets a region answer.} In gapped states the entropy of a region follows only the energy near its boundary. At a critical point it follows energy at every distance (Result~\ref{res:critical}). The director field has a critical point (Result~\ref{res:crit}), and precisely there two lines of curvature feel each other at every distance (Result~\ref{res:hinge}). On a strip, at its own critical point, the entropy of a region of directors follows the first law at every distance reached (Result~\ref{res:first}). So the matter of the chair meets the first condition that this route sets for matter. For the plane this rests on an argument from scale.
 
-\paragraph{What couples to everything stays massless.} The lapse escapes a mass because it scales the whole local energy. \argu: the same should hold for the directors. In the Hamiltonian form that Proposition~\ref{prop:rp} provides, a lapse would scale every term at a place, and a uniform one would again only change the unit of time.
+\paragraph{What couples to everything stays massless.} The lapse escapes a mass because it scales the whole local energy. The same holds for the directors. More layers of cubes in one place are a lapse, and on the critical strip they cost only at their ends (Result~\ref{res:dlapse}).
 
 \paragraph{Evenness removes what gets in the way.} On the graph, odd faces let charge interfere with the sign of curvature, and with even faces the energy chooses, rightly (Result~\ref{res:sign}). In spaces of cubes, odd edges forbid the ordered states of the directors unless they are all parallel, and even edges allow all of them (Propositions~\ref{prop:odd} and~\ref{prop:global}), also when the space fluctuates (Result~\ref{res:evenrun}). The two have one root. Both kinds of matter need two colours, sites of two kinds there and even and odd cubes here, and two colours close up around a defect only if it has an even number of members. There is one difference. A director names an axis, so an odd turn can be mended by an exchange of axes, the pinwheel of Figure~\ref{fig:edges}(b). The fermion of \eqref{eq:graph} has nothing to exchange.
 
@@ -737,8 +884,12 @@ lapse & local rate of events (\ref{res:rate}) & events as gates\\
 curvature in the count & lowers a cut by the distance beyond it (\ref{res:graph}) & graph without lengths\\
 sign of curvature & energy prefers positive, around it (\ref{res:sign}) & the same, even faces\\
 matter & directors, continuous transition (\ref{res:crit}) & marked chair, $2{+}1$\\
+no mass for the lapse & extra layers cost only at their ends (\ref{res:dlapse}) & directors on a strip\\
+law of the lapse & stiffness from counting, $g=1/\kappa$ (\ref{res:fluct}) & columns with free layers\\
+first law & the entropy of a region follows energy (\ref{res:first}) & directors on a strip\\
 matter $\leftrightarrow$ curvature & each acts on the other (\ref{res:hinge}, \ref{res:cover}) & marked chair on covers\\
 order on curved space & on fluctuating even spaces (\ref{res:evenrun}) & the same, even spaces\\
+a universe in time & forms by itself; space too rough (\ref{res:hist}) & causal even spaces\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -746,10 +897,10 @@ order on curved space & on fluctuating even spaces (\ref{res:evenrun}) & the sam
 %---------------------------------------------------------------------------------------------------
 \section{What is still missing}\label{sec:missing}
 \begin{enumerate}[label=(\roman*),nosep]
-\item \emph{The law of the lapse.} Nothing found here makes events rarer where energy is. The elastic energy of the link, its coupling to the whole local energy, the subtraction of the vacuum energy and the constant $g$ are put in by hand. This is the same assumption as the step from relative entropy to area in the continuum derivations. The link is classical, static, in one dimension and of first order. The matter does not supply the elastic term either: on the critical plane its answer to a lapse of wave number $q$ begins as $0.017\,|q|^3$, with no term in $q^2$, and with the sign that destabilises.
+\item \emph{The law of the lapse.} On a strip a sum over the layers of cubes makes layers rarer where energy is, with a constant $g$ that follows from counting (Result~\ref{res:fluct}). Two things are still put in by hand there: the subtraction of the vacuum energy, and the strength of the ties that the directors need to stay critical. In two dimensions of space the elastic energy, the coupling and $g$ are all assumed. This is the same assumption as the step from relative entropy to area in the continuum derivations. The matter alone does not supply the elastic term: on the critical plane its answer to a lapse of wave number $q$ begins as $0.017\,|q|^3$, with no term in $q^2$, and with the sign that destabilises.
 \item \emph{Curvature at the place of the energy.} On a lattice with lengths the variable that would answer the first-law value locally has a mass. On a graph without lengths the mass is gone and the sign is right, but the curvature that energy prefers lies around it, over the width of the state (Result~\ref{res:sign}). The states there are held by a trap, the graph is classical, and the preference is read from prices; no graph has been set free to follow it.
 \item \emph{The count at the cut and the relative entropy are different things} (Section~\ref{sec:two}). The derivations identify them.
-\item \emph{A freely fluctuating geometry.} On the slices of Section~\ref{sec:even} the directors do not order. Letting them act on the geometry does not help: one copy of the field changes the share of odd edges from $0.827(2)$ to $0.824(3)$. With only even edges they do order (Result~\ref{res:evenrun}), but the sum over even spaces has no phase that is three-dimensional and fluctuates at long distance. What is missing is now on the side of the geometry.
+\item \emph{A freely fluctuating geometry.} On the slices of Section~\ref{sec:even} the directors do not order. Letting them act on the geometry does not help: one copy of the field changes the share of odd edges from $0.827(2)$ to $0.824(3)$. With only even edges they do order (Result~\ref{res:evenrun}), but the sum over even spaces has no phase that is three-dimensional and fluctuates at long distance. With a time on them a universe forms, and its space is still too rough (Result~\ref{res:hist}). What is missing is now on the side of the geometry.
 \item \emph{Regge's action.} The cost of a hinge is not proportional to its deficit \cite{regge1961}. Doubling the deficit multiplies it by $1.605(10)$ and not by $2$.
 \item \emph{A long-range gravitational field.} The moving curvature of Section~\ref{sec:curv} comes in one size and one sign, and has no wave of its own. The ordered directors do not supply a massless field either (Table~\ref{tab:pin}).
 \item \emph{Limits of the numbers.} The class of the director transition is open. Result~\ref{res:hinge}(c) is measured at one size and one deficit, and Result~\ref{res:cover}(b) rests on $L=12$.
@@ -757,15 +908,15 @@ order on curved space & on fluctuating even spaces (\ref{res:evenrun}) & the sam
 
 \section{Four calculations that would decide}\label{sec:next}
 \begin{enumerate}[nosep]
-\item \emph{The first law for the directors.} Mix a little energy into the critical directors at a distance from a cut and measure the change of the entropy of the region, as in Table~\ref{tab:critical}. If the share of the first-law value falls with distance for wide packets, the directors are not the matter that this route needs.
-\item \emph{A lapse on the directors.} Give the Hamiltonian of Proposition~\ref{prop:rp} a lapse and measure its response. A mass would end the argument of Section~\ref{sec:fit}. No mass would put a monotile's own matter in the field of a lapse that it sources.
-\item \emph{Histories of even spaces.} For spaces made of simplices, the two unwanted phases gave way to an extended one when space and time were kept apart \cite{ajl2005}. Do the same with even spaces: a sum over histories whose slices have only even edges. The line ends if the slices are again crumpled or tree-like at every coupling, or if the directors do not order on slices that are three-dimensional.
+\item \emph{The first law on the plane.} Repeat Table~\ref{tab:first} for strips of four and six cubes. Their critical couplings must approach $J_c=1.444$. If the share at distances below the width falls as the strip gets wider, the argument of Section~\ref{sec:first} fails, and with it the use of the directors on this route.
+\item \emph{A lapse that fluctuates over the plane.} Let towers of cubes stand on a square lattice, each with its own number of layers, and sum as in Section~\ref{sec:fluct} at $f=1$. Each tower then has four neighbours and not two. The directors order more easily there: the flat lattice does so at $J=1.444$, the strip at $2.547$. If they have a critical point at $f=1$, the lapse and its matter exist together with no number put in by hand. If they have none at any $J$, this route needs one.
+\item \emph{Smooth histories.} Of the couplings of Section~\ref{sec:hist} only $\gamma$ makes space smooth, and the growth of distances improves with it. Find moves that reach equilibrium at $\gamma$ of $0.5$ and more. The line ends if distances still grow slower than $n^{1/3.5}$ there, or if space freezes into the flat lattice before they do, or if the directors do not order on what is found.
 \item \emph{Matter with a length.} Repeat the measurement of Table~\ref{tab:sign} for matter with a gap; on a graph with even faces, a staggered energy on the two kinds of site gives one. The argument of Section~\ref{sec:scale} fails if the preference still depends only on the distance over the width once the width is larger than the length of the matter. The route fails if the preference then has the wrong sign, or does not follow the energy density.
 \end{enumerate}
 
 %---------------------------------------------------------------------------------------------------
 \section{Conclusion}
-An aperiodic monotile is a rule that leaves almost nothing free, and the little it leaves is useful. In the plane it is a position, and the boundary of a region counts pairs of tiles. In space it is a director for every cube, a field with a law it did not choose, a continuum limit, and a sense of direction that ties it to curvature. Between them, events supply a lapse that attracts and lets matter fall, and a graph without lengths supplies curvature that the count of a cut feels as it should. Even numbers around every defect are what both kinds of matter ask of space. When space offers them, the directors order on it even where it is strongly curved. What sets the lapse, and which sum over even spaces is three-dimensional, are the two questions on which the rest depends.
+An aperiodic monotile is a rule that leaves almost nothing free, and the little it leaves is useful. In the plane it is a position, and the boundary of a region counts pairs of tiles. In space it is a director for every cube, a field with a law it did not choose, a continuum limit, and a sense of direction that ties it to curvature. Between them, events supply a lapse that attracts and lets matter fall, and a graph without lengths supplies curvature that the count of a cut feels as it should. Even numbers around every defect are what both kinds of matter ask of space. When space offers them, the directors order on it even where it is strongly curved. On a line the number of ways to line up events sets the lapse. Whether it does so in space, with matter that stays critical, and which sum over even spaces is three-dimensional, are the two questions on which the rest depends.
 
 \paragraph{Code and data.} {\raggedright For Sections~\ref{sec:events} to~\ref{sec:graph}: \url{https://github.com/brentharts/spectre-monotile-py}. For the chair and the directors: \url{https://github.com/crustos/Monotile-RN}, folder \texttt{research/model\_v1}.\par}
 
@@ -793,7 +944,9 @@ An aperiodic monotile is a rule that leaves almost nothing free, and the little 
 \bibitem{gottlob1994} A.~P. Gottlob and M.~Hasenbusch, \emph{Three-state anti-ferromagnetic Potts model in three dimensions: universality and critical amplitudes}, arXiv:cond-mat/9404087 (1994).
 \bibitem{chester2020} S.~M. Chester, W.~Landry, J.~Liu, D.~Poland, D.~Simmons-Duffin, N.~Su and A.~Vichi, \emph{Carving out OPE space and precise O(2) model critical exponents}, JHEP \textbf{06}, 142 (2020), arXiv:1912.03324.
 \bibitem{os1973} K.~Osterwalder and R.~Schrader, \emph{Axioms for Euclidean Green's functions}, Commun.\ Math.\ Phys.\ \textbf{31}, 83--112 (1973).
+\bibitem{ambjorn1998} J.~Ambj{\o}rn and R.~Loll, \emph{Non-perturbative Lorentzian quantum gravity, causality and topology change}, Nucl.\ Phys.\ B \textbf{536}, 407--434 (1998), arXiv:hep-th/9805108.
 \bibitem{ajl2005} J.~Ambj{\o}rn, J.~Jurkiewicz and R.~Loll, \emph{Reconstructing the universe}, Phys.\ Rev.\ D \textbf{72}, 064014 (2005), arXiv:hep-th/0505154.
+\bibitem{polyakov1981} A.~M. Polyakov, \emph{Quantum geometry of bosonic strings}, Phys.\ Lett.\ B \textbf{103}, 207--210 (1981).
 \bibitem{regge1961} T.~Regge, \emph{General relativity without coordinates}, Nuovo Cimento \textbf{19}, 558--571 (1961).
 \bibitem{gurau2011} R.~Gurau, \emph{Colored group field theory}, Commun.\ Math.\ Phys.\ \textbf{304}, 69--93 (2011), arXiv:0907.2582.
 \bibitem{renken1998} R.~L. Renken, S.~M. Catterall and J.~B. Kogut, \emph{Phase structure of dynamical triangulation models in three dimensions}, Nucl.\ Phys.\ B \textbf{523}, 553 (1998), arXiv:hep-lat/9712011.

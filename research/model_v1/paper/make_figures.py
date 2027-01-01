@@ -1,4 +1,4 @@
-"""The figures of chair_directors.tex.  critical, hinges, slices and even: from the results_*.json files one folder up.  cut and lapse: from
+"""The figures of chair_directors.tex.  critical, hinges, slices, even and history: from the results_*.json files one folder up.  cut and lapse: from
 line_and_plane_results.json.  chair and edges: drawings, no data.  tiling.png is not drawn here.  react is not in the paper; --all draws it.
 python3 make_figures.py (needs matplotlib)"""
 import json
@@ -183,6 +183,116 @@ def even():
     save(fig, "even")
 
 
+def history():
+    """Stage S7b: one universe in time, and how it grows with its volume when the time allowed grows as n^(1/3)."""
+    d = [x for x in load("results_causal.json")["grow"] if x["gam"] == 0.1]
+    fig, (a, b) = panels()
+    for n0, col, m, ls in ((1024, "#5B9BD0", "o", "--"), (4096, BLUE, "s", "-")):
+        y = np.mean([x["profile"] for x in d if x["k"] == 8 and x["n0"] == n0], 0)
+        t = np.arange(len(y)) - (len(y) - 1) // 2
+        k = np.abs(t) <= 12
+        a.plot(t[k], y[k], marker=m, ms=3, color=col, ls=ls, label=f"{n0} cubes")
+    a.set(xlabel="time from the middle", ylabel="cubes at that time", xticks=[-12, -6, 0, 6, 12])
+    a.set_ylim(0, 1.35 * a.get_ylim()[1])
+    a.legend(loc="upper left", fontsize=8)
+    v = [x for x in d if (x["k"], x["n0"]) in ((4, 512), (5, 1000), (6, 1728), (8, 4096))]
+    for key, lab, m, col in (("distance", "mean distance", "o", BLUE), ("spread", "length in time", "s", ORANGE)):
+        n0 = sorted({x["n0"] for x in v})
+        n = [np.mean([x["n"] for x in v if x["n0"] == q]) for q in n0]
+        y = [np.mean([x[key] for x in v if x["n0"] == q]) for q in n0]
+        for q in v:
+            b.plot(q["n"], q[key], m, ms=3.5, color=col, mfc="white")
+        b.plot(n, y, "-", color=col, lw=1.4)
+        b.plot(n, [y[0] * (x / n[0]) ** (1 / 3) for x in n], ":", color=col, lw=1.2)
+        b.text(n[-1], y[-1] * (0.72 if key == "spread" else 0.78), lab, color=col, fontsize=8, ha="right", va="center")
+    b.plot([], [], ":", color="black", lw=1.2, label="three-dimensional growth")
+    b.set(xscale="log", yscale="log", xlabel="number of cubes n", ylabel="steps", ylim=(2, 28), xticks=[500, 1000, 2000, 4000], yticks=[2, 5, 10, 20])
+    b.set_xticklabels([500, "1k", "2k", "4k"])
+    b.set_yticklabels([2, 5, 10, 20])
+    b.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    b.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    b.legend(loc="upper left", fontsize=8)
+    save(fig, "history")
+
+
+def first():
+    """Stage S8: share of the first-law value against the distance, and the directors' share over that of the Ising chain."""
+    D = load("results_first.json")
+    get = lambda name, *k: next(x for x in D[name] if [round(v, 3) for v in x["job"][1][:3]] == list(k))["rows"][:4]
+    d, i, g = get("long", 2.547, 256, 96), get("ising", .441, 256, 48), get("share", 2.0, 128, 48)
+    fig, (a, b) = panels()
+    for v, lab, m, col, ls in ((d, "directors, critical", "o", BLUE, "-"), (i, "Ising, critical", "D", "#5B9BD0", "--"), (g, "directors, gapped", "v", GREY, ":")):
+        a.plot([q["x"] for q in v], [q["share"]["1e-06"] for q in v], marker=m, ms=4, ls=ls, color=col, label=lab)
+    a.set(xscale="log", xlabel="distance from the cut", ylabel="share of the first-law value", ylim=(0, 1.75), yticks=[0, .5, 1])
+    a.axhline(1, color="0.8", lw=.8, zorder=0)
+    a.legend(loc="upper left", fontsize=8)
+    for e, lab, m, col, ls in (("1e-06", "weight $10^{-6}$", "o", BLUE, "-"), ("0.0001", "weight $10^{-4}$", "s", "#5B9BD0", "--"), ("0.01", "weight $10^{-2}$", "v", GREY, ":")):
+        b.plot([q["x"] for q in d], [q["share"][e] / p["share"][e] for q, p in zip(d, i)], marker=m, ms=4, ls=ls, color=col, label=lab)
+    b.axhline(1, color="0.8", lw=.8, zorder=0)
+    b.set(xscale="log", xlabel="distance from the cut", ylabel="directors / Ising", ylim=(.95, 1.27), yticks=[1, 1.05, 1.1, 1.15])
+    b.legend(loc="upper left", fontsize=8)
+    for x in (a, b):
+        x.set_xticks([4, 8, 16, 32])
+        x.set_xticklabels([4, 8, 16, 32])
+        x.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    save(fig, "first")
+
+
+def pull():
+    """Stage S9: a lapse on the directors.  Cost of extra layers of cubes over l columns, and the fall of the two lightest excitations."""
+    import sys
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    from m1_lapse import read_fall
+    D = load("results_lapse.json")
+    fig, (a, b) = panels()
+    r = next(x for x in D["layers"] if x["job"][1][0] == 2.547)["rows"]
+    for kind, lab, m, col, ls in (("agree", "only the agreement scaled", "s", ORANGE, "--"), ("layer", "extra layers of cubes", "o", BLUE, "-")):
+        v = [x for x in r if x["kind"] == kind]
+        a.plot([x["l"] for x in v], [x["G"] for x in v], marker=m, ms=4, ls=ls, color=col, label=lab)
+    a.set(xlabel="columns with extra time", ylabel="cost at second order", ylim=(0, 1.25), xticks=[0, 8, 16, 24, 32], xlim=(0, 34), yticks=[0, .25, .5, .75, 1])
+    a.legend(loc="upper left", fontsize=8)
+    t = {1.5: 10, 1.75: 10, 2.: 12, 2.25: 12}
+    for name, lab, m, col, ls in (("y-", "lightest excitation", "o", BLUE, "-"), ("y+", "the next one", "s", ORANGE, "--")):
+        v = [(x["job"][1][0], *read_fall(x, name, t=t[x["job"][1][0]] if name == "y-" else 8)[0]) for x in D["fall"] + D["near"] if "ising" not in x["job"][1]]
+        b.plot([x[2] for x in v], [x[3] for x in v], marker=m, ms=4, ls=ls, color=col, label=lab)
+    x = np.linspace(.01, 1, 50)
+    b.plot(x, x / np.sinh(x), ":", color=GREY, label="Ising model")
+    b.set(xlabel="energy at rest", ylabel="fall / gradient", xlim=(0, 1), ylim=(0, 1.55), yticks=[0, .25, .5, .75, 1])
+    b.legend(loc="upper right", fontsize=8)
+    save(fig, "pull")
+
+
+def layers():
+    """Stage S10: stiffness of the lapse from the number of ways to line up the layers; the lapse around columns with more energy."""
+    import sys
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    import m1_layers as L
+    D = load("results_layers.json")
+    fig, (a, b) = panels()
+    free = [r for r in D["long"] if len(r["job"][1]) == 8]
+    for rows, lab, m, col, ls in ((free, "no matter", "^", GREY, ":"), ([r for r in D["long"] if r["job"][1][2] == 1 and len(r["job"][1]) == 7], "directors, J = 1", "s", "#5B9BD0", "--"),
+                                  ([r for r in D["long"] if r["job"][1][2] == 10], "directors, J = 10", "o", BLUE, "-")):
+        v = sorted((2 * np.pi * (i + 1) / r["job"][1][0], 1 / r["inv"][i], r["dinv"][i] / r["inv"][i] ** 2) for r in rows for i in range(6 if r["job"][1][0] == 16 else 2) if r["job"][1][0] == 16 or i < 2)
+        x = sorted({round(q[0], 6) for q in v})
+        y = [(np.average([q[1] for q in v if abs(q[0] - p) < 1e-5], weights=[q[2] ** -2 for q in v if abs(q[0] - p) < 1e-5]), sum(q[2] ** -2 for q in v if abs(q[0] - p) < 1e-5) ** -.5) for p in x]
+        a.errorbar(x, [q[0] for q in y], [q[1] for q in y], marker=m, ms=4, ls=ls, lw=1.2, color=col, label=lab, capsize=2)
+    a.axhline(3 / 8, color="0.8", lw=.8, zorder=0)
+    a.set(xlabel="wave number", ylabel="stiffness of the lapse", ylim=(0, .72), xlim=(0, 2.5))
+    a.legend(loc="upper left", fontsize=8)
+    R = [r for r in D["block"] if r["job"][1][2] == 1]
+    k = L.kappa([r for r in D["long"] if r["job"][1][2] == 1 and len(r["job"][1]) == 7])[0]
+    v = np.mean([r["viol"][0] for r in D["long"] if r["job"][1][2] == 1 and len(r["job"][1]) == 7])
+    x = np.arange(-12, 20)
+    for s, lab, m, col, ls in ((-1, "less energy", "s", "#5B9BD0", "--"), (1, "more energy", "o", BLUE, "-")):
+        n = np.array([r["n"] for r in R if (r["job"][1][3] > 1) == (s > 0)]) / 128
+        b.errorbar(x - 3.5, n.mean(0)[x % 32], n.std(0, ddof=1)[x % 32] / len(n) ** .5, marker=m, ms=3, ls="", color=col, label=lab, capsize=0, lw=1)
+        b.plot(x - 3.5, 1 + L.profile(32, 8, s * .015 * v, k, linear=False)[x % 32], ls=ls, color=col, lw=1.2)
+    b.axvspan(-4, 4, color="0.92", zorder=0)
+    b.set(xlabel="distance from the middle of the block", ylabel="lapse", ylim=(.5, 1.75), yticks=[.6, .8, 1, 1.2, 1.4])
+    b.legend(loc="upper right", fontsize=8)
+    save(fig, "layers")
+
+
 def react():
     s, g = load("results_react_scan.json") + load("results_react_seeds.json"), load("results_react_control.json")
     fig, (a, b) = panels(sharey=True)
@@ -294,5 +404,9 @@ if __name__ == "__main__":
     chair()
     edges()
     even()
+    history()
+    first()
+    pull()
+    layers()
     if "--all" in sys.argv:
         react()
