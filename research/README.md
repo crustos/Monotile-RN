@@ -1,94 +1,127 @@
-# research/: directions towards quantum gravity from the marked chair
+# model_v2
 
-Notes by Brent Hartshorn, James Lockwood and Tristan Romanov, started 28 December 2026. Nothing here is a result about
-gravity. Each note states a direction, what is already exact, the first computation, what it costs, and the outcome that
-would end it. The notes are for choosing what to do next.
+Scripts for [`PLAN.md`](PLAN.md): a lapse that fluctuates over a plane, with the directors of the N = 3 chair as matter. Labels as in `research/README.md`.
 
-## Where we start from
-
-1. **Three dimensions.** The chair C_3 with its frame marking is a strongly aperiodic monotile (Chair44; Theorem A of
-   arXiv:2610.00916). Exactly three frame assignments pass, one orbit of the cyclic permutation of the axes.
-2. **Four dimensions.** `n4/` holds 72 frame assignments of C_4 for which C1 and C2 hold by `cert6.py` unchanged and C3 holds
-   by its functions in a different order and by a port to C. As of this date that is our computation, not yet reviewed
-   by the author of the paper. Every note that uses it says so. Around the 72 there are many more that pass.
-3. **The engine and the wall** (in https://github.com/brentharts/spectre-monotile-py). A sum over foliated histories of
-   cubulated three-spheres gave a blob and a stalk and no four-sphere scaling (`research/toymodel_v16`). The later work
-   (`toymodel_v20`, `toymodel_v21`) took the route of Jacobson's argument: matter supplies a first-law value on a cut; the
-   geometry has to answer. On a lattice with lengths it cannot (a uniform stretch has a mass). On a graph without lengths
-   it can, curvature is exact counting, and it has a fixed price; but for free fermions at half filling energy is not a
-   source of curvature of one sign.
-
-So we have a substrate with exact rules in four dimensions and a list of things a geometry must do that no model of ours
-does yet. The notes ask what the four-dimensional tile can contribute to that list.
-
-## Facts computed for these notes (`first_facts.py`, 20 s)
-
-- **Exact.** The child frames of each of the 36 classes generate all 192 rotations of the 4-cube; those of the certified
-  N = 3 assignment all 24 rotations of the cube; those of the canonical N = 4 assignment only 16. A tile at level n has
-  frame h_1 h_2 ... h_n, so in a certified tiling every orientation occurs.
-- **Exact.** The 4×4×4 block minus its corner cells is tiled by 8 bare chairs in one way. With frames, and every contact
-  required to lie in the certified P\* (44 poses), there are exactly **3** fillings. This is the three-state register of
-  the cube complexes of `spectre-monotile-py`, obtained here from the paper's rule alone.
-- **Exact.** In a certified tiling every frame is a rotation (512 of 512 tiles at level 3 in 3D, 4096 of 4096 in 4D): the
-  mirror image of the marked tile never occurs.
-- **Exact.** Given its neighbours, a tile's frame is determined: exactly 1 of the 3 frames with its cells is admissible
-  for each of 225 interior tiles in 3D, and exactly 1 of 12 for each of 1362 in 4D (first class). Interior tiles touch 7
-  or 8 others in 3D and 9, 10 or 16 in 4D.
-- **Open.** The same count for the 4×4×4×4 block and the first class passes 3 000 000 partial fillings after 11 of the 16
-  chairs. It is large or needs a better method (D1).
-
-## The directions
-
-| note | one line | first computation | ends if |
+| file | stage | run | time (2 cores) |
 |---|---|---|---|
-| [D1](D1_register_on_4cubes.md) | a register on the 4-cubes of a closed complex, as in three dimensions | count the marked fillings of the 4D block; then the law on shared faces | the count is 1, or there is no law local to faces |
-| [D2](D2_frames_as_tetrads.md) | a frame marking is a discrete tetrad; on a curved complex the rule must break at hinges | defects forced by one hinge of degree 3 or 5, against the deficit angle | the defect count is not a function of the deficit |
-| [D3](D3_isotropy_and_time.md) | no marking is isotropic, yet every orientation occurs: where does a time axis come from? | orientation frequencies; which axis pairs the rule distinguishes | all four axes are statistically alike and nothing local tells them apart |
-| [D4](D4_slices.md) | three-dimensional layers of the 4D tiling: rigid space, loose time? | do the chairs of a layer obey a 3D rule? | no layer's contacts lie in any closed 3D set |
-| [D5](D5_hierarchy_as_bulk.md) | the supertile tree as a bulk over the tiling; cuts through it | minimal cuts of the tree for a ball, against its surface | cuts scale as volume, or are trivial |
-| [D6](D6_violations.md) | breaking the rule locally: gauge freedom, or particles with a price? | cost of re-framing one tile in a level-3 patch | every local change costs the same whatever it is |
-| [D7](D7_graph_without_lengths.md) | the contact graph as the geometry of `toymodel_v21`, now with a rule | matter on the contact graph of a 3D patch: cones? area law? | no area law, or nothing distinguishes it from a cubic lattice |
-| [D8](D8_rule_as_code.md) | the rule as a code: marks are fixed bits; erasure and forming (`toymodel_v20`) | markings of an erased ball given the outside | a bounded ball has more than one |
-| [D9](D9_address_and_arrow.md) | the address has N bits a level; time is 2-adic; the rule has a handedness | word statistics up and down an axis, with marks | the marked film is as reversible as the bare one |
-| [D10](D10_what_gravity_cannot_see.md) | markings share their cells, so a rule built on mass density cannot reduce them (`toymodel_v18`) | E_Δ between two fillings of a 3D block with the real decoration | it is as large as for tilings that differ in their cells |
-| [D11](D11_mass_from_the_tile.md) | Lockwood's mass from signed hops, on the contact graph | classes of contact in P\*; a gap against their ratios | no orientation from the rule, and no gap for any ratios |
-| [D12](D12_frequencies.md) | patch frequencies: probability as counting with no choice of measure (`toymodel_v20` S13) | the 15 enclosure frequencies in 3D, exactly | conditional frequencies are a product measure |
+| `m2_towers.py`, `c/towers.c` | T0, T2, T3 | `python3 research/model_v2/m2_towers.py --tests`; `--run one`, `ties`, `ordered` | 1 min; 9, 27, 8 min |
+| `m2_counting.py`, `c/heights.c` | T1 | `python3 research/model_v2/m2_counting.py --tests`; `--run` | 5 s; 7 min |
+| `m2_closed.py`, `c/closed.c` | T3b | `python3 research/model_v2/m2_closed.py --tests`; `--run scan`, `free`, `crit`, `crit_tall` | 1 min; 4, 2, 29, 27 min |
+| `m2_critical.py` | T3b | `python3 research/model_v2/m2_critical.py`, `--tall`; reads `cache/`, so run `crit` and `crit_tall` first | 1 min |
+| `m2_source.py` | T4 | `--run uniform`, `disc`, `uniform2`, `disc2`; without arguments: the comparison | 61 min |
+| `m2_first_order.py`, `m2_source_corrected.py` | T4 | the first has to run before the second | 6 min |
+| `m2_counting.py` | T1b | `--closed` | 1 min |
 
-Order we would take them in: D1 (short, exact, decides whether there is a four-dimensional register at all), D8 and D6
-together (the same code: what an erased region can be refilled with, and what a wrong mark costs), D3 (one matrix), then
-D2, which is the one that could connect to an action. D4, D5, D7 and D9 to D12 are independent of those.
+All need gcc; `m2_critical.py` needs scipy. Results: `results_*.json`. `cache/` (compiled code and the long series) is not committed.
 
-## Models
+**In short.** With free sides (T3) the directors do not order at the natural weight. With every side closed (T3b) there is no weight left to choose, the lapse keeps its stiffness, and the directors order at J near 2.8. Whether that change is continuous is open.
+A disc of more costly towers has fewer layers, in and around it, by 0.8 to 1.1 times what the energy predicts (T4).
 
-- [`model_v1/`](model_v1/PLAN.md): the marking as a variable. Takes D8, D6, D1 and D3, then D2, in six stages with kill
-  conditions. Done; outcomes in its `README.md`.
-- [`model_v2/`](model_v2/PLAN.md): a lapse that fluctuates over a plane of towers (S10 of model_v1, from a strip to a plane). T0 to T3 done: the stiffness 3/8 holds in
-  one, two and three dimensions; the directors have no critical point at f = 1 with free sides,
-  but order near J = 2.8 when every side is closed and no weight is left to choose (T3b; whether that change is continuous is open).
-  A disc of more energy slows the lapse in and around it, within 20% of the prediction (T4).
+**Paper:** [`paper/fluctuating_lapse.tex`](paper/fluctuating_lapse.tex) (figures: `paper/make_figures.py`; four are copies from model_v1).
 
-## How the notes meet the walls of the other repository
+**The same question in model_v1.** S11 (`m1_towers.py`, written on the same day, n0 = L) has T1 to T4 with free sides and agrees: no order at f = 1, order at f = 1.7(1) (J = 10) and 2.7(1) (J = 3), the same term in kappa(q), energy sets the lapse.
+T3b (closed sides) is only here. Its order is another one: with free sides time is the missing director, with closed sides it is one of the two.
 
-| wall, and where it was found | note | what the tile offers |
+**f** is the weight of a match between two neighbouring towers; f = 1 puts nothing in by hand. **n0** is the mean number of layers, **L** the towers along a side. Errors are jackknife standard errors over 20 blocks; where the
+autocorrelation time is long they are too small, and this is said.
+
+## T0. The engine
+
+- *Tests.* 2 x 2 towers, open and periodic, all 15 shapes up to 12 cubes with all directors and matchings: shares, matches and D agree with the exact sum (largest deviation 2.9 standard errors in six runs). With perfect frozen matchings, D and
+  the order agree with v1's sampler at J = 1, 1.444 and 2.5.
+
+## T1. Counting: 3/8, and a term that was not expected
+
+- **Exact.** Matchings of rings of n and m layers: C(n, m) = 1 + sum_k (n m / 2k) [u^(n-k) v^(m-k)] G^k, G = (1 + uv) / ((1 - u^2)(1 - v^2)). Checked against lists.
+- **Numeric.** Without directors kappa depends on the wave: kappa(q) = k0 + c / (n0 q^2) + (small terms in 1/n0 and q^2).
+
+| dimension of space | k0 | c | (d - 1) / 2 |
+|---|---|---|---|
+| 1 | 0.3745(21) | 0.07(2) | 0 |
+| 2 | 0.3772(12) | 0.56(2) | 1/2 |
+| 3 | 0.3762(17) | 1.07(5) | 1 |
+
+- **Argument, made before the fit in d = 1 and 3.** For each tower: every one of its d links gives C(n, n) ~ 3^n n^(1/2); the symmetry of the ring gives 1/n; the Gaussian sum over heights gives n^(1/2). Together n^(-(1-d)/2), whose
+  second derivative is the term. The measured c is larger by 0.06 to 0.07 in every dimension (3 errors in d = 1 and 2). That excess is not explained.
+- **What it means.** The lapse answers a source only within a distance of about (kappa n0 / c)^(1/2), 6 to 7 towers at n0 = 64. Towers must be taller than L^2, and not than L, before the lapse is long-ranged over the plane. The term does not
+  grow with the time n0, so it is not an energy; for infinite time the lapse is massless. On a strip it is absent, which is why v1 did not see it.
+
+## T2. The lapse with directors, f = 1
+
+- **Numeric** (L = 8 and 16, J = 3 to 20): k0 = 0.324(8), c = 0.62(10). The directors soften the lapse from 0.377, as on the strip (0.28 to 0.32), and leave c as it is. L = 32 is not used: its longest wave had not settled in the run.
+
+## T3. No critical point at f = 1
+
+chi = V <|phi|^2>, xi/L from the smallest wave. At a critical point xi/L stays and chi grows nearly as L^2.
+
+| f = 1, J = 20 | L = 8 | L = 16 | L = 32 |
+|---|---|---|---|
+| chi, random start | 18.2(9) | 16.0(12) | 18.6(28) |
+| chi, ordered start | 16.6(7) | 20.2(23) | 16.1(28) |
+| xi/L, random start | 0.193(9) | 0.080(17) | 0.05(6) |
+
+- **Kill condition met.** D is zero there to four digits, so a larger J changes nothing. Each cube has 1.6 partners beside it (4 x 0.403); v1's count of 1.56 on the strip was no guide.
+- **How far away is order?** (random starts, chi at L = 8, 16, 32)
+
+| J | no order | order |
 |---|---|---|
-| energy is not a source of curvature of one sign (`toymodel_v21` S4) | D6, D7, D2 | bonds that carry rotations and a rule with a handedness; excitations with kinds |
-| the geometry needs a variable with no mass that is not a lapse (`toymodel_v20` S7) | D1, D10 | markings: variables on fixed cells, invisible to anything that couples to the cells |
-| no rule has reduction, equivalence and bounded energy together (`toymodel_v18` S20) | D10 | a sector that a rule built on mass density does not touch |
-| the 4D hierarchy is not a record of events at a rate; its arrow is a boundary condition (`toymodel_v18` S6) | D9 | an address with N bits a level, and a handedness that is not an arrow |
-| flips fix neither a time nor an amplitude (Lockwood's note) | D11, D12 | hops labelled by the rule; weights that are frequencies |
-| the sum over histories gave no four-sphere scaling (`toymodel_v16`) | D4, D1 | slices that are chair-and-cube tilings joined by a rule, not arbitrary cubulations |
-| events fix the initial state; forming is volume to area (`toymodel_v20` S5, S9) | D8, D9 | marks are fixed bits exactly; what is free is the address |
+| 10 | f = 1.25: 26, 38, 42 | f = 1.8: 96, 748, 6415 |
+| 3 | f = 2.2: 45, 57, 79 | f = 2.6: 68, 446, 3990 |
 
-## Conventions
+  At J = 10, L = 32: f = 1.6 orders from both starts; at 1.5 the ordered start falls apart; at 1.7 the random start had not ordered by the end of its run; at 1.4 the order still wandered. So the threshold is between 1.4 and 1.6. For J = 3 it is between 2.2 and 2.6.
+  On the strip it was 12 and 35. Near it kappa is about 0.5.
+- **Limits.** Autocorrelation times near the threshold reach 100 measurements (400 sweeps) and more: 1200 measurements are then a handful of independent ones, and errors there are too small. Whether the change is continuous was not tested.
+  4 of the 33 `ties` runs, all at L = 8, miss the 2% line for the volume and are marked `good: false`; nothing rests on them.
 
-- Labels as in the other repository: **Exact** (identity, proof, exhausted search), **Numeric** (a number on a finite sample),
-  **Argument** (a deduction with its unproved step named), **Hypothesis**, **Negative**.
-- Every direction has a kill condition written before its first run.
-- Sources are named, not quoted, until someone has opened them; each note lists what it has not read.
-- Code goes beside the notes as `research/dN_*.py`, importing `chairN.py`, `cert3.py`, `cert6.py` unchanged and `n4/`.
+## T3b. Every side closed: order without a tuned number
 
-## What we would not do
+A side is either across (matched) or closed with the next layer of its own tower (PLAN.md, Section 7). Every cube then has six partners, and every space has 3 V glued sides.
 
-- Read the 4D tiling as spacetime with one axis called time by hand. The engine did that with slices and got no scaling.
-- Claim a continuum limit from a hierarchy with inflation 2: its spectrum is limit-periodic, not that of a manifold.
-- Build on the 72 before the review, in any way that cannot be redone with the N = 3 rule.
+- **Exact.** Closings of rings of n and m layers: 2 + sum over even k of (k/2) r(n, k) r(m, k), r(n, k) = (n/k) binom((n - k)/2 + k - 1, k - 1). kappa -> sqrt(5)/8 = 0.2795, share across -> 1/sqrt(5). Checked against lists to 6 layers.
+  With nested pairs allowed, kappa -> 0 and the share across -> 0 (0.0010 and 0.055 at 256 layers): that closing has no lapse law.
+- **Numeric, no directors** (T1b): k0 = 0.2797(12), c = 0.60(3) in d = 2; 0.2807(22), 1.11(8) in d = 3. The same screening term as in T1.
+- **Numeric, the scan** (random starts): chi = V <|phi|^2> at L = 8 and 16 is 7.5 and 7.5 at J = 1.5; 32 and 50 at 2.5; 67 and 266 at 3; 140 and 1095 at 6.
+- **What orders.** One colour points along time; the other is mixed between x and y. That is a choice between two, and x and y stay alike. m = M_time / V.
+
+xi/L for m, by size (jackknife errors; * ordered start):
+
+| n0 = 2L | L = 8 | 12 | 16 | 24 | 32 |
+|---|---|---|---|---|---|
+| J = 2.75 | 0.403(6) | 0.364(12) | 0.331(14) | 0.242(21) | 0.225(33) |
+| J = 2.85 | 0.449(8) | 0.399(8) | 0.407(14) | 0.438(36) | 0.460(58), 0.455(56)* |
+| J = 2.95 | 0.489(7) | 0.491(11) | 0.497(15) | 0.682(41) | 1.151(64) |
+
+| n0 = 4L | L = 8 | 12 | 16 | 24 |
+|---|---|---|---|---|
+| J = 2.65 | 0.440(8) | 0.379(11) | 0.291(16) | 0.249(18) |
+| J = 2.75 | 0.496(17) | 0.451(13) | 0.393(21) | 0.326(25) |
+| J = 2.85 | 0.553(7) | 0.562(14) | 0.612(29) | 0.817(52) |
+| J = 2.95 | 0.640(13) | 0.714(23) | 0.878(40) | 1.576(48) |
+
+- **Where.** Fits with L >= 12: n0 = 2L gives 2.843(11) from xi/L and 2.835(13) from U; n0 = 4L gives 2.802(7) and 2.754(17). These differ by more than their errors, so corrections for small n0 are still there: **Jc between 2.75 and 2.85**. Flat lattice: 1.444.
+- **How: open.** 1/nu (L >= 12) is 2.1(2) and 1.7(3) at n0 = 2L, 2.0(1) and 1.5(2) at n0 = 4L, from xi/L and U. Ising in three dimensions has 1.59, a jump would tend to 3. The histogram of D per cube has one peak at every size (kurtosis 2.9 to 3.1).
+- **The lapse at the transition** (J = 2.75 and 2.85, both shapes): k0 = 0.250(2), c = 0.64(4). Critical matter softens it by a tenth and gives it no mass beyond the counting term.
+- **The cluster move** turns over clusters in the states {time, q}; the part of the energy that tells time from q is a field that is linear in the ends of each bond, and is taken into the choice. At L = 16 some 50 sweeps are forgotten where about 600 were before.
+- **Limits.** A *choice* was made (next layers only). L = 32 has some 30 independent measurements a run near J = 2.85. Equilibrium sums with positive weights, two dimensions of space.
+
+## T4. Energy sets the lapse on the plane
+
+Closed sides, L = 16, a disc of 21 towers with J + dJ. Prediction: kappa (lattice Laplacian) N = -(energy for each layer), with the screening term, kappa and the energy from uniform runs only (PLAN.md, Section 8). A = measured / predicted.
+First error: between runs. In square brackets: from the error of the prediction.
+
+| J, dJ, layers | +dJ: disc, outside | -dJ: disc, outside | odd part: disc | odd part: outside | runs for each sign |
+|---|---|---|---|---|---|
+| 1.5, 0.12, 64 | 0.86(4), 0.85(7) | 0.90(4), 0.76(3) | 0.879(24)[18] | 0.801(37)[32] | 7 |
+| 1.5, 0.12, 128 | 0.81(3), 0.74(9) | 1.05(6), 1.03(8) | 0.937(38)[8] | 0.896(67)[14] | 3 |
+| 2.8, 0.3, 64 | 1.00(10), 1.12(14) | 1.17(7), 1.13(12) | 1.097(46)[16] | 1.124(97)[29] | 4 |
+
+- **Numeric.** Sign and shape are right in every case: N - 1 falls in the disc, by 0.12, 0.14 and 0.08 on average, crosses zero near r = 5 and rises at the edge of the box, as the mean is fixed. The law holds at the transition of the directors too.
+- **Numeric, what the source is.** To first order the source of a wave is <D_q n_q*> / <|n_q|^2>. In uniform runs it is the energy for each layer times 0.985(2) (J = 1.5) and 1.002(8) (J = 2.8) at the longest wave, and 0.86 and 0.84 at q^2 = 1.82.
+  So far away a source counts with its whole energy; its short waves count for less.
+- **Negative.** At J = 1.5 and 64 layers the answer is 10 to 20% too small. With the factor above A is 0.905(25) and 0.805(38): not explained. One number, 0.801 against a line of 0.8, passed by chance as much as by merit.
+- **Limits.** L = 16: with screening (5 to 7 towers) there is no range of distances in which a logarithm could be told from another law. The prediction was tested *with* its screening term, and the logarithm itself was not.
+
+## Gravity's rainbow
+
+PLAN.md, Section 4. Nothing was measured yet; T3b now gives a place to measure it, if the change proves continuous. Fixed in advance: the exponent p of the first correction to the speed is expected to be d - 1, so a plane may show p = 1 without any conflict with GRB 090510, whose bound is about d = 3.
+T1 adds a condition: the lapse must be unscreened over the length at which p is read, so n0 well above L^2.
