@@ -61,7 +61,11 @@ D2, which is the one that could connect to an action. D4, D5, D7 and D9 to D12 a
 ## Models
 
 - [`model_v1/`](model_v1/PLAN.md): the marking as a variable. Takes D8, D6, D1 and D3, then D2, in six stages with kill
-  conditions. Plan only, nothing run.
+  conditions. Done; outcomes in its `README.md`.
+- [`model_v2/`](model_v2/PLAN.md): a lapse that fluctuates over a plane of towers (S10 of model_v1, from a strip to a plane). T0 to T3 done: the stiffness 3/8 holds in
+  one, two and three dimensions; the directors have no critical point at f = 1 with free sides,
+  but order near J = 2.8 when every side is closed and no weight is left to choose (T3b; whether that change is continuous is open).
+  A disc of more energy slows the lapse in and around it, within 20% of the prediction (T4).
 
 ## How the notes meet the walls of the other repository
 
