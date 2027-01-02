@@ -1,0 +1,391 @@
+% fluctuating_lapse.tex -- the paper of model_v2.  Sections 2 and 3.1, and the figures chair, critical, layers and towers, are taken from model_v1/paper/chair_directors.tex.
+% Build:  python3 make_figures.py; latexmk -pdf fluctuating_lapse.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\belowcaptionskip}{5pt}
+\setcounter{tocdepth}{1}
+
+\newcommand{\exact}{\textbf{Exact}}
+\newcommand{\numeric}{\textbf{Numeric}}
+\newcommand{\argu}{\textbf{Argument}}
+\newcommand{\nb}{\bar n}
+\theoremstyle{definition}
+\newtheorem{result}{Result}
+\newtheorem{proposition}[result]{Proposition}
+
+\title{A Lapse that Fluctuates over a Plane:\\ Counting, Closed Sides, and the Directors of a Monotile}
+\author{Brent Hartshorn and James Lockwood}
+\date{2 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The marked chair, an aperiodic monotile in three dimensions, leaves one three-state director on every cube of a space built of cubes, with a law that follows from its matching rule. In a first paper we summed over the number of layers of cubes in each column of a strip. The sum gives the lapse, the local rate of time, a stiffness from counting alone, and the energy of the directors sets it. But the directors stayed critical only if neighbouring columns were tied more strongly by a number put in by hand. Here we do the same over a plane. \emph{Counting.} The stiffness $\tfrac38$ holds in one, two and three dimensions of space. In $d$ dimensions a further term appears, close to $(d-1)/2$ over the height of the columns, which screens the lapse in short columns and vanishes in tall ones. \emph{Closed sides.} While unmatched sides of cubes are left free, the directors do not order at the natural weight. If every free side is closed with the next layer of its own column, no weight for the ties is left to choose. The stiffness is then $\sqrt5/8$, which we prove and measure, and the directors order at $J\approx2.8$ on lattices of up to $32\times32$ columns, time being the director of one colour of cubes. If free sides may be closed in nested pairs, the stiffness vanishes. \emph{Source.} Columns with more energy have fewer layers, in and around the place of the energy, by $0.8$ to $1.1$ times the predicted amount, and at long waves the source is the energy to within $2\%$. Whether the transition is continuous is open: the exponent $1/\nu$ is found between $1.4$ and $2.4$. We state what each outcome would mean, also for the question whether the speed of such matter depends on its energy.
+\end{abstract}
+
+{\small\makeatletter\renewcommand{\addvspace}[1]{\vspace{1.5pt}}\makeatother\tableofcontents}
+
+%---------------------------------------------------------------------------------------------------
+\section{Introduction}
+An aperiodic monotile is a single shape that tiles space, but never periodically. In the plane the Spectre is one \cite{smith2023}. In three dimensions there is a chair of seven cubes with marks that force its hierarchy \cite{tsiokos2026,flicker2026}. Such a tiling follows from a local rule, and it leaves almost nothing free. In a first paper \cite{first} we asked what such states supply toward a quantum theory of gravity. Two of its findings are the start of this one. The little that the chair leaves free is a field, one director for each cube, with a law that was not chosen and a continuous transition. And a link that scales the whole local energy, a \emph{lapse}, behaves as gravity does on a line: it gets no mass from the matter, it lets energies attract, and matter falls in it.
+
+What was missing was a reason for the lapse to have an elastic energy. On a strip we found one. If the number of layers of cubes over each column is summed over, two neighbouring columns can be lined up in most ways when they have equally many layers. That is a stiffness, from counting alone. The price was that the matter lost its critical point, and with it the long distances at which a field of gravity would matter. It came back only if the columns were tied $12$ to $35$ times more strongly than counting has it.
+
+This paper asks whether two dimensions of space repair that. The answer has three parts. The law of the lapse carries over (Sections~\ref{sec:count} and~\ref{sec:source}). With free sides the matter still does not order at the natural weight, though it comes much closer (Section~\ref{sec:free}). When the free sides are closed it does, and no weight for the ties is left to choose (Section~\ref{sec:closed}). Section~\ref{sec:rainbow} asks what the model could say about a speed that depends on energy, and Section~\ref{sec:related} places it among other programmes. Nothing here is yet a theory of gravity.
+
+\paragraph{Labels.} \exact: an identity, a proof, or every case enumerated. \numeric: a computed or sampled number on a finite system. \argu: a deduction with an unproved step. The outcomes that would end the line of work were written down before the computations, and Section~\ref{sec:missing} says where they were met. Errors in parentheses refer to the last digits.
+
+%---------------------------------------------------------------------------------------------------
+\section{What is taken from the first paper}\label{sec:first}
+\subsection{One director per cube}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/chair.pdf}
+\caption{From the tile to a field (from \cite{first}). (a) The chair, a cube of $2\times2\times2$ cells without one. (b) Eight chairs around a point, drawn apart. Together they fill a cube of $4\times4\times4$ cells except its corners. (c) An ordered state of the directors. Each rod is the director of one cube: one direction on even cubes, another on odd cubes. The vertical direction is missing.}\label{fig:chair}
+\end{figure}
+
+Every chair carries a frame, an orientation of its own axes, and the matching rule is a finite list of allowed relative poses of touching tiles \cite{kamenetsky2026}. Inside a supertile the frames are rigid: erased in a ball, they can be restored from the surroundings in exactly one way. This is the property on which codes made from tilings rest. The Penrose tiling is such a code \cite{liboyle}, and so, with conditions, are the Hat and the Spectre \cite{batle2026}.
+
+Freedom appears when a few cells are left open. Build a closed space from cubes, cut each cube into $4\times4\times4$ cells and put eight chairs into it, each with its notch at a corner of the cube (Figure~\ref{fig:chair}b).
+
+\begin{result}[\exact, \cite{first}]\label{res:law}
+The eight frames of a cube can be chosen in exactly three ways. Each way is preserved by quarter turns about one axis, its \emph{director} $t\in\{1,2,3\}$. Any two choices may meet across a face. If $a$ is the axis normal to the face, the number of contacts there that never occur in a supertile is
+\begin{equation}\label{eq:law}
+D(t,t')=\begin{cases}4 & \text{if } t=t'\neq a,\\ 0 & \text{otherwise.}\end{cases}
+\end{equation}
+\end{result}
+
+With the weight $e^{-\beta D}$ and $J=4\beta$, two neighbours pay $J$ if they have the same director and it lies in their common face. Neighbours prefer to differ, except along the axis they both name.
+
+\subsection{A critical point}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/critical.pdf}
+\caption{The director field on the flat lattice has a continuous transition and stays tied to the directions of space (from \cite{first}). (a) Fourth-moment ratio of the staggered order on $L^3$ lattices; the curves cross near $J=1.444$. (b) At the transition, correlation of the field component along the wave vector's own axis divided by the one across it, at the smallest wave vector. For the Potts antiferromagnet, where a director is only a label, the ratio is one. Bars: one standard error.}\label{fig:critical}
+\end{figure}
+
+At large $J$ the directors order: one director on even cubes, another on odd cubes. The third is the \emph{missing director}. On the cubic lattice the transition is continuous, at $J_c=1.444(1)$, with $\nu=0.70(2)$ and $\eta=-0.01(3)$ on lattices up to $48^3$ (Figure~\ref{fig:critical}). Read one axis as time and the model is positive under reflection in layers of cubes. The step of time $T$ has negative eigenvalues, because the order is staggered in time too, and $T^2$ is positive. So the natural unit of time is two layers, and layers will come in pairs.
+
+On spaces with curvature the directors can order if every edge joins an even number of cubes \cite{first}. Then two colours suffice for the cubes, and a state with no cost exists. All sums below keep this property: every closed walk from cube to cube has an even number of steps.
+
+\subsection{A lapse}
+A variable $\phi$ that scales the whole local energy by $1+\phi$ is a lapse. A uniform lapse multiplies the Hamiltonian by a number and changes no state, so the matter cannot give it a mass. In a model made of events it is the local rate of events, and for the directors it means more layers of cubes in one place. On a strip two cubes wide, at its critical point, extra layers cost only at the ends of the stretch that holds them \cite{first}. What matter does not supply is the elastic energy.
+
+\subsection{Counting, on a strip}\label{sec:strip}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/layers.pdf}
+\caption{A lapse that fluctuates over a strip (from \cite{first}), at the natural weight. (a) Stiffness of the lapse against the wave number. Grey line: $\kappa=3/8$ of Proposition~\ref{prop:count}. (b) Mean number of layers over that of the whole ring, around a block of eight columns (shaded) whose coupling is $J=1.015$ or $0.985$ instead of $1$. Lines: minimum of the action, with no fit.}\label{fig:layers}
+\end{figure}
+
+Let every column $x$ be a ring in time with $n_x$ layers of its own, $n_x$ even. Neighbouring columns are joined by a \emph{matching} of their layers that keeps the order in time. A matched pair has the directors' weight, multiplied by a number $f$. An unmatched layer has a free side. Each such space counts once, and the sum runs over all $n_x$, all matchings and all directors. At $f=1$ nothing is put in by hand but the total volume, which fixes the vacuum energy. Spaces of this kind are close to the causal triangulations of a surface \cite{ambjorn1998}.
+
+\begin{proposition}[\exact, \cite{first}]\label{prop:count}
+Without directors, at $f=1$, the number of ways to join a column of $n$ layers to one of $m$ falls off as $\exp\bigl[-\tfrac{3}{16}(n-m)^2/\nb\bigr]$ for $|n-m|\ll\nb=(n+m)/2$. With $N=n/\nb$ this is an elastic energy $\tfrac\kappa2\int N'^2dx$ of the lapse, with $\kappa=\tfrac38$.
+\end{proposition}
+
+With directors the stiffness was $0.28$ to $0.32$, and blocks with more energy had fewer layers, by $0.89(3)$ and $0.93(2)$ of what $\kappa$ and the energy predict (Figure~\ref{fig:layers}). To first order the mean lapse obeys
+\begin{equation}\label{eq:lapse}
+\kappa\,(LN)_x=-\delta e_x ,
+\end{equation}
+with $L$ the lattice Laplacian and $\delta e_x$ the added energy of a layer. This is the static law of gravity on a line, with the constant of attraction $1/\kappa$. But at $f=1$ the directors had no order at any $J$.
+
+%---------------------------------------------------------------------------------------------------
+\section{Counting over a plane}\label{sec:count}
+\subsection{Towers}
+Let towers of single cubes stand on a square lattice of $L\times L$ sites, periodic, with $L$ even. Each tower $r$ is a ring in time of $n_r$ cubes, $n_r$ even, coloured alternately. Each of its four sides is joined to the neighbour by a matching as before, between cubes of opposite colour. The directors have the law \eqref{eq:law} in all three directions. The weight is
+\begin{equation}\label{eq:weight}
+\frac{1}{\prod_r n_r}\;f^{\,\text{matches}}\;e^{-J\,(\text{violated contacts})},
+\end{equation}
+where the first factor counts each space once, whatever layer one starts from. The mean height is $\nb$.
+
+These are graphs and not yet spaces of cubes. The matchings around four towers need not agree, so four cubes that follow each other around a vertical edge need not close up. We therefore speak of no hinge and no deficit angle here. That all closed walks are even is the only property of the space that is used.
+
+\subsection{A term that the strip does not have}
+The stiffness is read from the waves of the height,
+\begin{equation}\label{eq:kq}
+\kappa(q)=\frac{\nb}{\langle|n_q|^2\rangle\,h_q},\qquad h_q=\sum_{i=1}^{d}(2-2\cos q_i),
+\end{equation}
+and a mass would make it rise at long waves. At fixed heights the joints between towers are independent, so Proposition~\ref{prop:count} holds for each of them in any dimension. One might expect $\kappa(q)=\tfrac38$ at every $q$. It is not so.
+
+\begin{result}\label{res:turn}
+\argu: in $d$ dimensions of space
+\begin{equation}\label{eq:turn}
+\kappa(q)=\kappa+\frac{c}{\nb\,h_q},\qquad c=\frac{d-1}{2}.
+\end{equation}
+\numeric: $\kappa$ agrees with the value of a single joint in every dimension tried, and $c$ with $(d-1)/2$ up to an excess of $0.06$ to $0.11$ (Table~\ref{tab:count}, Figure~\ref{fig:counting}).
+\end{result}
+
+The argument counts powers of the height. One joint between two rings of $n$ layers can be made in about $\lambda^{n}n^{1/2}$ ways, the power $\tfrac12$ because the two rings can be turned against each other. We checked it from the exact numbers: the power is $0.501$ at $n=128$. A tower has $d$ joints, which gives $n^{d/2}$. It may be entered at any of its layers, and counting each space once divides by $n$. The sum over the waves of the height gives $n^{1/2}$ for each tower. Together this is $n^{(d-1)/2}$. Its logarithm is not straight in $n$, and its second derivative gives $c$. The argument was made for the plane and then tested on the line and in three dimensions.
+
+\begin{table}[t]
+\centering\small
+\caption{Stiffness from counting alone. Fits of $\kappa(q)=\kappa+c/(\nb h_q)$ with small corrections in $1/\nb$ and $h_q$, without directors. The matchings are summed exactly and only the heights are sampled. \emph{Closed} sides: Section~\ref{sec:closed}.}\label{tab:count}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{free sides} & \multicolumn{2}{c}{closed sides} & \\
+dimensions of space & $1$ & $2$ & $3$ & $2$ & $3$\\
+\midrule
+$\kappa$ measured & $0.3745(21)$ & $0.3772(12)$ & $0.3762(17)$ & $0.2797(12)$ & $0.2807(22)$\\
+$\kappa$ of one joint & $0.3750$ & $0.3750$ & $0.3750$ & $0.2795$ & $0.2795$\\
+$c$ measured & $0.07(2)$ & $0.56(2)$ & $1.07(5)$ & $0.60(3)$ & $1.11(8)$\\
+$(d-1)/2$ & $0$ & $0.5$ & $1$ & $0.5$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/counting.pdf}
+\caption{Stiffness of the lapse from counting alone, in $d$ dimensions of space, at the four longest waves of each run. (a) Free sides. (b) Closed sides. Lines: \eqref{eq:turn} with $\kappa=\tfrac38$ and $\sqrt5/8$; they are not fitted. Bars: one standard error.}\label{fig:counting}
+\end{figure}
+
+The new term looks like a mass and is not one. It does not grow with the height $\nb$, that is, with the length of time, so for infinitely long time it adds nothing to the energy of a lapse that stands still. In a tower of finite height it screens the lapse beyond about $(\kappa\nb/c)^{1/2}$ towers, which is $6$ to $7$ at $\nb=64$. For the lapse to be long-ranged over $L$ towers they must be higher than about $L^2$, and not only than $L$. On a strip the term is absent, which is why it was not seen there.
+
+%---------------------------------------------------------------------------------------------------
+\section{Free sides: no order at the natural weight}\label{sec:free}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/towers.pdf}
+\caption{Towers with free sides, $\nb=L$ in (a). (a) Fourth-moment ratio of the order of the directors against the strength $f$ of the ties, at $J=10$. It is $2$ without order and $1$ with full order; $f=1$ is the case with no number put in by hand. (b) Mean number of layers over that of all towers, along the middle rows of a block of $4\times4$ towers (shaded) with $J=1.1$ or $0.9$ instead of $1$, at $f=1$. Lines: prediction to first order, with no fit.}\label{fig:towers}
+\end{figure}
+
+This sum was done twice, with two programs that were written apart but descend from the one for the strip, on boxes of different shape: $\nb=L$ and $\nb=2L$. Each agrees with a list of all small cases and with the flat lattice when the matchings are perfect.
+
+\begin{result}[\numeric]\label{res:free}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item At $f=1$ the directors have no order at any $J$ up to $20$. At $J=20$, where no contact is violated any more, the squared order times the volume is $18.2(9)$, $16.0(12)$ and $18.6(28)$ for $L=8$, $16$ and $32$ from disordered starts, and $16.6(7)$, $20.2(23)$ and $16.1(28)$ from ordered ones. It does not grow.
+\item Order returns with stronger ties. For $\nb=L$ the fourth-moment ratios cross at $f=1.7(1)$ for $J=10$ and $2.7(1)$ for $J=3$ (Figure~\ref{fig:towers}a). For $\nb=2L$ and up to $L=32$ it sets in between $1.4$ and $1.6$, and between $2.2$ and $2.6$. On the strip it was $12$ and $35$.
+\item In the ordered state the two directors in the plane alternate, and the missing one is time.
+\item The lapse has the law of Section~\ref{sec:count}. At $f=1$ one program gives $\kappa=0.360(4)$ at $J=1$ and $0.337(7)$ at $J=10$, the other $0.324(8)$ for $J=3$ to $20$ together.
+\end{enumerate}
+\end{result}
+
+So two more neighbours bring the tie that is needed close to the natural one, and not to it. If walks around a vertical edge are required to close, with no number in the rule, there is less order and not more. At $f=1$ only $40\%$ of the sides find a partner. That points at what is unnatural in the sum: a tiling has no free sides, and here three sides in five are free and cost nothing.
+
+%---------------------------------------------------------------------------------------------------
+\section{Closed sides: order without a number for the ties}\label{sec:closed}
+\subsection{Two ways to close}
+Let no side be free. Between two neighbouring towers a side is either \emph{across}, matched with a cube of the other tower, or it is \emph{closed} with another side of its own tower that faces the same neighbour. Two next layers closed in this way meet at an edge with two cubes. Such edges are lines of strong positive curvature and even, and the first paper named them as one way for a closed space to have only even edges. Every cube now has six partners, every space of a given volume has the same number of glued sides, and a weight for matches has nothing to refer to.
+
+There are two natural rules. Either only next layers may be closed with each other, or any pairs that do not cross, so that pairs can lie inside pairs. Counting decides between them.
+
+\begin{proposition}[\exact]\label{prop:closed}
+Without directors, for towers of $n$ and $m$ layers and large $\nb$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item If only next layers may be closed, the lapse has the stiffness $\kappa=\sqrt5/8=0.2795$, and a share $1/\sqrt5$ of the sides is across.
+\item If all closings without crossings are allowed, $\kappa\to1/(4\nb)$, and the share across falls as $\nb^{-1/2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Give each layer of the two towers the weight $u$ and $v$. Between two matches there are any numbers of closed pairs on either side, which sum to $1/[(1-u^2)(1-v^2)]$. All closings together are singular where $uv=(1-u^2)(1-v^2)$. Put $u=e^{-w/2+\delta}$ and $v=e^{-w/2-\delta}$. The condition becomes $2\cosh w=1+2\cosh2\delta$. At $\delta=0$ this gives $\cosh w_0=\tfrac32$ and $\sinh w_0=\sqrt5/2$, and to second order $w=w_0+\tfrac4{\sqrt5}\delta^2$. The number of ways grows as the smallest value over $\delta$ of $\nb w-\delta(n-m)$. The minimum lies at $\delta=\tfrac{\sqrt5}8(n-m)/\nb$ and lowers the exponent by $\tfrac{\sqrt5}{16}(n-m)^2/\nb$, which is $\tfrac\kappa2(n-m)^2/\nb$ with $\kappa=\sqrt5/8$. Giving each match a weight $z$ changes the condition to $2\cosh w=z+2\cosh2\delta$, so the share across is $dw/d\ln z=1/(2\sinh w_0)=1/\sqrt5$.
+
+(b) A ring of $n$ sides with $k>0$ of them across can be closed without crossings in $\binom{n}{(n-k)/2}$ ways. Two rings are joined in $\tfrac k2$ ways that respect the colours. So the number of ways is, up to the term $k=0$, $\sum_k\tfrac k2\binom n{(n-k)/2}\binom m{(m-k)/2}$ over even $k$. For large $n$ and $m$ the binomials are Gaussians in $k$ of width $\sqrt n$ and $\sqrt m$, and the sum tends to $2^{n+m}\sqrt{nm}/[2\pi(n+m)]$. At fixed $n+m$ this depends on the difference only through $\tfrac12\ln\bigl[1-(n-m)^2/(n+m)^2\bigr]\simeq-(n-m)^2/8\nb^2$, which is $\kappa=1/(4\nb)$. The mean of $k$ is of the order of $\sqrt{\nb}$.
+\end{proof}
+
+We compared both parts with the exact numbers. For (b) the stiffness at $256$ layers is $0.0010$, and the share across is $0.055$. Nested pairs are so many that two towers hardly care for each other. A lapse needs towers that do, so we keep the first rule. This is a choice between two, made for the sake of the lapse. The tile does not force it.
+
+Result~\ref{res:turn} applies to closed sides as well, and Table~\ref{tab:count} confirms it: $0.2797(12)$ on the plane and $0.2807(22)$ in three dimensions, against $0.2795$.
+
+\subsection{The directors order}
+On a closed side the two cubes pay $J$ as on any other, when their directors are equal and not along the normal of that side. The program uses single changes of a director, of a closing and of a pair of layers, and turns over whole clusters of cubes \cite{swendsen1987} between time and one direction of space. It agrees with the exact sum over all spaces of four towers with up to twelve cubes, also when every tower has its own $J$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/closed.pdf}
+\caption{Closed sides: the directors order with no weight for the ties. Correlation length of the order along time over the width $L$ of the plane, for towers (a) twice and (b) four times as high as the plane is wide. Without order the ratio falls with $L$, with order it grows. Filled: disordered starts. Bars: one standard error, from $20$ blocks of one run per point.}\label{fig:closed}
+\end{figure}
+
+\begin{result}[\numeric]\label{res:closed}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item The directors order at large $J$ with no number for the ties. From $L=8$ to $16$ the squared order times the volume stays at $7.5$ for $J=1.5$ and grows from $140$ to $1095$ for $J=6$.
+\item The correlation length over the width falls with $L$ at $J=2.75$ and grows at $J=2.95$, for towers of both heights (Figure~\ref{fig:closed}). At $L=32$ and $J=2.85$ ordered and disordered starts agree, $0.455(56)$ and $0.460(58)$.
+\item One colour of cubes has its director along time. The other is divided between the two directions of the plane, which stay alike.
+\item At the transition the lapse keeps its law: $\kappa=0.250(2)$, with $c=0.64(4)$, from all runs at $J=2.75$ and $2.85$. The share of sides across is $0.42$.
+\end{enumerate}
+\end{result}
+
+This is what neither the strip nor the free sides gave. The lapse has its law from counting, the matter orders, and the one coupling that remains is the matter's own $J$.
+
+Part (c) differs from Result~\ref{res:free}(c). With free sides time is the missing director, and with closed ones it is the one that is present. What closing changes is clear: two cubes above each other that both point along time cost nothing while their sides are free, and $J$ on every side on which they are closed. Why this favours the one order over the other we have not derived. The order has two states, time on the one colour or on the other, and should belong to the class of the Ising model if the transition is continuous.
+
+\subsection{Is the transition continuous?}
+This is open. Table~\ref{tab:nu} shows fits of the two usual quantities. The coupling is not yet free of the height of the towers: it is $2.84$ for $\nb=2L$ and $2.75$ to $2.80$ for $\nb=4L$. The exponent $1/\nu$ depends on the quantity. The fourth-moment ratio agrees with the Ising value, $1.59$ \cite{kos2016}. The correlation length gives about $2$, and $2.4(2)$ if only $L\ge16$ is kept. Over all fits that we made it lies between $1.4$ and $2.4$. A jump would show as $3$, the number of dimensions of space and time.
+
+\begin{table}[t]
+\centering\small
+\caption{Closed sides: coupling and exponent of the transition from fits to $L\ge12$.}\label{tab:nu}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{$\nb=2L$, $L\le32$} & \multicolumn{2}{c}{$\nb=4L$, $L\le24$}\\
+& $J_c$ & $1/\nu$ & $J_c$ & $1/\nu$\\
+\midrule
+correlation length over $L$ & $2.843(11)$ & $2.1(2)$ & $2.802(7)$ & $2.0(1)$\\
+fourth-moment ratio & $2.835(13)$ & $1.7(3)$ & $2.754(17)$ & $1.5(2)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against a jump speaks that the energy has one peak at the transition for every $L$, with a width that shrinks as it should. Up to $L=32$ this does not exclude a weak one. If the transition jumps there is no long distance at it, and the model has matter with order but not matter with long-range correlations.
+
+%---------------------------------------------------------------------------------------------------
+\section{Energy sets the lapse}\label{sec:source}
+Give the $21$ towers of a disc the coupling $J+\delta J$. A layer there costs more by $\delta e$, the integral over $J$ of the number of violated contacts for each cube. With \eqref{eq:turn} the law \eqref{eq:lapse} becomes
+\begin{equation}\label{eq:disc}
+\bigl[\kappa\,h_q+c/\nb\bigr]N_q=-\delta e_q ,\qquad q\neq0 .
+\end{equation}
+Everything in it, $\kappa$, $c$ and $\delta e$, is taken from uniform runs. Nothing is fitted to a disc.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/source.pdf}
+\caption{Energy sets the lapse, closed sides, $16\times16$ towers. (a) Change of the lapse against the distance from the middle of a disc (shaded) with more energy, half the difference of runs with $+\delta J$ and $-\delta J$. Lines: \eqref{eq:disc}, with no fit. (b) The source that a wave of the lapse feels, over the energy for each layer, in uniform runs. Bars: one standard error.}\label{fig:source}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Measured response of the lapse over the predicted one, half the difference of both signs of $\delta J$. First error: between runs. Second: from $\kappa$ and $c$.}\label{tab:source}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& in the disc & outside & runs for each sign\\
+\midrule
+$J=1.5$, $\delta J=\pm0.12$, $\nb=64$ & $0.879(24)(18)$ & $0.801(37)(32)$ & $7$\\
+$J=1.5$, $\delta J=\pm0.12$, $\nb=128$ & $0.937(38)(8)$ & $0.896(67)(14)$ & $3$\\
+$J=2.8$, $\delta J=\pm0.3$, $\nb=64$ & $1.097(46)(16)$ & $1.124(97)(29)$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{result}[\numeric]\label{res:source}
+With closed sides, on $16\times16$ towers:
+\begin{enumerate}[label=(\alph*),nosep]
+\item Where there is more energy there are fewer layers, in the disc and around it, with the shape of \eqref{eq:disc} and $0.8$ to $1.1$ times its size (Table~\ref{tab:source}, Figure~\ref{fig:source}a). All signs are right, and the law holds at the transition of the directors.
+\item To first order in $\delta J$ the source of a wave $n_q$ is the part of the violated contacts that changes with it. At the longest wave it is $0.985(2)$ of the energy for each layer at $J=1.5$ and $1.002(8)$ at $J=2.8$. At $h_q=1.82$ it is $0.86$ and $0.84$ (Figure~\ref{fig:source}b).
+\end{enumerate}
+\end{result}
+
+With free sides, sixteen towers with more energy answer with $1.04(3)$ of the prediction at $J=1$, and with $1.12(8)$ near the transition at $J=3$ and $f=2.8$ (Figure~\ref{fig:towers}b).
+
+Part (b) says what the lapse couples to. Seen from far away it is the energy, all of it. Close by a source counts for less. This does not explain why the answer at $J=1.5$ and $\nb=64$ is too small: with the measured source put into \eqref{eq:disc} the two numbers become $0.905(25)$ and $0.805(38)$. That shortfall is open.
+
+In two dimensions the lapse around a source should fall as a logarithm. We have tested \eqref{eq:disc} with its screening, which reaches over $5$ to $7$ towers here, and not the logarithm itself. That needs higher towers on a wider plane.
+
+%---------------------------------------------------------------------------------------------------
+\section{Does the speed depend on the energy?}\label{sec:rainbow}
+In \emph{gravity's rainbow} the metric that a particle sees depends on its energy \cite{magueijo2004}. Usually one chooses functions of $E/E_{\mathrm P}$, with $E_{\mathrm P}$ the Planck energy, and studies matter with them, for instance with $\sqrt{1-\beta(E/E_{\mathrm P})^p}$ for $p=1$ or $2$ \cite{ahmed2024}. We put no such function in. The lapse here scales all of the local energy, and its cubes carry no label of energy. But a speed that depends on energy may come out, and then the exponent $p$ in
+\begin{equation}\label{eq:speed}
+v(E)=v_0\bigl[1-s\,(E\ell)^p\bigr]
+\end{equation}
+is a property of the model that can be measured.
+
+\argu: on a fixed lattice a reflection makes the energy of an excitation even in its momentum. If it is also smooth there, $p=2$. A smaller $p$ must come from fluctuations of long range, and the lapse is the candidate. With the elastic energy $\tfrac\kappa2\int(\nabla N)^2d^dx$, the constant $1/\kappa$ has the dimension of a length to the power $d-1$. By dimension alone its first effect on the speed of critical matter is then of the order $E^{\,d-1}$, so that
+\begin{equation}\label{eq:p}
+p=d-1 .
+\end{equation}
+
+Observations speak about $d=3$ (Table~\ref{tab:sky}). There $p=1$ with a coefficient of order one is excluded, and \eqref{eq:p} gives $p=2$, where the limits still lie seven orders of magnitude below the Planck energy. On our plane \eqref{eq:p} gives $p=1$. This would be no conflict, and a measurement of $p$ on the plane must not be compared with the sky. It tests \eqref{eq:p}. What would end this route is $p<d-1$, or two kinds of excitation with long wavelengths whose speeds differ as $E\to0$.
+
+\begin{table}[t]
+\centering\small
+\caption{Lower limits on the energy scale of a speed that depends on energy, for $p=1$ and $p=2$, at $95\%$ confidence. The last row is for speeds that vary at random.}\label{tab:sky}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+source & $p=1$ & $p=2$\\
+\midrule
+GRB 090510, Fermi \cite{vasileiou2013} & $7.6\,E_{\mathrm P}$ & $1.3\times10^{11}$ GeV\\
+GRB 221009A, LHAASO \cite{lhaaso2024} & $10\,E_{\mathrm P}$ & $6\times10^{-8}E_{\mathrm P}$\\
+GRB 090510, random \cite{vasileiou2015} & $2.8\,E_{\mathrm P}$ & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last row matters for a lapse that fluctuates, since it makes speeds vary at random even if their mean does not shift. None of this has been measured in the model. It needs matter with long-range correlations, and so an answer to the question of Table~\ref{tab:nu}, and towers high enough that the lapse is not screened over the distance at which $p$ is read.
+
+%---------------------------------------------------------------------------------------------------
+\section{Relation to other programmes}\label{sec:related}
+\paragraph{Gravity from entanglement.} Jacobson obtained Einstein's equations from an entropy proportional to area \cite{jacobson1995}, and later from the hypothesis that the entropy of a small ball is maximal at fixed volume, where the precise part of the argument is for conformal matter \cite{jacobson2016}. In holography the first law of entanglement gives the linearised equations \cite{faulkner2014}, entanglement has been read as what holds space together \cite{vanraamsdonk2010}, and codes serve as models of this \cite{pastawski2015}. A related view treats gravity as thermodynamics \cite{padmanabhan2010}. Our law \eqref{eq:lapse} is not derived from any of these. It follows from a count of ways to join columns. What is shared is the source: relative entropy is energy weighted by distance \cite{doraumuch}, and its second difference is the energy on the right of \eqref{eq:lapse} \cite{first}. That a count of joinings and an entropy of entanglement should be the same thing is not shown.
+
+\paragraph{Sums over histories.} The nearest relatives are causal dynamical triangulations \cite{ambjorn1998,ajl2005}. Our towers have a time by construction, and free layers between neighbours, as triangulations of a surface with a time have. They differ in two ways. The base, a strip or a plane, is fixed here, so only the lapse fluctuates and space does not. And parity is built in, because the matter needs it. A bipartite graph of cubes joined by coloured matchings is also the combinatorics of coloured tensor models \cite{gurau2011}. In causal sets \cite{bombelli1987} and quantum graphity \cite{konopka2008} order or adjacency comes first and distance is derived. A lapse that is a number of layers is in that spirit, but we have not worked out a relation.
+
+\paragraph{Emergent metrics in matter.} The stiffness of the directors depends on the director, which then acts as a metric for its own waves, as in analogue models of gravity \cite{barcelo2005}. In this paper the lapse is a separate variable, and not made of the directors. In the chair tiling itself, violations of the rule are points that move along a line \cite{first}. Restricted motion of this kind is the mark of fractons, for which an attraction has been derived \cite{pretko2017}. Whether the chair tiling has a fracton phase is not known.
+
+\paragraph{A lesson from metals.} The Casimir force between metal plates is computed from the way they reflect electromagnetic waves, and with the usual response of a metal it disagrees with precise experiments. A recent measurement reflected a slowly oscillating magnetic field from a copper plate, which isolates waves of low frequency that are polarised across the plane of incidence and do not propagate. The result differs from the usual Drude response in size and in phase \cite{dhital2026}. So a response that is well tested for ordinary waves had been carried to waves for which it does not hold. We claim no connection in the physics. But our calculations have the same weak place. The term $c/(\nb h_q)$ also belongs to the mode of zero frequency, and the strip gave no hint of it. And the source in \eqref{eq:disc} is the energy for each layer at long waves, while at short ones it is not (Figure~\ref{fig:source}b). In both cases a response had been carried from where it was known to where it was not, and a direct measurement showed it.
+
+%---------------------------------------------------------------------------------------------------
+\section{What is still missing}\label{sec:missing}
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{The order of the transition} with closed sides (Table~\ref{tab:nu}). Without a continuous one there is matter and a lapse, but no long distance at which they meet.
+\item \emph{A reason for the closing rule.} That only next layers are closed was chosen because the other rule has no lapse (Proposition~\ref{prop:closed}).
+\item \emph{Spaces of cubes.} Walks around a vertical edge need not close. With free sides and $\nb=L=16$, $13\%$ of those with four matches do. Curvature is therefore not defined, and matter and lapse are not yet joined to the curvature of the first paper.
+\item \emph{A logarithm}, or the force between two sources. Screening in towers of finite height hides it.
+\item \emph{Space that fluctuates.} The base is a fixed square lattice. Fluctuating spaces with even edges are still too rough \cite{first}.
+\item \emph{The vacuum energy} is removed by fixing the volume, and the sums have positive weights. They are not an evolution in real time.
+\item \emph{Three dimensions of space.} The directors are a theory in $2{+}1$ dimensions. A law for four axes would be an assumption.
+\end{enumerate}
+
+\paragraph{Where the lines set beforehand were met.} For free sides the line was met that no order at $f=1$ ends that sum, and it did. The line that $\kappa$ should be within $5\%$ of $\tfrac38$ at the longest wave was met as well, and so was the one against a mass. We went on because both deviations are \eqref{eq:turn}, which vanishes in high towers. For a disc at $J=1.5$ and $\nb=64$ the response outside was at first $0.75(9)$ of the prediction, below the line of $0.8$. We then measured $c$ better, in uniform runs only, and added runs with discs, having said so in writing first. The final $0.801$ is on the line, and nothing should be built on that one number.
+
+\section{Calculations that would decide}\label{sec:next}
+\begin{enumerate}[nosep]
+\item \emph{Continuous or not.} Closed sides at $L=48$ and $64$ near $J=2.8$, with at least $200$ independent measurements. If $1/\nu$ from the correlation length is above $2.6$ and still growing, or the energy has two peaks that sharpen with $L$, the transition jumps and the next calculation has no object.
+\item \emph{The exponent of the speed.} If it is continuous: the speed of the lightest excitation against its energy, with the lapse free and with it frozen, in towers higher than $L^2$. The argument for \eqref{eq:p} fails if $p<1$ on the plane.
+\item \emph{The logarithm.} Two discs at a variable distance, in towers higher than $L^2$. The law \eqref{eq:lapse} fails on the plane if their interaction does not grow as the logarithm of the distance.
+\item \emph{Edges that close.} Closed sides under the further rule that walks around a vertical edge return. With free sides such a rule weakened the order. If it destroys it here, the order belongs to graphs, and not to spaces of cubes.
+\end{enumerate}
+
+%---------------------------------------------------------------------------------------------------
+\section{Conclusion}
+How many ways there are to line up the events of neighbouring places is enough to give the local rate of time a stiffness, in one, two and three dimensions of space, and the energy of matter then sets that rate as gravity would. Over a plane the matter that the chair tile supplies can be there as well, ordered, with no number for the ties between columns, once no side of a cube is left open. The stiffness is then $\sqrt5/8$. Whether the matter also has long-range correlations there is the question on which the rest depends, and larger lattices can answer it.
+
+\paragraph{Code and data.} {\raggedright \url{https://github.com/crustos/Monotile-RN}: folder \texttt{research/model\_v2} for closed sides, for free sides with $\nb=2L$ and for counting; \texttt{m1\_towers.py} and \texttt{m1\_layers.py} in \texttt{research/model\_v1} for free sides with $\nb=L$ and for the strip. The lines set beforehand are in the files \texttt{PLAN.md}.\par}
+
+\paragraph{Acknowledgements.} The formalism of frames and relative poses, and the three-dimensional rule in that form, are D.~Kamenetsky's \cite{kamenetsky2026}. We thank Tristan Romanov, with whom the directors on curved spaces were developed.
+
+\begin{thebibliography}{99}\small
+\bibitem{smith2023} D.~Smith, J.~S. Myers, C.~S. Kaplan and C.~Goodman-Strauss, \emph{A chiral aperiodic monotile}, Combinatorial Theory \textbf{4}(2) (2024), arXiv:2305.17743.
+\bibitem{tsiokos2026} I.~Tsiokos, \emph{A strongly aperiodic monotile in three dimensions}, arXiv:2609.19214 (2026).
+\bibitem{flicker2026} F.~Flicker, \emph{Matching rules for a three-dimensional strongly aperiodic monotile}, arXiv:2609.23783 (2026).
+\bibitem{first} B.~Hartshorn and J.~Lockwood, \emph{What aperiodic monotiles supply for quantum gravity: counts, a lapse, and a critical matter field}, 1 January 2027, \url{https://github.com/crustos/Monotile-RN}, folder \texttt{research/model\_v1/paper}.
+\bibitem{kamenetsky2026} D.~Kamenetsky, \emph{Towards strongly aperiodic monotiles in higher dimensions}, arXiv:2610.00916 (2026).
+\bibitem{liboyle} Z.~Li and L.~Boyle, \emph{The Penrose tiling is a quantum error-correcting code}, arXiv:2311.13040 (2023).
+\bibitem{batle2026} J.~Batle and A.~Bednorz, \emph{Quantum error-correcting codes from aperiodic monotiles: the Hat and the Spectre}, arXiv:2607.15326 (2026).
+\bibitem{ambjorn1998} J.~Ambj{\o}rn and R.~Loll, \emph{Non-perturbative Lorentzian quantum gravity, causality and topology change}, Nucl.\ Phys.\ B \textbf{536}, 407--434 (1998), arXiv:hep-th/9805108.
+\bibitem{swendsen1987} R.~H. Swendsen and J.-S. Wang, \emph{Nonuniversal critical dynamics in Monte Carlo simulations}, Phys.\ Rev.\ Lett.\ \textbf{58}, 86--88 (1987).
+\bibitem{kos2016} F.~Kos, D.~Poland, D.~Simmons-Duffin and A.~Vichi, \emph{Precision islands in the Ising and $O(N)$ models}, JHEP \textbf{08}, 036 (2016), arXiv:1603.04436.
+\bibitem{magueijo2004} J.~Magueijo and L.~Smolin, \emph{Gravity's rainbow}, Class.\ Quantum Grav.\ \textbf{21}, 1725--1736 (2004), arXiv:gr-qc/0305055.
+\bibitem{ahmed2024} F.~Ahmed and A.~Bouzenada, \emph{Rainbow gravity effects on quantum dynamics of scalar and oscillator fields in a topological defect cosmological space-time}, arXiv:2401.13718 (2024).
+\bibitem{vasileiou2013} V.~Vasileiou, A.~Jacholkowska, F.~Piron \emph{et al.}, \emph{Constraints on Lorentz invariance violation from Fermi-Large Area Telescope observations of gamma-ray bursts}, Phys.\ Rev.\ D \textbf{87}, 122001 (2013), arXiv:1305.3463.
+\bibitem{lhaaso2024} Z.~Cao \emph{et al.} (LHAASO Collaboration), \emph{Stringent tests of Lorentz invariance violation from LHAASO observations of GRB 221009A}, Phys.\ Rev.\ Lett.\ \textbf{133}, 071501 (2024), arXiv:2402.06009.
+\bibitem{vasileiou2015} V.~Vasileiou, J.~Granot, T.~Piran and G.~Amelino-Camelia, \emph{A Planck-scale limit on spacetime fuzziness and stochastic Lorentz invariance violation}, Nature Phys.\ \textbf{11}, 344--346 (2015).
+\bibitem{jacobson1995} T.~Jacobson, \emph{Thermodynamics of spacetime: the Einstein equation of state}, Phys.\ Rev.\ Lett.\ \textbf{75}, 1260--1263 (1995).
+\bibitem{jacobson2016} T.~Jacobson, \emph{Entanglement equilibrium and the Einstein equation}, Phys.\ Rev.\ Lett.\ \textbf{116}, 201101 (2016), arXiv:1505.04753.
+\bibitem{faulkner2014} T.~Faulkner, M.~Guica, T.~Hartman, R.~C. Myers and M.~Van~Raamsdonk, \emph{Gravitation from entanglement in holographic CFTs}, JHEP \textbf{03}, 051 (2014), arXiv:1312.7856.
+\bibitem{vanraamsdonk2010} M.~Van~Raamsdonk, \emph{Building up spacetime with quantum entanglement}, Gen.\ Rel.\ Grav.\ \textbf{42}, 2323--2329 (2010), arXiv:1005.3035.
+\bibitem{pastawski2015} F.~Pastawski, B.~Yoshida, D.~Harlow and J.~Preskill, \emph{Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence}, JHEP \textbf{06}, 149 (2015), arXiv:1503.06237.
+\bibitem{padmanabhan2010} T.~Padmanabhan, \emph{Thermodynamical aspects of gravity: new insights}, Rep.\ Prog.\ Phys.\ \textbf{73}, 046901 (2010), arXiv:0911.5004.
+\bibitem{doraumuch} P.~Dorau and A.~Much, \emph{From quantum relative entropy to the semiclassical Einstein equations}, Phys.\ Rev.\ Lett.\ \textbf{136}, 091602 (2026), arXiv:2510.24491.
+\bibitem{ajl2005} J.~Ambj{\o}rn, J.~Jurkiewicz and R.~Loll, \emph{Reconstructing the universe}, Phys.\ Rev.\ D \textbf{72}, 064014 (2005), arXiv:hep-th/0505154.
+\bibitem{gurau2011} R.~Gurau, \emph{Colored group field theory}, Commun.\ Math.\ Phys.\ \textbf{304}, 69--93 (2011), arXiv:0907.2582.
+\bibitem{bombelli1987} L.~Bombelli, J.~Lee, D.~Meyer and R.~D. Sorkin, \emph{Space-time as a causal set}, Phys.\ Rev.\ Lett.\ \textbf{59}, 521--524 (1987).
+\bibitem{konopka2008} T.~Konopka, F.~Markopoulou and S.~Severini, \emph{Quantum graphity: a model of emergent locality}, Phys.\ Rev.\ D \textbf{77}, 104029 (2008), arXiv:0801.0861.
+\bibitem{barcelo2005} C.~Barcel{\'o}, S.~Liberati and M.~Visser, \emph{Analogue gravity}, Living Rev.\ Relativity \textbf{8}, 12 (2005), arXiv:gr-qc/0505065.
+\bibitem{pretko2017} M.~Pretko, \emph{Emergent gravity of fractons: Mach's principle revisited}, Phys.\ Rev.\ D \textbf{96}, 024051 (2017), arXiv:1702.07613.
+\bibitem{dhital2026} M.~Dhital, G.~L. Klimchitskaya, V.~M. Mostepanenko and U.~Mohideen, \emph{Precise experimental investigation of the reflection properties caused by $s$-polarized evanescent waves and the Casimir puzzle}, Phys.\ Rev.\ A \textbf{114}, 062805 (2026), arXiv:2611.25856.
+\end{thebibliography}
+\end{document}
