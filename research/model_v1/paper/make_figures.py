@@ -293,6 +293,45 @@ def layers():
     save(fig, "layers")
 
 
+def towers():
+    """Stage S11: order of the directors against the strength of the ties, and the lapse around towers with more energy."""
+    import sys
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    import m1_towers as T
+    D = load("results_towers.json")
+    fig, (a, b) = panels()
+    for L, m, col, ls in ((8, "^", GREY, ":"), (12, "s", "#5B9BD0", "--"), (16, "o", BLUE, "-")):
+        v = {}
+        for r in D["scan"] + D["ties"] + D["turn"]:
+            j = r["job"][1]
+            if j[0] == L and j[2] == 10 and (len(j) < 9 or not j[8]) and j[3] <= 3:
+                v.setdefault(j[3], []).append((r["U"], r["dU"]))
+        x = sorted(v)
+        y = [np.average([q[0] for q in v[f]], weights=[q[1] ** -2 for q in v[f]]) for f in x]
+        e = [sum(q[1] ** -2 for q in v[f]) ** -.5 for f in x]
+        a.errorbar(x, y, e, marker=m, ms=4, ls=ls, lw=1.2, capsize=2, color=col, label=f"{L} x {L} towers")
+    a.axhline(2, color="0.85", lw=.8, zorder=0)
+    a.axhline(1, color="0.85", lw=.8, zorder=0)
+    a.text(3.05, 2.03, "no order", fontsize=7, color="#6B6B6B", ha="right", va="bottom")
+    a.text(1.0, 1.03, "full order", fontsize=7, color="#6B6B6B", va="bottom")
+    a.set(xlabel="strength of the ties f", ylabel="fourth-moment ratio", ylim=(.9, 3), xlim=(.9, 3.1), xticks=[1, 1.5, 2, 2.5, 3], yticks=[1, 1.5, 2])
+    a.legend(loc="upper left", fontsize=8)
+    k = T.kappa([r for n in ("column", "lapse") for r in D[n] if r["job"][1][2] == 1])[0]
+    v = next(r["viol"][0] for r in D["column"] if r["job"][1][2] == 1)
+    p = T.predict(12, 48, .1 * v, 4, k)[1:3].mean(0)
+    x = np.arange(-4, 8)
+    for s, lab, m, col, ls in ((-1, "less energy", "s", "#5B9BD0", "--"), (1, "more energy", "o", BLUE, "-")):
+        n = np.array([r["n"] for r in D["block"] if r["job"][1][2] == 1 and r["job"][1][3] * s > 0]) / 48
+        n = np.array([(q[1:3].mean(0) + q[:, 1:3].mean(1)) / 2 for q in n])
+        n = (n + n[:, (3 - np.arange(12)) % 12]) / 2
+        b.errorbar(x - 1.5, n.mean(0)[x % 12], abs(n[0] - n[1])[x % 12] / 2, marker=m, ms=4, ls="", lw=1, color=col, label=lab)
+        b.plot(x - 1.5, 1 + s * p[x % 12], ls=ls, lw=1.2, color=col)
+    b.axvspan(-2, 2, color="0.92", zorder=0)
+    b.set(xlabel="distance from the middle of the block", ylabel="lapse", ylim=(.85, 1.27), yticks=[.9, 1, 1.1])
+    b.legend(loc="upper right", fontsize=8)
+    save(fig, "towers")
+
+
 def react():
     s, g = load("results_react_scan.json") + load("results_react_seeds.json"), load("results_react_control.json")
     fig, (a, b) = panels(sharey=True)
@@ -408,5 +447,6 @@ if __name__ == "__main__":
     first()
     pull()
     layers()
+    towers()
     if "--all" in sys.argv:
         react()
