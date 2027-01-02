@@ -448,3 +448,27 @@ Every such space counts once (divided by its symmetry). Matching weight f = 1: n
 
 *Outcome (1 January 2027).* Kill conditions 1 to 4 not met: kappa = 0.27 to 0.32 at every size and wave, exact 3/8 without matter; energy sets the lapse within 11% of the prediction without a fit. **Kill condition 5 is met:** no order at f = 1 for any J up to 10. It returns near f = 12 (J = 10) and 35 (J = 3), a number put in by hand.
 *Next, if wanted:* (1) towers on a square lattice, four neighbours for each: does the critical point survive at f = 1? (2) close the free sides in pairs, so that the space has no boundary.
+
+## S11. A lapse that fluctuates over the plane (written 1 January 2027, before the sum was run)
+
+Calculation 2 of the paper. Towers of single cubes on an Lx x Ly torus (even), each a ring in time with its own even number of cubes n. Each of the four sides of a tower is joined to the neighbour by a matching that keeps the order in time, as in S10; the directors have their own law in all three directions. Weight of a match f = 1; the total volume is fixed.
+*Known before the run.* At fixed n the matchings of different sides are independent, so without matter the stiffness is 3/8 for each side, exactly, for any number of neighbours. For large f the space is the flat lattice, critical at J_c = 1.444.
+*What this space is not.* The matchings around a vertical edge are not made to agree. Four cubes that follow each other around an edge need not close up. So this is a sum over graphs, not over spaces of cubes. The share of such walks that close is measured and reported.
+
+1. *The question.* Do the directors have a transition at f = 1? Order: M_a = sum of colour x (director is a), a = x, y, t; fourth-moment ratio U = <(M^2)^2> / <M^2>^2 on L = n0 = 8, 12, 16, 24. *Kill:* no crossing for J up to 10. Then this route needs the tie strength as a number put in by hand, on the plane too.
+2. *Lapse.* kappa = n0 / (<|n_q|^2> sum (2 - 2 cos q)). *Kill:* below 0.05; or at the longest wave below 0.8 of the value at the second; or falling by more than 20% from L = 8 to 16 or 12 to 24.
+3. *At the critical coupling (if there is one): do energy and lapse follow the same law?* A block of 4 x 4 towers gets J + dJ; the change of n from kappa and the energy of uniform runs, no fit. *Kill:* wrong sign, or off by more than 20% in the middle of the block (mean of + and - dJ).
+4. *Is the matter at the crossing at a continuous transition?* One peak in the energy and in M^2 at the crossing. If two peaks grow with L it is of first order, there is no long distance, and point 1 counts as failed.
+
+*First result (1 January 2027).* f = 1, J = 1 to 10, L = 8, 12, 16: no order. M^2 / V at J = 10: 8.9, 10.6, 11.1, levelling off. **Kill condition 1 is met for this sum.** Of the walks around a vertical edge that have all four matches only 0.13 close at L = 16 (first given as 0.055, which counted walks without a fourth match).
+*A slip in line 2:* a mass makes kappa rise at long waves, not fall (S10 had it right). The line is read so: kappa at the longest wave above 1.25 of that at the second, in runs long enough for the longest wave to have relaxed. The first runs for L = 12 and 16 were not (it rises with L also where theory says 3/8).
+
+*Amendment S11b, written before it was run.* The towers are not a space of cubes as long as walks around a vertical edge do not close. New rule, with no number in it: if the four matches of a walk around a vertical edge are all there, it must return to its start. Same question, same line: *kill,* no crossing of U for J up to 10 at f = 1.
+For both sums the tie strength f at which order appears is then measured, at J = 2, 3 and 10, and lines 2 to 4 are applied there.
+
+*Written before the long columns were run.* Without matter kappa(q) rises at long waves (L = n0 = 8, 12, 16: 0.43, 0.58, 0.65), against "3/8 at every wave". The argument for 3/8 left out a power of n: each joint can be turned against its neighbours, and with two joints for each tower a weight of about n^(1/2) for each tower is left after the waves are summed. It gives the lapse a term (1/4)(dn/n)^2 for each tower,
+so kappa(q) = 3/8 + 1 / (2 n0 h), h = sum (2 - 2 cos q). It does not grow with the length of time, so for a lapse that stands still it adds nothing to the energy for each unit of time. *Test:* L = 8, n0 = 32 and 64, no matter: the excess must fall as 1 / n0. If it does not, the lapse has a mass and line 2 is failed.
+Line 3 is applied with kappa(q) of this form, kappa fitted in uniform runs; 12 x 12 towers, n0 = 48, J = 1 (f = 1) and at the crossing J = 3 (f = 2.8).
+
+*Outcome (1 January 2027).* **Kill condition 1 is met at f = 1, with and without the closing rule.** With ties by hand: f = 1.7(1) at J = 10, 2.7(1) at J = 3; strip 12 and 35. 2: the excess at long waves falls as 1 / n0 as predicted; no mass. 3: 1.04(3) and 1.12(8) of the prediction. 4: one peak in the energy.
+*Next, if wanted:* (1) towers over a three-dimensional lattice, six neighbours, directors with four axes (the law for four axes is an assumption): is f = 1 enough? (2) the class of the transition at f near 1.7, larger lattices.

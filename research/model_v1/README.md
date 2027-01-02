@@ -30,6 +30,7 @@ largest number of touching pairs across the boundary that share no tile (Exact, 
 | `m1_first.py` | S8 | `python3 research/model_v1/m1_first.py --run long` (sets: ising, share, conv, long, jc, jc2, jc3; `--tests`: 1 min; stops and resumes) | 2.3 h; the others 1 h together |
 | `m1_lapse.py` | S9 | `python3 research/model_v1/m1_lapse.py --run NAME` (sets: local, row, layers, fall, near, elastic, cut3; `--tests`: 2 min; resumes) | local 2 min; row 4 min; layers 7 min; fall 7 min; near 32 min; elastic 1 min; cut3 15 min |
 | `m1_layers.py`, `c/layers.c` | S10 | `python3 research/model_v1/m1_layers.py --run NAME` (sets: free, uniform, long, ties, turn, block, blockf; `--tests`: 2 s; needs gcc; resumes) | 40 min together |
+| `m1_towers.py`, `c/towers.c` | S11 | `python3 research/model_v1/m1_towers.py --run NAME` (sets: scan, closed, ties, free, turn, lapse, column, block, large; `--tests`: 20 s; needs gcc; resumes) | 2.5 h together; scan 4 min, turn 25 min, large 25 min |
 
 `cache/` holds P\* for each rule after the first run and is not committed.
 
@@ -786,7 +787,25 @@ Question: if the number of layers over each column is summed over, does the laps
 
 **Verdict.** The law of the lapse comes out of counting, its constant g = 1/kappa too, and the matter's energy is its source. But matter and lapse are critical together only with one number f put in by hand. *Limits:* a strip; a sum with positive weights, not a real-time evolution; the vacuum energy is subtracted by fixing the volume.
 
-## What S1 to S10 say together
+## S11. Towers over a plane
+
+Question: with four neighbours for each tower instead of two, do the directors stay critical at the natural weight f = 1, where the lapse gets its law from counting? Towers of single cubes on an L x L torus, each a ring in time; otherwise as S10. Results in `results_towers.json`.
+
+- **Negative, f = 1.** No order for J = 1 to 10. M^2 / V at J = 10: 8.9, 10.6, 11.1 for L = n0 = 8, 12, 16. **Kill condition 1 is met.** This is a sum over graphs: of the walks around a vertical edge with all four matches, 0.26, 0.17, 0.13 close.
+- **Negative, walks must close** (rule added after the first result, before its run; no number in it). Less order: 5.5, 6.1, 6.9. At f of 6 to 8 the towers also freeze into the flat lattice. **Kill condition met too.**
+- **Numeric, ties by hand.** The fourth-moment ratio crosses at f = 1.7(1) for J = 10 and 2.7(1) for J = 3, L = 8 to 24 (one run each at L = 24). The strip needs 12 and 35. Energy: one peak. The order has the directors along x and y; the missing one is time, so two states, and the ratio at the crossing is near 1.6, the value of the three-dimensional Ising model (from memory). The class is not settled.
+- **Numeric, stiffness.** kappa(q) = kappa + 1 / (2 n0 h), h = sum (2 - 2 cos q). The second term was found as a deviation (L = n0 = 8, 12, 16 without matter: 0.43, 0.58, 0.64 at the longest wave against 3/8), then explained, and its fall as 1 / n0 predicted and written into PLAN.md before the test: L = 8, n0 = 32 and 64 give 0.42 and 0.39.
+
+| | no matter, long columns | J = 1, f = 1 | J = 10, f = 1 | J = 10, f = 1.8 | J = 3, f = 2.8 and 2.9 |
+|---|---|---|---|---|---|
+| kappa | 0.376(4) | 0.360(4) | 0.337(7) | 0.46(1) | 0.62(2) |
+
+  *Kill condition 2* (read with the slip in PLAN.md corrected): not met for long columns.
+- **Numeric, energy sets the lapse.** 4 x 4 of 12 x 12 towers with J + dJ, n0 = 48. Middle of the block, mean of + and -: -0.1145(37), predicted -0.1098 (J = 1); -0.061(4), predicted -0.055 (J = 3, f = 2.8). No fit. **Kill condition 3 not met.** Each sign alone differs by up to half at J = 3 (second order is left out).
+
+**Verdict.** The law of the lapse carries over to the plane. The matter still needs one number by hand to be critical there, now 1.7 instead of 12. *Limits:* graphs, not spaces of cubes; L up to 24; fixed volume.
+
+## What S1 to S11 say together
 
 1. With the cells kept, the marking of a supertile has no freedom at all: one frame fixes a patch of any size.
 2. A wrong marking of a region of any size measured costs a fixed, small number of contacts (H). In three dimensions that
@@ -817,6 +836,7 @@ Question: if the number of layers over each column is summed over, does the laps
 14. On a strip, at its own critical point, the entropy of a region of directors follows the first law at every distance reached (to 32 columns), as in the Ising chain. With a gap it does not.
 15. On the same strip the directors give a lapse no mass: extra layers of cubes cost only at their two ends. Their lightest excitation falls as it weighs when the critical point is near.
 16. The law of the lapse, on a strip: summing over the number of layers gives a stiffness (3/8 from counting alone, 0.28 to 0.32 with directors), no mass, and fewer layers where the directors have more energy. At the natural weight the directors are no longer critical; they are again if the ties between columns are made 12 to 35 times stronger by hand.
+17. The same over a plane: stiffness from counting, energy sets the lapse, and the directors are critical with ties 1.7 times (J = 10) to 2.7 times (J = 3) the natural ones, not 12 to 35 times. At the natural weight they still are not.
 
 **Hypothesis** (not tested): for N = 3 the chains of S2 and the director of S3 are the same degree of freedom seen under
 H and under D.
